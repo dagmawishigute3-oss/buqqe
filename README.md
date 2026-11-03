@@ -119,11 +119,15 @@ for issue in issues:
 
 ## 📚 References & Academic Attribution
 
-This project is directly informed by computational linguistics research conducted at Hawassa University:
+This project is directly informed by and integrates computational & field linguistics research from the primary authorities on Sidaamu Afoo:
 
-1. **Wagara, Mekonen Moke.** (2022). *A Context-Based Spell Checker for Sidaamu Afoo.* Master's Thesis, Department of Computer Science, Faculty of Informatics, Hawassa University.
-2. **Teferra, Anbessa.** (2000). *A Grammar of Sidaama.* Doctoral Dissertation, Department of Linguistics, The Hebrew University of Jerusalem.
-3. **Sidama National Regional State Education Bureau.** *Sidaamu Afoo Rosaanote Maxaafa (Grades 1–12).* Standard Curriculum Reading Materials.
+1. **Yri, Kjell Magne, & Pepper, Steve.** (2019). *Dictionaria: Sidaama Dictionary.* Zenodo / Cross-Linguistic Data Formats (CLDF). DOI: [10.5281/zenodo.3338363](https://doi.org/10.5281/zenodo.3338363).
+2. **Kawachi, Kazuhiro.** (2007). *A Grammar of Sidaama (Sidamo), a Cushitic Language of Ethiopia.* Doctoral Dissertation, State University of New York at Buffalo.
+3. **Anbessa Teferra.** (2000). *A Grammar of Sidaama.* Doctoral Dissertation, The Hebrew University of Jerusalem; and *Sidaama (Sidaamu Afoo)*, LINCOM Languages of the World (2014).
+4. **Wagara, Mekonen Moke.** (2022). *A Context-Based Spell Checker for Sidaamu Afoo.* Master's Thesis, Department of Computer Science, Faculty of Informatics, Hawassa University.
+5. **Abebe Gebre-Tsadik.** (1985). *An Overview of the Morphological Structure of Sidamo Verbs.* In *The Verb Morphophonemics of Five Highland East Cushitic Languages*, AAP 2, Cologne.
+6. **Hudson, Grover.** (1989). *Highland East Cushitic Dictionary.* Hamburg: Buske.
+7. **Gasparini, Armido.** (1983). *Sidamo-English Dictionary.* Bologna: E.M.I.
 
 ---
 
