@@ -44,11 +44,11 @@ fetch('../data/sidaamu_lexicon.json')
   .then(res => res.json())
   .then(data => {
     Object.keys(data).forEach(w => SIDAAMU_DICTIONARY.add(w.toLowerCase()));
-    document.getElementById('status-text').textContent = `Ready • ${SIDAAMU_DICTIONARY.size.toLocaleString()}+ words indexed`;
+    document.getElementById('status-text').textContent = `Qixxaawino • ${SIDAAMU_DICTIONARY.size.toLocaleString()}+ qaalla noo`;
   })
   .catch(() => {
     // Uses pre-loaded embedded dictionary
-    document.getElementById('status-text').textContent = `Ready • ${SIDAAMU_DICTIONARY.size.toLocaleString()}+ words indexed`;
+    document.getElementById('status-text').textContent = `Qixxaawino • ${SIDAAMU_DICTIONARY.size.toLocaleString()}+ qaalla noo`;
   });
 
 // DOM Elements
@@ -61,10 +61,15 @@ const issueBadge = document.getElementById('issue-badge');
 const statWords = document.getElementById('stat-words');
 const statIssues = document.getElementById('stat-issues');
 
-// Sample Text with deliberate common typing errors (missing double vowels/consonants)
-const SAMPLE_TEXT = `Rosu foolisho qinaawinoho. Mitte mittenti folishsho dirimu garinni mitto gulcho tona sete woy lame roso amadino. 
-Namba macciishshinanni niwawe shiqino. Tenne niwawe ummano folishshote gulchinni sirtinote. 
-Shiqinoti qarana cinancho amado rosaanonnita Sidaamu Afi dando, afuullaanchona boressammite egenno dhaabbachishshannote.`;
+// Authentic Sidaamu text with realistic typos to demonstrate the tool:
+// - "foolisho" -> should be "fooliishsho" (vowel length + gemination)
+// - "tonaa sete" -> "sette"
+// - "namba" -> should be "nabbamba" (gemination)
+// - "dando" -> should be "dandoo" (long vowel)
+// - "boressammite" -> should be "borreessammite" (gemination)
+const SAMPLE_TEXT = `Rosu foolisho qinaawinoho. Mitte mittenti fooliishsho dirimu garinni mitto guulchonna tonaa sete woy tonaa lame roso amaddino. 
+Namba macciishshinanni niwaawe shiqqino. Tenne niwaawe ummano fooliishshote guulchinni sirtinote. 
+Shiqqinoti qaranna cinaancho amado rosaanonnita Sidaamu Afii dando, afuullaanchonna boressammite egenno dhaabbachishshannote.`;
 
 // Levenshtein distance with Cushitic weights (vowel length & gemination)
 function cushiticDistance(w1, w2) {
@@ -169,9 +174,9 @@ function analyzeText() {
 function renderResults(text, issues) {
   // 1. Update stats
   const totalWords = text.trim() ? text.trim().split(/\s+/).length : 0;
-  statWords.textContent = `${totalWords.toLocaleString()} words`;
-  statIssues.textContent = `${issues.length} issues found`;
-  issueBadge.textContent = `${issues.length} Issues`;
+  statWords.textContent = `${totalWords.toLocaleString()} qaalla`;
+  statIssues.textContent = `${issues.length} so'ro afantino`;
+  issueBadge.textContent = `${issues.length} So'ro`;
 
   // 2. Render live backdrop highlights
   if (issues.length === 0) {
@@ -202,13 +207,13 @@ function renderResults(text, issues) {
     card.innerHTML = `
       <div class="card-header">
         <span class="original-word">${escapeHtml(issue.original)}</span>
-        <span class="confidence-tag">${Math.round(Math.max(60, 100 - topSug.distance * 25))}% match</span>
+        <span class="confidence-tag">${Math.round(Math.max(60, 100 - topSug.distance * 25))}% garaho</span>
       </div>
       <div class="reason-text">${topSug.reason}</div>
       <div class="card-action">
         ${issue.suggestions.map(s => `
           <button class="btn-fix" data-original="${escapeHtml(issue.original)}" data-replacement="${escapeHtml(s.word)}">
-            Change to <strong>${escapeHtml(s.word)}</strong>
+            Woyyeessi → <strong>${escapeHtml(s.word)}</strong>
           </button>
         `).join('')}
       </div>
