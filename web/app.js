@@ -44,11 +44,11 @@ fetch('../data/sidaamu_lexicon.json')
   .then(res => res.json())
   .then(data => {
     Object.keys(data).forEach(w => SIDAAMU_DICTIONARY.add(w.toLowerCase()));
-    document.getElementById('status-text').textContent = `Qixxaawino • ${SIDAAMU_DICTIONARY.size.toLocaleString()}+ qaalla noo`;
+    document.getElementById('status-text').textContent = `Qixxaawino • ${SIDAAMU_DICTIONARY.size.toLocaleString()}+ qaale noo`;
   })
   .catch(() => {
     // Uses pre-loaded embedded dictionary
-    document.getElementById('status-text').textContent = `Qixxaawino • ${SIDAAMU_DICTIONARY.size.toLocaleString()}+ qaalla noo`;
+    document.getElementById('status-text').textContent = `Qixxaawino • ${SIDAAMU_DICTIONARY.size.toLocaleString()}+ qaale noo`;
   });
 
 // DOM Elements
@@ -174,9 +174,9 @@ function analyzeText() {
 function renderResults(text, issues) {
   // 1. Update stats
   const totalWords = text.trim() ? text.trim().split(/\s+/).length : 0;
-  statWords.textContent = `${totalWords.toLocaleString()} qaalla`;
-  statIssues.textContent = `${issues.length} so'ro afantino`;
-  issueBadge.textContent = `${issues.length} So'ro`;
+  statWords.textContent = `${totalWords.toLocaleString()} qaale`;
+  statIssues.textContent = `${issues.length} soro afantino`;
+  issueBadge.textContent = `${issues.length} Soro`;
 
   // 2. Render live backdrop highlights
   if (issues.length === 0) {
