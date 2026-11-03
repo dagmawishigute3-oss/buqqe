@@ -291,10 +291,11 @@ function checkGrammarAgreement(text) {
 function cushiticDistance(w1, w2) {
   if (w1 === w2) return 0;
   
-  // Collapse duplicate letters: if collapsed forms match, it's strictly a vowel length/gemination error!
+  // Collapse duplicate letters:
+  // e.g. 'harita' and 'harritta' -> both collapse to 'harita'!
   const collapse = s => s.replace(/([a-z])\1+/g, '$1');
   if (collapse(w1) === collapse(w2)) {
-    return 0.4; // Very low penalty: highly probable intended word!
+    return 0.15; // Ultra-high priority for pure gemination or vowel length!
   }
 
   const m = w1.length, n = w2.length;
@@ -304,7 +305,7 @@ function cushiticDistance(w1, w2) {
 
   for (let i = 1; i <= m; i++) {
     for (let j = 1; j <= n; j++) {
-      const cost = w1[i - 1] === w2[j - 1] ? 0 : 1;
+      const cost = w1[i - 1] === w2[j - 1] ? 0 : 1.2;
       dp[i][j] = Math.min(
         dp[i - 1][j] + 1,
         dp[i][j - 1] + 1,
@@ -319,14 +320,19 @@ function cushiticDistance(w1, w2) {
 function getSuggestions(rawWord) {
   const clean = rawWord.toLowerCase();
   let best = [];
+  const collapse = s => s.replace(/([a-z])\1+/g, '$1');
+  const cleanCollapsed = collapse(clean);
 
   for (const dictWord of SIDAAMU_DICTIONARY) {
-    const dist = cushiticDistance(clean, dictWord);
-    if (dist <= 1.8) {
-      let reason = "Spelling correction";
-      const collapse = s => s.replace(/([a-z])\1+/g, '$1');
-      if (collapse(clean) === collapse(dictWord)) {
-        reason = "Vowel length (aa/a) or consonant doubling (gemination) fix";
+    const dictCollapsed = collapse(dictWord);
+    const isPureGemination = (cleanCollapsed === dictCollapsed);
+    const dist = isPureGemination ? 0.15 : cushiticDistance(clean, dictWord);
+
+    // Keep very close matches
+    if (dist <= 1.4) {
+      let reason = "Borro soorri (Spelling correction)";
+      if (isPureGemination) {
+        reason = "Qubee xabbino (Gemination / Consonant doubling)";
       }
 
       // Preserve casing
@@ -337,11 +343,17 @@ function getSuggestions(rawWord) {
         formatted = dictWord.toUpperCase();
       }
 
-      best.push({ word: formatted, distance: dist, reason: reason });
+      best.push({ word: formatted, distance: dist, reason: reason, isPureGemination: isPureGemination });
     }
   }
 
-  best.sort((a, b) => a.distance - b.distance);
+  // Priority ranking: Pure gemination/vowel matches ALWAYS beat random substitutions!
+  best.sort((a, b) => {
+    if (a.isPureGemination && !b.isPureGemination) return -1;
+    if (!a.isPureGemination && b.isPureGemination) return 1;
+    return a.distance - b.distance;
+  });
+
   return best.slice(0, 3);
 }
 
