@@ -181,7 +181,7 @@ const SAMPLE_TEXT = `Rosu foolisho qinaawinoho. Mitte mittenti fooliishsho dirim
 Namba macciishshinanni niwaawe shiqqino. Ise rosu mine marino.
 Shiqqinoti qaranna cinaancho amado rosaanonnita Sidaamu Afii dandoo dhaabbachishshannote.`;
 
-// Grammatical Concord Rules (Hawassa University Sidaamu Syntax)
+// Grammatical Concord Rules (Hawassa University Sidaamu Syntax & Anbessa Teferra)
 const GRAMMAR_RULES = {
   "ani": {
     valid: ["emmo", "oommo", "eemmo", "amanna"],
@@ -190,13 +190,33 @@ const GRAMMAR_RULES = {
     msg: "Grammar concord: 'ani' (1st Person) requires verb ending '-emmo'"
   },
   "ati": {
-    valid: ["atto", "ootto", "aatto", "eetto"],
+    valid: ["atto", "ootto", "aatto", "eetto", "tto", "ttoo"],
     invalid: ["anno", "emmo", "oommo", "inohu"],
     suggest: "atto",
     msg: "Grammar concord: 'ati' (2nd Person) requires verb ending '-atto'"
   },
+  // Feminine 2nd-person vocative / direct address: 'tee' (you, female)
+  "tee": {
+    valid: ["ttoo", "tatto", "teetto", "tidhanno", "tinonni", "hadditto", "haddittoo"],
+    invalid: ["tto", "atto", "ootto", "anno", "ino"], // masculine 2sg forms like 'haritto'
+    suggest: "ttoo",
+    msg: "Gender concord: 'tee' (Feminine 2nd Person) requires feminine verb inflection (e.g. 'harittoo' / 'hadditto'), not masculine ('haritto')."
+  },
+  // Masculine 2nd-person vocative / direct address: 'koo' / 'kaa' (you, male)
+  "koo": {
+    valid: ["tto", "atto", "ootto"],
+    invalid: ["ttoo", "tatto", "teetto"],
+    suggest: "tto",
+    msg: "Gender concord: 'koo' (Masculine 2nd Person) requires masculine verb inflection."
+  },
+  "kaa": {
+    valid: ["tto", "atto", "ootto"],
+    invalid: ["ttoo", "tatto", "teetto"],
+    suggest: "tto",
+    msg: "Gender concord: 'kaa' (Masculine 2nd Person) requires masculine verb inflection."
+  },
   "ise": {
-    valid: ["tanno", "tino", "tidhanno", "teemmo", "tinote", "tannote"],
+    valid: ["tanno", "tino", "tidhanno", "teemmo", "tinote", "tannote", "ggino", "ffino", "ssino", "ttino"],
     invalid: ["anno", "ino", "emmo", "oommo", "inohu"],
     suggest: "tanno",
     msg: "Grammar concord: 'ise' (Feminine) requires verb ending '-tanno' / '-tino'"
@@ -215,7 +235,24 @@ const GRAMMAR_RULES = {
   }
 };
 
-// Check sentence-level grammatical agreements
+// Generalized Cushitic Phonological Assimilation Rules (Kawachi 2007, Abebe 1985)
+// Operates on ANY verb stem and suffix mathematically:
+function assimilateStemSuffix(stem, suffix) {
+  // 1. Liquid assimilation: r + t -> dd (e.g. har- + -tto -> hadd- + -tto -> haddittoo)
+  if (stem.endsWith("r") && suffix.startsWith("t")) {
+    return stem.slice(0, -1) + "dd" + suffix.slice(1);
+  }
+  // 2. Velar assimilation: g + t -> gg (e.g. dag- + -tino -> daggino)
+  if (stem.endsWith("g") && suffix.startsWith("t")) {
+    return stem.slice(0, -1) + "gg" + suffix.slice(1);
+  }
+  // 3. Labial assimilation: f + t -> ff (e.g. af- + -tino -> affino)
+  if (stem.endsWith("f") && suffix.startsWith("t")) {
+    return stem.slice(0, -1) + "ff" + suffix.slice(1);
+  }
+  // 4. Default concatenation
+  return stem + suffix;
+}
 // Incorporates Kramer & Anbessa Teferra (2020) 'Gender Switch in Sidaama'
 function checkGrammarAgreement(text) {
   const grammarIssues = [];
@@ -248,20 +285,35 @@ function checkGrammarAgreement(text) {
             const isActuallyValid = rule.valid.some(v => target.lower.endsWith(v));
             if (!isActuallyValid) {
               const stem = target.lower.slice(0, -inv.length);
-              let repl = stem + rule.suggest;
-              if (target.text[0] === target.text[0].toUpperCase()) {
-                repl = repl[0].toUpperCase() + repl.slice(1);
+              
+              // 1. Direct suffixation (e.g. har- + -ttoo -> harittoo)
+              const directForm = stem + rule.suggest;
+              // 2. Generalized phonological assimilation (Kawachi 2007: r+t -> dd, g+t -> gg)
+              const assimilatedForm = assimilateStemSuffix(stem, rule.suggest);
+
+              const suggestions = [];
+              const formatCase = (w) => target.text[0] === target.text[0].toUpperCase() ? w[0].toUpperCase() + w.slice(1) : w;
+
+              suggestions.push({
+                word: formatCase(directForm),
+                distance: 0.1,
+                reason: rule.msg
+              });
+
+              if (assimilatedForm !== directForm) {
+                suggestions.push({
+                  word: formatCase(assimilatedForm),
+                  distance: 0.1,
+                  reason: `Phonological assimilation (Kawachi 2007: stem consonant assimilated with suffix)`
+                });
               }
+
               grammarIssues.push({
                 original: target.text,
                 start: target.start,
                 end: target.end,
                 isGrammar: true,
-                suggestions: [{
-                  word: repl,
-                  distance: 0.1,
-                  reason: rule.msg
-                }]
+                suggestions: suggestions
               });
               break;
             }
