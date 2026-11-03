@@ -155,6 +155,59 @@ body {
   align-items: center;
 }
 
+/* Google Docs-style Autocomplete Bar */
+.autocomplete-bar {
+  display: none;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1.5rem;
+  background: #f0fdf4;
+  border-bottom: 1px solid #bbf7d0;
+  font-size: 0.8rem;
+  animation: fadeIn 0.15s ease-in-out;
+}
+
+.autocomplete-label {
+  color: #166534;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.autocomplete-chips {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.chip-suggestion {
+  background: white;
+  color: #15803d;
+  border: 1px solid #86efac;
+  padding: 0.2rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.chip-suggestion:hover, .chip-suggestion.active {
+  background: #16a34a;
+  color: white;
+  border-color: #16a34a;
+}
+
+.chip-suggestion kbd {
+  background: rgba(0,0,0,0.06);
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-family: monospace;
+}
+
 .pane-title {
   font-weight: 600;
   font-size: 0.9rem;

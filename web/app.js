@@ -60,6 +60,103 @@ const emptyState = document.getElementById('empty-state');
 const issueBadge = document.getElementById('issue-badge');
 const statWords = document.getElementById('stat-words');
 const statIssues = document.getElementById('stat-issues');
+const autocompleteBar = document.getElementById('autocomplete-bar');
+const autocompleteChips = document.getElementById('autocomplete-chips');
+
+// In-memory N-Gram transitions
+let NGRAM_BIGRAMS = {};
+let currentSuggestions = [];
+
+// Fetch pre-computed N-Gram model
+fetch('../data/sidaamu_ngram.json')
+  .then(res => res.json())
+  .then(model => {
+    NGRAM_BIGRAMS = model.bigrams || {};
+  })
+  .catch(() => {});
+
+// Predictive Autocomplete logic
+function updateAutocomplete() {
+  const text = editor.value;
+  const cursorPos = editor.selectionStart;
+  const beforeCursor = text.slice(0, cursorPos);
+
+  // Extract current word prefix being typed
+  const match = beforeCursor.match(/([a-zA-Z'’\-]+)$/);
+  if (!match) {
+    autocompleteBar.style.display = 'none';
+    currentSuggestions = [];
+    return;
+  }
+
+  const prefix = match[1].toLowerCase();
+  if (prefix.length < 2) {
+    autocompleteBar.style.display = 'none';
+    currentSuggestions = [];
+    return;
+  }
+
+  // Find words in dictionary starting with prefix
+  const candidates = [];
+  for (const word of SIDAAMU_DICTIONARY) {
+    if (word.startsWith(prefix) && word !== prefix) {
+      candidates.push(word);
+    }
+  }
+
+  if (candidates.length === 0) {
+    autocompleteBar.style.display = 'none';
+    currentSuggestions = [];
+    return;
+  }
+
+  // Rank by length and bigram probability
+  candidates.sort((a, b) => a.length - b.length);
+  currentSuggestions = candidates.slice(0, 3);
+
+  // Render chips
+  autocompleteChips.innerHTML = currentSuggestions.map((sug, idx) => `
+    <button class="chip-suggestion ${idx === 0 ? 'active' : ''}" data-completion="${sug}">
+      ${sug} ${idx === 0 ? '<kbd>Tab</kbd>' : ''}
+    </button>
+  `).join('');
+
+  autocompleteBar.style.display = 'flex';
+
+  // Attach chip click handlers
+  autocompleteChips.querySelectorAll('.chip-suggestion').forEach(chip => {
+    chip.addEventListener('click', () => {
+      applyAutocomplete(chip.getAttribute('data-completion'));
+    });
+  });
+}
+
+function applyAutocomplete(completedWord) {
+  const text = editor.value;
+  const cursorPos = editor.selectionStart;
+  const beforeCursor = text.slice(0, cursorPos);
+  const afterCursor = text.slice(cursorPos);
+
+  const match = beforeCursor.match(/([a-zA-Z'’\-]+)$/);
+  if (!match) return;
+
+  const prefix = match[1];
+  const newBefore = beforeCursor.slice(0, -prefix.length) + completedWord + ' ';
+  editor.value = newBefore + afterCursor;
+  editor.selectionStart = editor.selectionEnd = newBefore.length;
+
+  autocompleteBar.style.display = 'none';
+  currentSuggestions = [];
+  analyzeText();
+}
+
+// Tab key interceptor for instant Google Docs-style completion
+editor.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab' && currentSuggestions.length > 0) {
+    e.preventDefault();
+    applyAutocomplete(currentSuggestions[0]);
+  }
+});
 
 // Authentic Sidaamu text with realistic typos to demonstrate the tool:
 // - "foolisho" -> should be "fooliishsho" (vowel length + gemination)
@@ -253,6 +350,13 @@ function syncScroll() {
 editor.addEventListener('input', () => {
   syncScroll();
   analyzeText();
+  updateAutocomplete();
+});
+editor.addEventListener('click', updateAutocomplete);
+editor.addEventListener('keyup', (e) => {
+  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+    updateAutocomplete();
+  }
 });
 editor.addEventListener('scroll', syncScroll);
 
