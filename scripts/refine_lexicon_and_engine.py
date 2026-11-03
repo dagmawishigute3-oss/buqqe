@@ -45,14 +45,18 @@ def refine():
         if re.match(r"^[a-z'’\-]+$", w) and len(w) > 1:
             cleaned[w] = count
 
-    # 2. Add productive Sidaamu singulative/diminutive derivations
-    # -tta (fem singulative, e.g. harritta)
-    # -tte (fem singulative)
-    # -cho (masc singulative, e.g. harricho)
-    # -choho, -ttate, -ttanni
+    # 2. Add productive Sidaamu singulative/diminutive derivations & daily verbal paradigms
     additional_derivations = [
+        # Nominal
         "harritta", "harrittate", "harrittanni", "harricho", "harrichoho", "harre",
-        "oosoote", "oosichote", "oosichonnite", "oosichora", "beettote", "beettoti"
+        "oosoote", "oosichote", "oosichonnite", "oosichora", "beettote", "beettoti",
+        
+        # Daily verbal paradigms (hosa = to spend the day)
+        "hossootto", "hossoottooni", "hosseemmo", "hosseemmooni", "hossooni", 
+        "hossino", "hossanno", "hosshitanno", "hoshsho", "hosi", "hosa",
+        
+        # Common greeting & question particles
+        "mama", "mamira", "mamitenni", "hiitto", "hiittoo", "mayi", "mayira", "ayee", "ayiraho"
     ]
     for w in additional_derivations:
         cleaned[w] = cleaned.get(w, 0) + 50

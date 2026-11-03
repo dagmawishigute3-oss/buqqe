@@ -368,10 +368,16 @@ function analyzeText() {
   while ((match = regex.exec(text)) !== null) {
     const word = match[0];
     const clean = word.toLowerCase().replace(/['’\-]/g, '');
+
+    // Catch phonotactic violation: In Sidaamu Afoo, letters NEVER repeat 3+ times!
+    // e.g. 'hossootoooooooooooooooo' has 3+ 'o's
+    const hasExcessiveRepeats = /([a-z])\1{2,}/i.test(word);
     
-    // Check if word is valid directly or with suffix stripping
-    let isValid = SIDAAMU_DICTIONARY.has(clean);
-    if (!isValid) {
+    // Check if word is valid directly
+    let isValid = SIDAAMU_DICTIONARY.has(clean) && !hasExcessiveRepeats;
+
+    // Check suffix stripping ONLY if there are no 3+ letter repeats
+    if (!isValid && !hasExcessiveRepeats) {
       for (const suf of SUFFIXES) {
         if (clean.endsWith(suf) && clean.length > suf.length + 2) {
           const stem = clean.slice(0, -suf.length);
@@ -383,17 +389,35 @@ function analyzeText() {
       }
     }
 
-    if (!isValid && clean.length > 2) {
-      const suggestions = getSuggestions(word);
-      if (suggestions.length > 0) {
-        issues.push({
-          original: word,
-          start: match.index,
-          end: match.index + word.length,
-          isGrammar: false,
-          suggestions: suggestions
-        });
+    if (!isValid && clean.length > 1) {
+      // If the word has 3+ repeats, normalize it first: collapse 3+ repeats down to 2
+      const normalizedClean = clean.replace(/([a-z])\1{2,}/g, '$1$1');
+      let suggestions = getSuggestions(normalizedClean);
+
+      // If no suggestion found, also try collapsing to single letter
+      if (suggestions.length === 0 && hasExcessiveRepeats) {
+        const singleCollapsed = clean.replace(/([a-z])\1{2,}/g, '$1');
+        suggestions = getSuggestions(singleCollapsed);
       }
+
+      // If STILL no close match, provide a fallback alert so it's NEVER silently ignored!
+      if (suggestions.length === 0) {
+        suggestions = [{
+          word: hasExcessiveRepeats ? normalizedClean : clean,
+          distance: 2.0,
+          reason: hasExcessiveRepeats ? 
+            "Qubee lowo geeshsha daggino (Letter repeated excessively; max 2 in Sidaamu Afoo)" :
+            "Tini qaale dikarantino (Unrecognized word; verify spelling)"
+        }];
+      }
+
+      issues.push({
+        original: word,
+        start: match.index,
+        end: match.index + word.length,
+        isGrammar: false,
+        suggestions: suggestions
+      });
     }
   }
 
