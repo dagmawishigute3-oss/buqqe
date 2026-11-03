@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="sid">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Afii-Grammarly — Sidaamu Afoo Writing & Orthography Assistant</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-brand">
+      <div class="logo-badge">AF</div>
+      <div class="brand-text">
+        <h1>Afii-Grammarly</h1>
+        <span class="sub-brand">Sidaamu Afoo Smart Orthography Assistant</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <div class="badge-tag">Hawassa Univ. NLP Rules</div>
+      <button id="btn-sample" class="btn btn-secondary">Load Sample Text</button>
+      <button id="btn-clear" class="btn btn-ghost">Clear</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    
+    <!-- Left: Writing Area -->
+    <section class="editor-pane">
+      <div class="editor-header">
+        <span class="pane-title">Borro Borreessi (Type or Paste Text)</span>
+        <div class="stats-bar">
+          <span id="stat-words">0 words</span>
+          <span class="stat-divider">•</span>
+          <span id="stat-issues">0 issues found</span>
+        </div>
+      </div>
+
+      <div class="editor-container">
+        <!-- Live highlighting backdrop -->
+        <div id="backdrop" class="backdrop">
+          <div id="highlights" class="highlights"></div>
+        </div>
+        <!-- Actual Textarea input -->
+        <textarea id="editor" placeholder="Konne aana Sidaamu Afii borro borreessi woy kassi (Type or paste Sidaamu Afoo text here to check spelling, vowel length, and consonant gemination)..." spellcheck="false"></textarea>
+      </div>
+
+      <div class="editor-footer">
+        <div class="status-indicator">
+          <span class="status-dot"></span>
+          <span id="status-text">Ready • 10,000+ words indexed</span>
+        </div>
+        <button id="btn-check" class="btn btn-primary">Check Text</button>
+      </div>
+    </section>
+
+    <!-- Right: Smart Suggestions Sidebar -->
+    <aside class="sidebar-pane">
+      <div class="sidebar-header">
+        <h2>Suggestions & Corrections</h2>
+        <span id="issue-badge" class="issue-counter">0 Issues</span>
+      </div>
+
+      <div id="suggestions-list" class="suggestions-container">
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">✨</div>
+          <h3>Guutote! (Looking Good)</h3>
+          <p>Borro'ne giddoyidi so'ro dinokki woy borro shiishshi (No orthography errors detected. Paste or type text to check).</p>
+        </div>
+      </div>
+
+      <!-- Orthography Rule Guide Card -->
+      <div class="rules-card">
+        <h3>💡 Sidaamu Afoo Orthography Tips</h3>
+        <ul>
+          <li><strong>Vowel Length:</strong> Distinguish short (<em>a, e</em>) from long (<em>aa, ee</em>). Changing length alters word meaning.</li>
+          <li><strong>Gemination:</strong> Double consonants (<em>bb, shsh, tt</em>) reflect held sounds in Cushitic phonology.</li>
+          <li><strong>Ejectives:</strong> Standard Latin uses <em>x, q, c, ph</em> for glottalized consonants.</li>
+        </ul>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
