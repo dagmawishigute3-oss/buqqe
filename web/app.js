@@ -216,6 +216,7 @@ const GRAMMAR_RULES = {
 };
 
 // Check sentence-level grammatical agreements
+// Incorporates Kramer & Anbessa Teferra (2020) 'Gender Switch in Sidaama'
 function checkGrammarAgreement(text) {
   const grammarIssues = [];
   const words = [];
@@ -231,13 +232,15 @@ function checkGrammarAgreement(text) {
     });
   }
 
+  // Morphophonemic assimilated feminine suffixes (Kawachi 2007)
+  const assimilatedFem = ["ggino", "ffino", "ddino", "ssino", "ttino", "tanno", "tino"];
+
   for (let i = 0; i < words.length; i++) {
     const w = words[i];
 
     // 1. Pronoun-Verb Concord
     if (GRAMMAR_RULES[w.lower]) {
       const rule = GRAMMAR_RULES[w.lower];
-      // Search subsequent words in the clause for the verb
       const lookahead = words.slice(i + 1, Math.min(i + 6, words.length));
       for (const target of lookahead) {
         for (const inv of rule.invalid) {
@@ -267,7 +270,38 @@ function checkGrammarAgreement(text) {
       }
     }
 
-    // 2. Singular Quantifier + Collective Noun: 'mitto manna' -> 'mitto mancho'
+    // 2. Kramer & Anbessa Teferra (2020): Gender Switch in Plural Nominals
+    // Plural subjects (manna, ooso, meento, -uwwa) trigger FEMININE verb agreement!
+    const pluralNouns = ["manna", "ooso", "meento", "ayidde", "cimeeyye", "rosaano"];
+    const isPluralSubj = pluralNouns.includes(w.lower) || w.lower.endsWith("uwwa") || w.lower.endsWith("oolle");
+    
+    if (isPluralSubj && i < words.length - 1) {
+      const lookahead = words.slice(i + 1, Math.min(i + 5, words.length));
+      for (const target of lookahead) {
+        const hasFem = target.lower.includes("t") || assimilatedFem.some(s => target.lower.endsWith(s));
+        if (!hasFem && (target.lower.endsWith("ino") || target.lower.endsWith("anno")) && target.lower.length > 4) {
+          const stem = target.lower.endsWith("ino") ? target.lower.slice(0, -3) : target.lower.slice(0, -4);
+          let repl = stem + (target.lower.endsWith("ino") ? "tino" : "tanno");
+          if (target.text[0] === target.text[0].toUpperCase()) {
+            repl = repl[0].toUpperCase() + repl.slice(1);
+          }
+          grammarIssues.push({
+            original: target.text,
+            start: target.start,
+            end: target.end,
+            isGrammar: true,
+            suggestions: [{
+              word: repl,
+              distance: 0.1,
+              reason: `Gender switch: Plural noun '${w.text}' triggers feminine verb agreement in Sidaama (Anbessa Teferra 2020).`
+            }]
+          });
+          break;
+        }
+      }
+    }
+
+    // 3. Singular Quantifier + Collective Noun: 'mitto manna' -> 'mitto mancho'
     if (["mitto", "mitte"].includes(w.lower) && i < words.length - 1) {
       const nextW = words[i + 1];
       if (nextW.lower === "manna") {
