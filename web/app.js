@@ -286,21 +286,24 @@ function checkGrammarAgreement(text) {
             if (!isActuallyValid) {
               const stem = target.lower.slice(0, -inv.length);
               
-              // 1. Direct suffixation (e.g. har- + -ttoo -> harittoo)
-              const directForm = stem + rule.suggest;
+              // 1. Direct suffixation
+              let directForm = stem + rule.suggest;
               // 2. Generalized phonological assimilation (Kawachi 2007: r+t -> dd, g+t -> gg)
-              const assimilatedForm = assimilateStemSuffix(stem, rule.suggest);
+              let assimilatedForm = assimilateStemSuffix(stem, rule.suggest);
 
               const suggestions = [];
               const formatCase = (w) => target.text[0] === target.text[0].toUpperCase() ? w[0].toUpperCase() + w.slice(1) : w;
 
-              suggestions.push({
-                word: formatCase(directForm),
-                distance: 0.1,
-                reason: rule.msg
-              });
+              // CRITICAL BUG FIX: Never suggest the identical word that was typed!
+              if (directForm.toLowerCase() !== target.lower) {
+                suggestions.push({
+                  word: formatCase(directForm),
+                  distance: 0.1,
+                  reason: rule.msg
+                });
+              }
 
-              if (assimilatedForm !== directForm) {
+              if (assimilatedForm !== directForm && assimilatedForm.toLowerCase() !== target.lower) {
                 suggestions.push({
                   word: formatCase(assimilatedForm),
                   distance: 0.1,
@@ -308,13 +311,30 @@ function checkGrammarAgreement(text) {
                 });
               }
 
-              grammarIssues.push({
-                original: target.text,
-                start: target.start,
-                end: target.end,
-                isGrammar: true,
-                suggestions: suggestions
-              });
+              // Also check if dictionary has a canonical Cushitic perfective/imperfective match
+              // e.g. for root 'hos-', check 'hossootto'
+              for (const dictWord of SIDAAMU_DICTIONARY) {
+                if (dictWord.startsWith(stem.slice(0, 3)) && (dictWord.endsWith("ootto") || dictWord.endsWith("atto"))) {
+                  if (dictWord.toLowerCase() !== target.lower && !suggestions.some(s => s.word.toLowerCase() === dictWord)) {
+                    suggestions.push({
+                      word: formatCase(dictWord),
+                      distance: 0.15,
+                      reason: `Canonical 2nd-person verbal inflection (${dictWord})`
+                    });
+                    break;
+                  }
+                }
+              }
+
+              if (suggestions.length > 0) {
+                grammarIssues.push({
+                  original: target.text,
+                  start: target.start,
+                  end: target.end,
+                  isGrammar: true,
+                  suggestions: suggestions
+                });
+              }
               break;
             }
           }
@@ -488,13 +508,29 @@ function analyzeText() {
 
       // If STILL no close match, provide a fallback alert so it's NEVER silently ignored!
       if (suggestions.length === 0) {
-        suggestions = [{
-          word: hasExcessiveRepeats ? normalizedClean : clean,
-          distance: 2.0,
-          reason: hasExcessiveRepeats ? 
-            "Qubee lowo geeshsha daggino (Letter repeated excessively; max 2 in Sidaamu Afoo)" :
-            "Tini qaale dikarantino (Unrecognized word; verify spelling)"
-        }];
+        // Look for the closest root starting with the first 3 letters
+        let rootSuggestions = [];
+        const prefix3 = clean.slice(0, 3);
+        for (const dictWord of SIDAAMU_DICTIONARY) {
+          if (dictWord.startsWith(prefix3) && dictWord.length >= 4) {
+            rootSuggestions.push(dictWord);
+            if (rootSuggestions.length >= 2) break;
+          }
+        }
+
+        if (rootSuggestions.length > 0) {
+          suggestions = rootSuggestions.map(rw => ({
+            word: rw,
+            distance: 1.5,
+            reason: `Danchare buuxi: Tini qaale dikarantino (Close root: ${rw})`
+          }));
+        } else {
+          suggestions = [{
+            word: null, // NO button replacing with itself!
+            distance: 2.0,
+            reason: "Tini qaale dikarantino (Unrecognized word; check spelling)"
+          }];
+        }
       }
 
       issues.push({
@@ -567,7 +603,7 @@ function renderResults(text, issues) {
       </div>
       <div class="reason-text">${topSug.reason}</div>
       <div class="card-action">
-        ${issue.suggestions.map(s => `
+        ${issue.suggestions.filter(s => s.word && s.word.toLowerCase() !== issue.original.toLowerCase()).map(s => `
           <button class="btn-fix" data-original="${escapeHtml(issue.original)}" data-replacement="${escapeHtml(s.word)}">
             Woyyeessi → <strong>${escapeHtml(s.word)}</strong>
           </button>
