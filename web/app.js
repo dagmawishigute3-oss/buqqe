@@ -39,17 +39,32 @@ baseWords.forEach(w => {
   });
 });
 
-// Try to fetch expanded external lexicon if present
+// Load 30,584+ words from expanded lexicon bundle if available
+if (window.EXPANDED_LEXICON && Array.isArray(window.EXPANDED_LEXICON)) {
+  window.EXPANDED_LEXICON.forEach(w => SIDAAMU_DICTIONARY.add(w.toLowerCase()));
+  console.log(`Loaded ${window.EXPANDED_LEXICON.length.toLocaleString()} words from bundle.`);
+}
+
+// Try to fetch expanded external lexicon if present as fallback
 fetch('../data/sidaamu_lexicon.json')
   .then(res => res.json())
   .then(data => {
     Object.keys(data).forEach(w => SIDAAMU_DICTIONARY.add(w.toLowerCase()));
-    document.getElementById('status-text').textContent = `Qixxaawino • ${SIDAAMU_DICTIONARY.size.toLocaleString()}+ qaale noo`;
+    updateStatusDisplay();
   })
   .catch(() => {
-    // Uses pre-loaded embedded dictionary
-    document.getElementById('status-text').textContent = `Qixxaawino • ${SIDAAMU_DICTIONARY.size.toLocaleString()}+ qaale noo`;
+    updateStatusDisplay();
   });
+
+function updateStatusDisplay() {
+  const statusEl = document.getElementById('status-text');
+  if (statusEl) {
+    statusEl.textContent = `Qixxaawino • ${SIDAAMU_DICTIONARY.size.toLocaleString()}+ qaale noo`;
+  }
+}
+
+// Initial status render
+updateStatusDisplay();
 
 // DOM Elements
 const editor = document.getElementById('editor');
