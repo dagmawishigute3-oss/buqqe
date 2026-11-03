@@ -158,17 +158,121 @@ editor.addEventListener('keydown', (e) => {
   }
 });
 
-// Authentic Sidaamu text with realistic typos to demonstrate the tool:
-// - "foolisho" -> should be "fooliishsho" (vowel length + gemination)
-// - "tonaa sete" -> "sette"
-// - "namba" -> should be "nabbamba" (gemination)
-// - "dando" -> should be "dandoo" (long vowel)
-// - "boressammite" -> should be "borreessammite" (gemination)
-const SAMPLE_TEXT = `Rosu foolisho qinaawinoho. Mitte mittenti fooliishsho dirimu garinni mitto guulchonna tonaa sete woy tonaa lame roso amaddino. 
-Namba macciishshinanni niwaawe shiqqino. Tenne niwaawe ummano fooliishshote guulchinni sirtinote. 
-Shiqqinoti qaranna cinaancho amado rosaanonnita Sidaamu Afii dando, afuullaanchonna boressammite egenno dhaabbachishshannote.`;
+// Authentic Sidaamu text demonstrating both Orthography and Grammar Concord:
+// - "foolisho" -> typo for "fooliishsho" (vowel length + gemination)
+// - "namba" -> typo for "nabbamba" (gemination)
+// - "Ise ... marino" -> Grammar Concord: Feminine subject 'ise' requires 'martanno'
+const SAMPLE_TEXT = `Rosu foolisho qinaawinoho. Mitte mittenti fooliishsho dirimu garinni mitto guulchonna tonaa sette woy tonaa lame roso amaddino. 
+Namba macciishshinanni niwaawe shiqqino. Ise rosu mine marino.
+Shiqqinoti qaranna cinaancho amado rosaanonnita Sidaamu Afii dandoo dhaabbachishshannote.`;
 
-// Levenshtein distance with Cushitic weights (vowel length & gemination)
+// Grammatical Concord Rules (Hawassa University Sidaamu Syntax)
+const GRAMMAR_RULES = {
+  "ani": {
+    valid: ["emmo", "oommo", "eemmo", "amanna"],
+    invalid: ["anno", "tanno", "atto", "tatto", "inohu", "inote"],
+    suggest: "emmo",
+    msg: "Grammar concord: 'ani' (1st Person) requires verb ending '-emmo'"
+  },
+  "ati": {
+    valid: ["atto", "ootto", "aatto", "eetto"],
+    invalid: ["anno", "emmo", "oommo", "inohu"],
+    suggest: "atto",
+    msg: "Grammar concord: 'ati' (2nd Person) requires verb ending '-atto'"
+  },
+  "ise": {
+    valid: ["tanno", "tino", "tidhanno", "teemmo", "tinote", "tannote"],
+    invalid: ["anno", "ino", "emmo", "oommo", "inohu"],
+    suggest: "tanno",
+    msg: "Grammar concord: 'ise' (Feminine) requires verb ending '-tanno' / '-tino'"
+  },
+  "isi": {
+    valid: ["anno", "ino", "idhanno", "inohu", "annote", "inote"],
+    invalid: ["tanno", "tino", "emmo", "oommo", "atto"],
+    suggest: "anno",
+    msg: "Grammar concord: 'isi' (Masculine) requires verb ending '-anno' / '-ino'"
+  },
+  "ninke": {
+    valid: ["nno", "noommo", "neemmo"],
+    invalid: ["emmo", "atto", "tanno", "anno"],
+    suggest: "nno",
+    msg: "Grammar concord: 'ninke' (1st Plural) requires verb ending '-nno'"
+  }
+};
+
+// Check sentence-level grammatical agreements
+function checkGrammarAgreement(text) {
+  const grammarIssues = [];
+  const words = [];
+  const regex = /\b[a-zA-Z'’\-]+\b/g;
+  let match;
+
+  while ((match = regex.exec(text)) !== null) {
+    words.push({
+      text: match[0],
+      lower: match[0].toLowerCase().replace(/['’\-]/g, ''),
+      start: match.index,
+      end: match.index + match[0].length
+    });
+  }
+
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+
+    // 1. Pronoun-Verb Concord
+    if (GRAMMAR_RULES[w.lower]) {
+      const rule = GRAMMAR_RULES[w.lower];
+      // Search subsequent words in the clause for the verb
+      const lookahead = words.slice(i + 1, Math.min(i + 6, words.length));
+      for (const target of lookahead) {
+        for (const inv of rule.invalid) {
+          if (target.lower.endsWith(inv) && target.lower.length > inv.length + 2) {
+            const isActuallyValid = rule.valid.some(v => target.lower.endsWith(v));
+            if (!isActuallyValid) {
+              const stem = target.lower.slice(0, -inv.length);
+              let repl = stem + rule.suggest;
+              if (target.text[0] === target.text[0].toUpperCase()) {
+                repl = repl[0].toUpperCase() + repl.slice(1);
+              }
+              grammarIssues.push({
+                original: target.text,
+                start: target.start,
+                end: target.end,
+                isGrammar: true,
+                suggestions: [{
+                  word: repl,
+                  distance: 0.1,
+                  reason: rule.msg
+                }]
+              });
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    // 2. Singular Quantifier + Collective Noun: 'mitto manna' -> 'mitto mancho'
+    if (["mitto", "mitte"].includes(w.lower) && i < words.length - 1) {
+      const nextW = words[i + 1];
+      if (nextW.lower === "manna") {
+        grammarIssues.push({
+          original: nextW.text,
+          start: nextW.start,
+          end: nextW.end,
+          isGrammar: true,
+          suggestions: [{
+            word: nextW.text[0] === 'M' ? 'Mancho' : 'mancho',
+            distance: 0.1,
+            reason: "Number concord: 'mitto' requires singular 'mancho', not collective 'manna'"
+          }]
+        });
+      }
+    }
+  }
+
+  return grammarIssues;
+}
 function cushiticDistance(w1, w2) {
   if (w1 === w2) return 0;
   
@@ -229,10 +333,11 @@ function getSuggestions(rawWord) {
 // Analyze current document
 function analyzeText() {
   const text = editor.value;
-  const wordTokens = [];
+  let issues = [];
   const regex = /\b[a-zA-Z'’\-]+\b/g;
   let match;
 
+  // 1. Orthography / Spelling check
   while ((match = regex.exec(text)) !== null) {
     const word = match[0];
     const clean = word.toLowerCase().replace(/['’\-]/g, '');
@@ -254,17 +359,31 @@ function analyzeText() {
     if (!isValid && clean.length > 2) {
       const suggestions = getSuggestions(word);
       if (suggestions.length > 0) {
-        wordTokens.push({
+        issues.push({
           original: word,
           start: match.index,
           end: match.index + word.length,
+          isGrammar: false,
           suggestions: suggestions
         });
       }
     }
   }
 
-  renderResults(text, wordTokens);
+  // 2. Syntactic Grammar Concord check
+  const grammarIssues = checkGrammarAgreement(text);
+  
+  // Combine issues (avoiding duplicates if a word has both)
+  grammarIssues.forEach(g => {
+    if (!issues.some(item => item.start === g.start && item.end === g.end)) {
+      issues.push(g);
+    }
+  });
+
+  // Sort by appearance in text
+  issues.sort((a, b) => a.start - b.start);
+
+  renderResults(text, issues);
 }
 
 // Render UI Highlights and Suggestions
@@ -288,7 +407,8 @@ function renderResults(text, issues) {
 
   issues.forEach(issue => {
     highlightedHtml += escapeHtml(text.substring(lastIndex, issue.start));
-    highlightedHtml += `<mark class="typo">${escapeHtml(issue.original)}</mark>`;
+    const markClass = issue.isGrammar ? 'grammar' : 'typo';
+    highlightedHtml += `<mark class="${markClass}">${escapeHtml(issue.original)}</mark>`;
     lastIndex = issue.end;
   });
   highlightedHtml += escapeHtml(text.substring(lastIndex));
@@ -298,13 +418,15 @@ function renderResults(text, issues) {
   suggestionsList.innerHTML = '';
   issues.forEach((issue, idx) => {
     const card = document.createElement('div');
-    card.className = 'suggestion-card';
+    card.className = `suggestion-card ${issue.isGrammar ? 'grammar-card' : ''}`;
 
     const topSug = issue.suggestions[0];
+    const categoryTag = issue.isGrammar ? 'Seera (Grammar)' : `${Math.round(Math.max(60, 100 - topSug.distance * 25))}% garaho`;
+
     card.innerHTML = `
       <div class="card-header">
         <span class="original-word">${escapeHtml(issue.original)}</span>
-        <span class="confidence-tag">${Math.round(Math.max(60, 100 - topSug.distance * 25))}% garaho</span>
+        <span class="confidence-tag">${categoryTag}</span>
       </div>
       <div class="reason-text">${topSug.reason}</div>
       <div class="card-action">

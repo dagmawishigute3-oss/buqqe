@@ -262,6 +262,12 @@ body {
   color: transparent;
 }
 
+.highlights mark.grammar {
+  background-color: transparent;
+  border-bottom: 2px wavy #f59e0b; /* Amber wavy line for grammar */
+  color: transparent;
+}
+
 textarea#editor {
   z-index: 2;
   background: transparent;
@@ -339,6 +345,10 @@ textarea#editor {
   padding: 1rem;
   box-shadow: 0 1px 3px rgba(0,0,0,0.05);
   transition: transform 0.1s ease;
+}
+
+.suggestion-card.grammar-card {
+  border-left-color: #f59e0b; /* Amber for grammar */
 }
 
 .suggestion-card:hover {
