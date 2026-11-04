@@ -34,13 +34,13 @@ let SIDAAMU_DICTIONARY = new Set([
   "kalaqama", "ayirrinye", "hatto", "taalo", "aa"
 ]);
 
-// Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 5)
+// Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 4-7)
 // Quantifier clitics: baal-a-nku -> baalanku / baalunku, mittu-nka -> mittunka (Kawachi 2007 §4.1.6)
 const L_QUANT = ["nku", "nka", "nta", "nti"];
 const L1_CONJ = ["nna", "no", "hono", "teno", "ti"];
-const L2_CASE_CONVERB = ["senni", "nniiti", "tenniiti", "tenni", "teenti", "ra", "wa", "nni", "ha", "ho", "te", "ti"];
+const L2_CASE_CONVERB = ["senni", "nniiti", "tenniiti", "tenni", "teenti", "geeshsha", "ra", "wa", "nni", "ha", "ho", "te", "ti", "ta", "ro", "uro", "tiro"];
 const L3_NEG = ["kki", "nnaancho"];
-const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "oolle", "cho", "tte", "tta", "imma"];
+const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "oolle", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye"];
 const L5_PASS_VERB = [
   "lanni", "amanni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna",
   "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinonni"
@@ -50,9 +50,15 @@ const L5_PASS_VERB = [
 function isValidAgglutinativeWord(w) {
   if (SIDAAMU_DICTIONARY.has(w)) return true;
 
+  // Prefix Negation (Kawachi 2007 §5.5: di- + verb, e.g. di-dagino, di-afino)
+  if (w.startsWith("di") && w.length >= 5) {
+    const affirmative = w.slice(2);
+    if (SIDAAMU_DICTIONARY.has(affirmative) || isValidAgglutinativeWord(affirmative)) return true;
+  }
+
   // Universal Quantifier Determiner Clitics (Kawachi 2007 §4.1.6)
   for (const q of L_QUANT) {
-    if (w.endsWith(q) && w.length > q.length + 2) {
+    if (w.endsWith(q) && w.length >= q.length + 2) {
       const stem = w.slice(0, -q.length);
       if (SIDAAMU_DICTIONARY.has(stem)) return true;
       for (const tv of ["a", "u", "i", "e", "o"]) {
@@ -65,7 +71,7 @@ function isValidAgglutinativeWord(w) {
 
   // Layer 1: Conjunction (-nna, -no)
   for (const c of L1_CONJ) {
-    if (w.endsWith(c) && w.length > c.length + 2) {
+    if (w.endsWith(c) && w.length >= c.length + 2) {
       const stem = w.slice(0, -c.length);
       if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem)) return true;
       w = stem;
@@ -73,15 +79,20 @@ function isValidAgglutinativeWord(w) {
     }
   }
 
-  // Layer 2: Case / Converb (-senni, -ha, -ho, -te, -ra)
+  // Layer 2: Case / Converb (-senni, -ha, -ho, -te, -ra, -nni)
   for (const c of L2_CASE_CONVERB) {
-    if (w.endsWith(c) && w.length > c.length + 2) {
+    if (w.endsWith(c) && w.length >= c.length + 2) {
       const stem = w.slice(0, -c.length);
+      // Feminine modifier -ta attaches only to feminine bases (dancha-ta, mitte-ta); masculine -i stems never take -ta
+      if (c === "ta" && stem.endsWith("i")) continue;
+
       if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem)) return true;
-      for (const tv of ["e", "o", "a", "i", "u"]) {
-        const altStem = stem.slice(0, -1) + tv;
-        if (SIDAAMU_DICTIONARY.has(altStem) || isValidAgglutinativeWord(altStem)) return true;
-        if (SIDAAMU_DICTIONARY.has(stem + tv)) return true;
+      // In Cushitic nominals, masculine citation vowel (-o, -e) alternates to -i- before case markers (Kawachi 2007 §4.2)
+      if (stem.endsWith("i") && c !== "ta") {
+        for (const tv of ["o", "e"]) {
+          const altStem = stem.slice(0, -1) + tv;
+          if (SIDAAMU_DICTIONARY.has(altStem) || isValidAgglutinativeWord(altStem)) return true;
+        }
       }
       w = stem;
       break;
@@ -90,7 +101,7 @@ function isValidAgglutinativeWord(w) {
 
   // Layer 3: Negative (-kki)
   for (const c of L3_NEG) {
-    if (w.endsWith(c) && w.length > c.length + 2) {
+    if (w.endsWith(c) && w.length >= c.length + 2) {
       const stem = w.slice(0, -c.length);
       if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem)) return true;
       w = stem;
@@ -98,13 +109,14 @@ function isValidAgglutinativeWord(w) {
     }
   }
 
-  // Layer 4: Plural / Nominalizer (-ubba, -ooshshe, -imma)
+  // Layer 4: Plural / Nominalizer (-ubba, -ooshshe, -imma, -aancho)
   for (const c of L4_NOM_PLUR) {
-    if (w.endsWith(c) && w.length > c.length + 2) {
+    if (w.endsWith(c) && w.length >= c.length + 2) {
       const stem = w.slice(0, -c.length);
       if (SIDAAMU_DICTIONARY.has(stem)) return true;
       for (const tv of ["o", "e", "a", "i", "u"]) {
         if (SIDAAMU_DICTIONARY.has(stem + tv)) return true;
+        if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv)) return true;
       }
       w = stem;
       break;
@@ -113,7 +125,7 @@ function isValidAgglutinativeWord(w) {
 
   // Layer 5: Passive / Aspect (-lanni, -anno)
   for (const c of L5_PASS_VERB) {
-    if (w.endsWith(c) && w.length > c.length + 2) {
+    if (w.endsWith(c) && w.length >= c.length + 2) {
       const stem = w.slice(0, -c.length);
       if (SIDAAMU_DICTIONARY.has(stem)) return true;
       for (const tv of ["a", "e", "i", "o", "u"]) {

@@ -63,6 +63,11 @@ const testCases = [
     name: "Phonotactic Violation: hossootoooooooooooooooo",
     text: "hossootoooooooooooooooo",
     expectedIssues: 1
+  },
+  {
+    name: "Kawachi §4.1 Abstract Noun + Case + Conjunction: Amimmatenna (for motherhood and)",
+    text: "Amimmatenna",
+    expectedIssues: 0
   }
 ];
 
