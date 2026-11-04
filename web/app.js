@@ -38,12 +38,16 @@ let SIDAAMU_DICTIONARY = new Set([
 // Quantifier clitics: baal-a-nku -> baalanku / baalunku, mittu-nka -> mittunka (Kawachi 2007 §4.1.6)
 const L_QUANT = ["nku", "nka", "nta", "nti"];
 const L1_CONJ = ["nna", "no", "hono", "teno", "ti"];
-const L2_CASE_CONVERB = ["senni", "nniiti", "tenniiti", "tenni", "teenti", "geeshsha", "ra", "wa", "nni", "ha", "ho", "te", "ti", "ta", "ro", "uro", "tiro"];
+const L2_CASE_CONVERB = [
+  "senni", "nniiti", "tenniiti", "tenni", "teenti", "geeshsha", "ra", "wa", "nni",
+  "ha", "ho", "te", "ti", "ta", "ro", "uro", "tiro", "aana", "giddo", "le", "aate", "ate"
+];
 const L3_NEG = ["kki", "nnaancho"];
 const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "oolle", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye"];
 const L5_PASS_VERB = [
   "lanni", "amanni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna",
-  "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinonni"
+  "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinonni",
+  "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa"
 ];
 
 // Recursive Cushitic Agglutinative Chain Validator (Kawachi 2007, Anbessa Teferra 2000)
