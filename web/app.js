@@ -26,8 +26,9 @@ let SIDAAMU_DICTIONARY = new Set([
   "hosa", "hositto", "hosootto", "mama", "hiikka", "ga'a", "mami", "ki'ne", "kine", "dayemmo",
   "feya", "ha'ne", "hane", "ka'a", "ka'e",
   "keere", "keereho", "keerunni", "faaro", "ficho", "ficheechambalaalla", "luwa",
-  "woma", "motichoha", "ama", "anna", "rodoo", "beetto", "beetti", "ooso", "mancho",
-  "manna", "mannu", "barra", "hashsha", "soodo", "hawaro", "saate", "buna", "hawaassa",
+  "woma", "motichoha", "ama", "anna", "rodoo", "beetto", "beetti", "ooso", "oosso", "mancho",
+  "manna", "mannu", "barra", "hashsha", "soodo", "hawaro", "saate", "buna", "hawaassa", "hawassa",
+  "anbessa", "battinye",
 
   // Civic, Legal & Cultural Foundation Lemmas (Headwords only)
   "baala", "farco", "sircho", "qoosso", "afama", "kalqe", "keere",
@@ -43,7 +44,7 @@ const L1_CONJ = ["nna", "no", "hono", "teno", "ti", "yi", "ya", "si", "se", "nke
 const L2_CASE_CONVERB = [
   "senni", "nniiti", "tenniiti", "tenni", "teenti", "geeshsha", "ra", "wa", "nni",
   "ha", "ho", "te", "ti", "ta", "ro", "uro", "tiro", "aana", "giddo", "le", "aate", "ate",
-  "nani", "inani", "tanani"
+  "nani", "inani", "tanani", "itayi", "tayi"
 ];
 const L3_NEG = ["umokki", "ittokki", "inokki", "tinokki", "nummokki", "kki", "nnaancho"];
 const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "oolle", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye"];
@@ -136,6 +137,14 @@ function isValidAgglutinativeWord(w) {
         if (stem.endsWith("dh")) {
           if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + "er" + tv)) return true;
           if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + "r" + tv)) return true;
+        }
+        // Kawachi §2.3.2: Palato-alveolar sibilant assimilation sh+t -> shsh (shiqqish- + -tanno -> shiqqishshanno)
+        if (stem.endsWith("shsh")) {
+          if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + tv)) return true;
+        }
+        // Kawachi §2.3.2: Alveolar sibilant assimilation s+t -> ss (ros- + -tanno -> rossanno)
+        if (stem.endsWith("ss")) {
+          if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv)) return true;
         }
       }
     }
@@ -355,7 +364,15 @@ function assimilateStemSuffix(stem, suffix) {
   if (stem.endsWith("f") && suffix.startsWith("t")) {
     return stem.slice(0, -1) + "ff" + suffix.slice(1);
   }
-  // 4. Default concatenation
+  // 4. Sibilant assimilation: s + t -> ss (e.g. ros- + -tanno -> rossanno)
+  if (stem.endsWith("s") && suffix.startsWith("t")) {
+    return stem.slice(0, -1) + "ss" + suffix.slice(1);
+  }
+  // 5. Palato-alveolar sibilant assimilation: sh + t -> shsh (e.g. shiqqish- + -tanno -> shiqqishshanno)
+  if (stem.endsWith("sh") && suffix.startsWith("t")) {
+    return stem + "sh" + suffix.slice(1);
+  }
+  // 6. Default concatenation
   return stem + suffix;
 }
 // Incorporates Kramer & Anbessa Teferra (2020) 'Gender Switch in Sidaama'
@@ -375,7 +392,7 @@ function checkGrammarAgreement(text) {
   }
 
   // Morphophonemic assimilated feminine suffixes (Kawachi 2007)
-  const assimilatedFem = ["ggino", "ffino", "ddino", "ssino", "ttino", "tanno", "tino"];
+  const assimilatedFem = ["ggino", "ffino", "ddino", "ssino", "ttino", "tanno", "tino", "shshanno", "shshino"];
 
   for (let i = 0; i < words.length; i++) {
     const w = words[i];
