@@ -418,5 +418,75 @@
     "gold_target": "Rosaano minensa dagguro, rosu maxaafa qixxeessitanno.",
     "category": "Plural Gender Switch with Conditional (-uro)",
     "notes": "Plural collective rosaano triggering feminine conditional dagguro and feminine imperfective qixxeessitanno."
+  },
+  {
+    "id": 61,
+    "input": "Kuni loosi rosiisaanotenni loonsanni no.",
+    "gold_target": "kuni loosi rosiisaanotenni loosamanni nooho.",
+    "category": "Passive Progressive & Copula Clitic (-amanni nooho)",
+    "notes": "Demonstrative kuni loosi with agentive instrumental rosiisaanotenni, passive progressive loosamanni, and copula/focus clitic nooho."
+  },
+  {
+    "id": 62,
+    "input": "Ise borro borreessite jeeffe minise hadhino.",
+    "gold_target": "Ise borro borreessite jeeffise minisera hadhdhino.",
+    "category": "Causative Converb & Allative Case",
+    "notes": "Causative converb jeeffise (having finalized/completed) with allative destination minisera and 3f.sg perfective hadhdhino."
+  },
+  {
+    "id": 63,
+    "input": "Koo anna'ya, ga'a soodo hakko bayiichcho ha'neemmo.",
+    "gold_target": "Anna'ya, ga'a soodo hakko bayiichcho ha'neemmo.",
+    "category": "Sociolinguistic Honorific Address (Vocative Politeness)",
+    "notes": "Informal vocative koo is omitted before respected familial elders (anna'ya = my father)."
+  },
+  {
+    "id": 64,
+    "input": "Mitte beetto coommado sagale minise qixxeessitino.",
+    "gold_target": "Mitte beetto coommado sagale minese qixxeessitino.",
+    "category": "Feminine Possessive Clitic (-se)",
+    "notes": "Inalienable/locative noun with 3f.sg possessive clitic minese (her house)."
+  },
+  {
+    "id": 65,
+    "input": "Mannu baalu woxe afi'ra hasiranna looso loosa hasiissannonsa.",
+    "gold_target": "Mannu baalu woxe afira hasirirono, looso loosa hasiissanonsa.",
+    "category": "Concessive Conditional Clitic (-rono)",
+    "notes": "Concessive conditional hasirirono (even if they want) with impersonal necessitative hasiissanonsa."
+  },
+  {
+    "id": 66,
+    "input": "Tee rodoo'ya, hawarro minira daatta woy galtatto?",
+    "gold_target": "Roddo'ya, hawarro minira daatta woy galatta?",
+    "category": "Feminine Habitual/Imperfective Concord (galatta)",
+    "notes": "Feminine 2sg imperfective question daatta woy galatta? (will you come or spend the night?)."
+  },
+  {
+    "id": 67,
+    "input": "Ooso qanchoho godo'litanni heedhe rosu yannara daggino.",
+    "gold_target": "Ooso qanchoho godo'litanni heedhe rosu yannara daggino.",
+    "category": "Plural Gender Switch & Temporal Adverbial",
+    "notes": "Plural subject ooso triggering feminine progressive heedhe and perfective daggino at rosu yannara."
+  },
+  {
+    "id": 68,
+    "input": "Isi buna seekke age ka'e looso hanafi.",
+    "gold_target": "Isi buna seekke age ka'e looso hanafi.",
+    "category": "Converb Chain Serialization (age -> ka'e -> hanafi)",
+    "notes": "Serial converb sequence: age (having drunk) -> ka'e (having risen) -> hanafi (he began)."
+  },
+  {
+    "id": 69,
+    "input": "Ki'ne baalunku tenne hajo seekkitine macciishshinoonni?",
+    "gold_target": "Ki'ne baalunku tenne hajo seekkitine macciishshitinoonni?",
+    "category": "2pl Honorific Verb Agreement (-tinoonni)",
+    "notes": "2pl quantifier ki'ne baalunku with 2pl converb seekkitine and 2pl/3pl honorific macciishshitinoonni."
+  },
+  {
+    "id": 70,
+    "input": "Ama'ya mine heedhe oosote sagale shiqqisha hasidhanno.",
+    "gold_target": "Ama'ya mine heedhe oosote sagale shiqisha hasidhanno.",
+    "category": "Benefactive Genitive & Middle Desiderative (hasidhanno)",
+    "notes": "Benefactive genitive oosote sagale (food for children) with middle desiderative verb hasidhanno."
   }
 ]

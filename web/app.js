@@ -26,9 +26,9 @@ let SIDAAMU_DICTIONARY = new Set([
   "hosa", "hositto", "hosootto", "mama", "hiikka", "ga'a", "mami", "ki'ne", "kine", "dayemmo",
   "feya", "ha'ne", "hane", "ka'a", "ka'e",
   "keere", "keereho", "keerunni", "faaro", "ficho", "ficheechambalaalla", "luwa",
-  "woma", "motichoha", "ama", "anna", "rodoo", "beetto", "beetti", "ooso", "oosso", "mancho",
+  "woma", "motichoha", "ama", "anna", "rodoo", "roddo", "beetto", "beetti", "ooso", "oosso", "mancho",
   "manna", "mannu", "barra", "hashsha", "soodo", "hawaro", "saate", "buna", "hawaassa", "hawassa",
-  "anbessa", "battinye", "geedha", "geedhe", "uyino",
+  "anbessa", "battinye", "geedha", "geedhe", "uyino", "jeefa", "jeeffisa", "jeeffise",
 
   // Civic, Legal & Cultural Foundation Lemmas (Headwords only)
   "baala", "farco", "sircho", "qoosso", "afama", "kalqe", "keere",
@@ -49,7 +49,7 @@ const L2_CASE_CONVERB = [
 const L3_NEG = ["umokki", "ittokki", "inokki", "tinokki", "nummokki", "kki", "nnaancho", "tooti", "ooti", "toonte", "oonte"];
 const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "oolle", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye"];
 const L5_PASS_VERB = [
-  "lanni", "amanni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna",
+  "lanni", "amanni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna", "tanni", "itanni",
   "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinonni",
   "inanni", "nanni", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri"
 ];
@@ -335,7 +335,7 @@ const GRAMMAR_RULES = {
     msg: "Gender concord: 'kaa' (Masculine 2nd Person) requires masculine verb inflection."
   },
   "ise": {
-    valid: ["tanno", "tino", "tidhanno", "teemmo", "tinote", "tannote", "ggino", "ffino", "ssino", "ttino"],
+    valid: ["tanno", "tino", "tidhanno", "teemmo", "tinote", "tannote", "ggino", "ffino", "ssino", "ttino", "dhdhino", "ddino"],
     invalid: ["anno", "ino", "emmo", "oommo", "inohu"],
     suggest: "tanno",
     msg: "Grammar concord: 'ise' (Feminine) requires verb ending '-tanno' / '-tino'"
@@ -397,7 +397,7 @@ function checkGrammarAgreement(text) {
   }
 
   // Morphophonemic assimilated feminine suffixes (Kawachi 2007)
-  const assimilatedFem = ["ggino", "ffino", "ddino", "ssino", "ttino", "tanno", "tino", "shshanno", "shshino"];
+  const assimilatedFem = ["ggino", "ffino", "ddino", "ssino", "ttino", "tanno", "tino", "shshanno", "shshino", "dhdhino"];
 
   for (let i = 0; i < words.length; i++) {
     const w = words[i];
@@ -601,14 +601,15 @@ function analyzeText() {
   // 1. Orthography / Spelling check
   while ((match = regex.exec(text)) !== null) {
     const word = match[0];
-    const clean = word.toLowerCase().replace(/['’\-]/g, '');
+    const lowerWord = word.toLowerCase();
+    const clean = lowerWord.replace(/['’\-]/g, '');
 
     // Catch phonotactic violation: In Sidaamu Afoo, letters NEVER repeat 3+ times!
     // e.g. 'hossootoooooooooooooooo' has 3+ 'o's
     const hasExcessiveRepeats = /([a-z])\1{2,}/i.test(word);
     
     // Check if word is valid directly or through recursive Cushitic agglutinative deconstruction
-    let isValid = !hasExcessiveRepeats && isValidAgglutinativeWord(clean);
+    let isValid = !hasExcessiveRepeats && (isValidAgglutinativeWord(lowerWord) || isValidAgglutinativeWord(clean));
 
     if (!isValid && clean.length > 1) {
       // If the word has 3+ repeats, normalize it first: collapse 3+ repeats down to 2
