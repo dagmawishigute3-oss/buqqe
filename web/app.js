@@ -44,9 +44,9 @@ const L1_CONJ = ["nna", "no", "hono", "teno", "ti", "yi", "ya", "si", "se", "nke
 const L2_CASE_CONVERB = [
   "senni", "nniiti", "tenniiti", "tenni", "teenti", "geeshsha", "ra", "wa", "nni",
   "ha", "ho", "te", "ti", "ta", "ro", "uro", "tiro", "aana", "giddo", "le", "aate", "ate",
-  "nani", "inani", "tanani", "itayi", "tayi"
+  "nanni", "inanni", "nani", "inani", "tanani", "itayi", "tayi", "ene"
 ];
-const L3_NEG = ["umokki", "ittokki", "inokki", "tinokki", "nummokki", "kki", "nnaancho"];
+const L3_NEG = ["umokki", "ittokki", "inokki", "tinokki", "nummokki", "kki", "nnaancho", "tooti", "ooti", "toonte", "oonte"];
 const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "oolle", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye"];
 const L5_PASS_VERB = [
   "lanni", "amanni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna",

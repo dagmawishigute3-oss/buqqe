@@ -278,5 +278,75 @@
     "input_noisy": "Ninke ga'a Hawaassa marinanni noommo.",
     "gold_target": "Ninke ga'a Hawassa ha'nanni hee'noommo.",
     "linguistic_phenomenon": "Glottal liquid-nasal assimilation r + n -> 'n in progressive 'ha'nanni' and auxiliary 'hee'noommo'"
+  },
+  {
+    "id": 41,
+    "input": "Koo rodowanna tee rodoo'ya, sagale ittinonni?",
+    "gold_target": "Roduuwa'ya, sagale ittinoonni?",
+    "category": "Plural Vocative & Verb Agreement",
+    "notes": "Plural address roduuwa'ya (my siblings) with 2pl/3pl honorific perfective ittinoonni."
+  },
+  {
+    "id": 42,
+    "input": "Isi soodo ka'e sagale ite dikko haranno.",
+    "gold_target": "Isi soodo ka'e sagale ite dikko haranno.",
+    "category": "Converb Chain",
+    "notes": "Consecutive converb serialization: ka'e -> ite -> haranno."
+  },
+  {
+    "id": 43,
+    "input": "Mitte beetto dikkote borro borreessitino.",
+    "gold_target": "Mitte beetto dikkote borro borreessitino.",
+    "category": "Gender Concord & Locative Case",
+    "notes": "Feminine indefinite modifier mitte with feminine perfective borreessitino and locative dikkote."
+  },
+  {
+    "id": 44,
+    "input": "Ninke Hawaassa dange buna aganni hee'noommo.",
+    "gold_target": "Ninke Hawaassa dange buna anganni hee'noommo.",
+    "category": "Converb Phonology & Nasalization",
+    "notes": "Pre-velar nasalization in converb anganni (Kawachi 2007 §5.3.3) with 1pl durative hee'noommo."
+  },
+  {
+    "id": 45,
+    "input": "Ama'ya mini giddo buna shiqqishshanno.",
+    "gold_target": "Ama'ya mini giddo buna shiqqishshanno.",
+    "category": "Causative Sibilant Assimilation",
+    "notes": "Causative shiqqish- + 3f.sg -tanno -> shiqqishshanno."
+  },
+  {
+    "id": 46,
+    "input": "Mannu baalu keerunni mittimmatenni heera hasiissanno.",
+    "gold_target": "Mannu baalu keerunninna mittimmatenni heera hasiissanno.",
+    "category": "Case Clitic Stacking",
+    "notes": "Instrumental ablative + coordinating conjunction keerunninna (in peace and) + mittimmatenni (in unity)."
+  },
+  {
+    "id": 47,
+    "input": "Tee beetto'ya, maxaafa agurtooti.",
+    "gold_target": "Tee beetto'ya, maxaafa agurtooti.",
+    "category": "Negative Imperative / Prohibitive",
+    "notes": "2f.sg address tee beetto'ya with prohibitive suffix -tooti (Kawachi §5.4.2)."
+  },
+  {
+    "id": 48,
+    "input": "Isi ga'a mine daanno woy dikko haranno.",
+    "gold_target": "Isi ga'a minira daanno woy dikko haranno.",
+    "category": "Allative Directionality",
+    "notes": "Allative direction marker minira (to the house)."
+  },
+  {
+    "id": 49,
+    "input": "Rosaano roso afidhe keerunni daggino.",
+    "gold_target": "Rosaano roso afidhe keerunni daggino.",
+    "category": "Plural Nominal Gender Switch",
+    "notes": "Plural collective rosaano triggering feminine agreement daggino (Kramer & Teferra 2020)."
+  },
+  {
+    "id": 50,
+    "input": "Ki'ne soodo mine ka'ne hiikka hadhinanni no?",
+    "gold_target": "Ki'ne soodo mininni ka'ene hiikka hadhinanni heedhinoyi?",
+    "category": "Ablative, Sequential Converb & 2pl Progressive Interrogative",
+    "notes": "Ablative mininni, sequential converb ka'ene, and 2pl progressive question hadhinanni heedhinoyi."
   }
 ]
