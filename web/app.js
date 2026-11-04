@@ -28,17 +28,17 @@ let SIDAAMU_DICTIONARY = new Set([
   "woma", "motichoha", "ama", "anna", "rodoo", "beetto", "beetti", "ooso", "mancho",
   "manna", "mannu", "barra", "hashsha", "soodo", "hawaro", "saate", "buna", "hawaassa",
 
-  // Civic, Legal & Cultural Foundation Stems
-  "wolapho", "wolaphote", "wolaphimma", "damatte", "farcote", "farco", "farcotenna",
-  "sircho", "sirchi", "sirchiha", "qoosso", "qoossote", "qoossubba", "kalaqamu",
-  "kalaqama", "ayirrinye", "ayirrisa", "ayirrisanna", "afama", "afamooshshe", "aa",
-  "kalqe", "kalqete", "keerira", "hoola", "hoolla", "hoollanni", "hoollannikki",
-  "hoollannikkinna", "baalanku", "baalunku", "baalanka", "taalo", "ikka", "ikkasenni"
+  // Civic, Legal & Cultural Foundation Lemmas (Headwords only)
+  "baala", "farco", "sircho", "qoosso", "afama", "kalqe", "keere",
+  "wolapho", "damatte", "hoola", "ikka", "ayirrisa", "kalaqa",
+  "kalaqama", "ayirrinye", "hatto", "taalo", "aa"
 ]);
 
 // Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 5)
+// Quantifier clitics: baal-a-nku -> baalanku / baalunku, mittu-nka -> mittunka (Kawachi 2007 §4.1.6)
+const L_QUANT = ["nku", "nka", "nta", "nti"];
 const L1_CONJ = ["nna", "no", "hono", "teno", "ti"];
-const L2_CASE_CONVERB = ["senni", "tenniiti", "tenni", "teenti", "ra", "wa", "nni", "ha", "ho", "te", "ti"];
+const L2_CASE_CONVERB = ["senni", "nniiti", "tenniiti", "tenni", "teenti", "ra", "wa", "nni", "ha", "ho", "te", "ti"];
 const L3_NEG = ["kki", "nnaancho"];
 const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "oolle", "cho", "tte", "tta", "imma"];
 const L5_PASS_VERB = [
@@ -49,7 +49,19 @@ const L5_PASS_VERB = [
 // Recursive Cushitic Agglutinative Chain Validator (Kawachi 2007, Anbessa Teferra 2000)
 function isValidAgglutinativeWord(w) {
   if (SIDAAMU_DICTIONARY.has(w)) return true;
-  if (w === "baalanku" || w === "baalunku" || w === "baalanka") return true;
+
+  // Universal Quantifier Determiner Clitics (Kawachi 2007 §4.1.6)
+  for (const q of L_QUANT) {
+    if (w.endsWith(q) && w.length > q.length + 2) {
+      const stem = w.slice(0, -q.length);
+      if (SIDAAMU_DICTIONARY.has(stem)) return true;
+      for (const tv of ["a", "u", "i", "e", "o"]) {
+        if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv) || SIDAAMU_DICTIONARY.has(stem + tv)) {
+          return true;
+        }
+      }
+    }
+  }
 
   // Layer 1: Conjunction (-nna, -no)
   for (const c of L1_CONJ) {

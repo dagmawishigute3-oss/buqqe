@@ -158,17 +158,14 @@ def main():
         print(f"  ⚠️ Error downloading examples: {e}")
 
     # 3. Incorporate standard civic and legal vocabulary (Universal Declaration of Human Rights in Sidaama)
-    print("\n🏛️ [3/4] Ingesting Standard Sidaama Civic & Legal Corpus...")
-    civic_vocab = [
-        "baalanku", "baalunku", "baalanka", "sircho", "sirchi", "sirchiha",
-        "kalaqamu", "kalaqama", "ayirrinye", "hattono", "hoola", "hoolla",
-        "hoollanni", "hoollannikki", "hoollannikkinna", "taalo", "ikkitino",
-        "qoosso", "qoossote", "qoossubba", "ayirrisa", "ayirrisanna",
-        "afama", "afamooshshe", "aa", "kalqe", "kalqete", "keere", "keerira",
-        "keerunni", "keeraho", "farco", "farcote", "farcotenna", "wolapho",
-        "wolaphote", "wolaphimma", "damatte", "ikka", "ikkasenni"
+    # ONLY base headwords/lemmas are stored - all inflected forms must be derived by rules!
+    print("\n🏛️ [3/4] Ingesting Standard Sidaama Civic & Legal Headword Lemmas...")
+    civic_lemmas = [
+        "baala", "sircho", "kalaqa", "kalaqama", "ayirrinye", "hatto", "hoola",
+        "taalo", "ikka", "qoosso", "ayirrisa", "afama", "aa", "kalqe", "keere",
+        "farco", "wolapho", "damatte"
     ]
-    for cv in civic_vocab:
+    for cv in civic_lemmas:
         all_words[cv] += 150
 
     udhr_p1 = "baalanku mannu sirchiha kalaqamu ayirrinye hattono hoollannikkinna taalo ikkitino qoossubba ayirrisanna afamooshshe aa kalqete keerira farcotenna wolaphote damatte ikkasenni"
