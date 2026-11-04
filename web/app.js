@@ -23,21 +23,95 @@ let SIDAAMU_DICTIONARY = new Set([
   // Verbs & common vocabulary
   "heedhanno", "heera", "daanna", "maranno", "danno", "iti", "agura", "afanno",
   "afaa", "lao", "laea", "haadho", "haadha", "assa", "assanno", "kullanni", "kula",
+  "hosa", "hositto", "hosootto", "mama", "hiikka",
   "keere", "keereho", "keerunni", "faaro", "ficho", "ficheechambalaalla", "luwa",
   "woma", "motichoha", "ama", "anna", "rodoo", "beetto", "beetti", "ooso", "mancho",
-  "manna", "mannu", "barra", "hashsha", "soodo", "hawaro", "saate", "buna", "hawaassa"
+  "manna", "mannu", "barra", "hashsha", "soodo", "hawaro", "saate", "buna", "hawaassa",
+
+  // Civic, Legal & Cultural Foundation Stems
+  "wolapho", "wolaphote", "wolaphimma", "damatte", "farcote", "farco", "farcotenna",
+  "sircho", "sirchi", "sirchiha", "qoosso", "qoossote", "qoossubba", "kalaqamu",
+  "kalaqama", "ayirrinye", "ayirrisa", "ayirrisanna", "afama", "afamooshshe", "aa",
+  "kalqe", "kalqete", "keerira", "hoola", "hoolla", "hoollanni", "hoollannikki",
+  "hoollannikkinna", "baalanku", "baalunku", "baalanka", "taalo", "ikka", "ikkasenni"
 ]);
 
-// Automatically generate case-inflected forms (Hawassa University agglutinative morphology)
-const SUFFIXES = ["ho", "te", "nni", "tenni", "ra", "wa", "nna", "ti", "hono", "teno"];
-const baseWords = Array.from(SIDAAMU_DICTIONARY);
-baseWords.forEach(w => {
-  SUFFIXES.forEach(suf => {
-    if (!w.endsWith(suf)) {
-      SIDAAMU_DICTIONARY.add(w + suf);
+// Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 5)
+const L1_CONJ = ["nna", "no", "hono", "teno", "ti"];
+const L2_CASE_CONVERB = ["senni", "tenniiti", "tenni", "teenti", "ra", "wa", "nni", "ha", "ho", "te", "ti"];
+const L3_NEG = ["kki", "nnaancho"];
+const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "oolle", "cho", "tte", "tta", "imma"];
+const L5_PASS_VERB = [
+  "lanni", "amanni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna",
+  "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinonni"
+];
+
+// Recursive Cushitic Agglutinative Chain Validator (Kawachi 2007, Anbessa Teferra 2000)
+function isValidAgglutinativeWord(w) {
+  if (SIDAAMU_DICTIONARY.has(w)) return true;
+  if (w === "baalanku" || w === "baalunku" || w === "baalanka") return true;
+
+  // Layer 1: Conjunction (-nna, -no)
+  for (const c of L1_CONJ) {
+    if (w.endsWith(c) && w.length > c.length + 2) {
+      const stem = w.slice(0, -c.length);
+      if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem)) return true;
+      w = stem;
+      break;
     }
-  });
-});
+  }
+
+  // Layer 2: Case / Converb (-senni, -ha, -ho, -te, -ra)
+  for (const c of L2_CASE_CONVERB) {
+    if (w.endsWith(c) && w.length > c.length + 2) {
+      const stem = w.slice(0, -c.length);
+      if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem)) return true;
+      for (const tv of ["e", "o", "a", "i", "u"]) {
+        const altStem = stem.slice(0, -1) + tv;
+        if (SIDAAMU_DICTIONARY.has(altStem) || isValidAgglutinativeWord(altStem)) return true;
+        if (SIDAAMU_DICTIONARY.has(stem + tv)) return true;
+      }
+      w = stem;
+      break;
+    }
+  }
+
+  // Layer 3: Negative (-kki)
+  for (const c of L3_NEG) {
+    if (w.endsWith(c) && w.length > c.length + 2) {
+      const stem = w.slice(0, -c.length);
+      if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem)) return true;
+      w = stem;
+      break;
+    }
+  }
+
+  // Layer 4: Plural / Nominalizer (-ubba, -ooshshe, -imma)
+  for (const c of L4_NOM_PLUR) {
+    if (w.endsWith(c) && w.length > c.length + 2) {
+      const stem = w.slice(0, -c.length);
+      if (SIDAAMU_DICTIONARY.has(stem)) return true;
+      for (const tv of ["o", "e", "a", "i", "u"]) {
+        if (SIDAAMU_DICTIONARY.has(stem + tv)) return true;
+      }
+      w = stem;
+      break;
+    }
+  }
+
+  // Layer 5: Passive / Aspect (-lanni, -anno)
+  for (const c of L5_PASS_VERB) {
+    if (w.endsWith(c) && w.length > c.length + 2) {
+      const stem = w.slice(0, -c.length);
+      if (SIDAAMU_DICTIONARY.has(stem)) return true;
+      for (const tv of ["a", "e", "i", "o", "u"]) {
+        if (SIDAAMU_DICTIONARY.has(stem + tv)) return true;
+      }
+    }
+  }
+
+  return false;
+}
 
 // Load 30,584+ words from expanded lexicon bundle if available
 if (window.EXPANDED_LEXICON && Array.isArray(window.EXPANDED_LEXICON)) {
@@ -460,7 +534,8 @@ function getSuggestions(rawWord) {
     return a.distance - b.distance;
   });
 
-  return best.slice(0, 3);
+  // Never suggest the exact same word
+  return best.filter(s => s.word && s.word.toLowerCase() !== clean).slice(0, 3);
 }
 
 // Analyze current document
@@ -479,21 +554,8 @@ function analyzeText() {
     // e.g. 'hossootoooooooooooooooo' has 3+ 'o's
     const hasExcessiveRepeats = /([a-z])\1{2,}/i.test(word);
     
-    // Check if word is valid directly
-    let isValid = SIDAAMU_DICTIONARY.has(clean) && !hasExcessiveRepeats;
-
-    // Check suffix stripping ONLY if there are no 3+ letter repeats
-    if (!isValid && !hasExcessiveRepeats) {
-      for (const suf of SUFFIXES) {
-        if (clean.endsWith(suf) && clean.length > suf.length + 2) {
-          const stem = clean.slice(0, -suf.length);
-          if (SIDAAMU_DICTIONARY.has(stem)) {
-            isValid = true;
-            break;
-          }
-        }
-      }
-    }
+    // Check if word is valid directly or through recursive Cushitic agglutinative deconstruction
+    let isValid = !hasExcessiveRepeats && isValidAgglutinativeWord(clean);
 
     if (!isValid && clean.length > 1) {
       // If the word has 3+ repeats, normalize it first: collapse 3+ repeats down to 2
@@ -557,6 +619,7 @@ function analyzeText() {
   issues.sort((a, b) => a.start - b.start);
 
   renderResults(text, issues);
+  return issues;
 }
 
 // Render UI Highlights and Suggestions

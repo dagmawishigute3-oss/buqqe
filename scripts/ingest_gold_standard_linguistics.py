@@ -60,9 +60,11 @@ def clean_sentence_to_standard_latin(text: str) -> str:
 # (Stem + Subject/Aspect/Mood concord)
 VERBAL_SUFFIXES = [
     # Imperfective (Non-Past)
-    "eemmo", "aatto", "anno", "tanno", "neemmo", "tinanni", "tanno",
-    # Perfective (Past)
-    "oommo", "ootto", "ino", "tino", "noommo", "tinonni",
+    "eemmo", "atto", "aatto", "anno", "tanno", "neemmo", "tinanni",
+    # Perfective (Past & Simple Perfect, Kawachi 2007 §5.2.1, Anbessa Teferra 2000 §4.2)
+    "ummo", "oommo", "itto", "ittoo", "ootto", "ino", "tino", "nummo", "noommo", "tinonni",
+    # Passive / Causative
+    "lanni", "amanni", "siisanno",
     # Progressive / Continuous
     "anni", "tanni",
     # Subordinate / Converb
@@ -75,8 +77,12 @@ VERBAL_SUFFIXES = [
 NOMINAL_SUFFIXES = [
     # Singulatives / Diminutives
     "cho", "tte", "tta",
-    # Case markers (Dative, Locative, Ablative, Instrumental, Genitive)
-    "ho", "te", "ra", "wa", "nni", "tenni", "tenniiti", "teenti",
+    # Plurals (Kawachi 2007 §4.1.3)
+    "ubba", "uwwa", "oolle",
+    # Nominalizers
+    "ooshshe", "imma",
+    # Case markers (Dative, Locative, Ablative, Instrumental, Genitive, Accusative/Modifier)
+    "ho", "ha", "te", "ti", "ra", "wa", "nni", "senni", "tenni", "tenniiti", "teenti",
     # Conjunctions & Focus
     "nna", "no", "hono", "teno"
 ]
@@ -151,8 +157,25 @@ def main():
     except Exception as e:
         print(f"  ⚠️ Error downloading examples: {e}")
 
-    # 3. Merge with existing verified speech corpus
-    print("\n🔄 [3/4] Cross-referencing with speech transcripts...")
+    # 3. Incorporate standard civic and legal vocabulary (Universal Declaration of Human Rights in Sidaama)
+    print("\n🏛️ [3/4] Ingesting Standard Sidaama Civic & Legal Corpus...")
+    civic_vocab = [
+        "baalanku", "baalunku", "baalanka", "sircho", "sirchi", "sirchiha",
+        "kalaqamu", "kalaqama", "ayirrinye", "hattono", "hoola", "hoolla",
+        "hoollanni", "hoollannikki", "hoollannikkinna", "taalo", "ikkitino",
+        "qoosso", "qoossote", "qoossubba", "ayirrisa", "ayirrisanna",
+        "afama", "afamooshshe", "aa", "kalqe", "kalqete", "keere", "keerira",
+        "keerunni", "keeraho", "farco", "farcote", "farcotenna", "wolapho",
+        "wolaphote", "wolaphimma", "damatte", "ikka", "ikkasenni"
+    ]
+    for cv in civic_vocab:
+        all_words[cv] += 150
+
+    udhr_p1 = "baalanku mannu sirchiha kalaqamu ayirrinye hattono hoollannikkinna taalo ikkitino qoossubba ayirrisanna afamooshshe aa kalqete keerira farcotenna wolaphote damatte ikkasenni"
+    all_sentences.append(udhr_p1)
+
+    # 4. Merge with existing verified speech corpus
+    print("\n🔄 [4/4] Cross-referencing with speech transcripts...")
     if os.path.exists(OUTPUT_LEXICON):
         with open(OUTPUT_LEXICON, "r", encoding="utf-8") as f:
             existing = json.load(f)
@@ -162,8 +185,8 @@ def main():
             if len(clean_w) > 1 and not re.search(r"[^a-z'\-]", clean_w):
                 all_words[clean_w] += min(c, 10)
 
-    # 4. Filter and Export
-    print("\n💾 [4/4] Finalizing Lexicon & N-Gram Models...")
+    # 5. Filter and Export
+    print("\n💾 Finalizing Lexicon & N-Gram Models...")
     # Remove any stray hapax errors
     final_lexicon = {w: count for w, count in all_words.items() if count >= 2 or len(w) >= 3}
     print(f"✨ Final Gold-Standard Lexicon Size: {len(final_lexicon):,} verified words/forms!")
