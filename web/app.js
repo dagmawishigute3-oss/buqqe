@@ -28,7 +28,7 @@ let SIDAAMU_DICTIONARY = new Set([
   "keere", "keereho", "keerunni", "faaro", "ficho", "ficheechambalaalla", "luwa",
   "woma", "motichoha", "ama", "anna", "rodoo", "roddo", "beetto", "beetti", "ooso", "oosso", "mancho",
   "manna", "mannu", "barra", "hashsha", "soodo", "hawaro", "saate", "buna", "hawaassa", "hawassa",
-  "anbessa", "battinye", "geedha", "geedhe", "uyino", "jeefa", "jeeffisa", "jeeffise",
+  "anbessa", "battinye", "geedha", "geedhe", "uyino", "jeefa", "jeeffisa", "jeeffise", "xoxxisa", "shiqishashanno",
 
   // Civic, Legal & Cultural Foundation Lemmas (Headwords only)
   "baala", "farco", "sircho", "qoosso", "afama", "kalqe", "keere",
@@ -40,10 +40,10 @@ let SIDAAMU_DICTIONARY = new Set([
 // Quantifier clitics: baal-a-nku -> baalanku / baalunku, mittu-nka -> mittunka (Kawachi 2007 §4.1.6)
 const L_QUANT = ["nku", "nka", "nta", "nti"];
 // Layer 1: Conjunctions, Focus, Polar Questions & Possessives (Kawachi §3.8, §4.1.5)
-const L1_CONJ = ["nna", "no", "hono", "teno", "ti", "yi", "ya", "si", "se", "nke", "nsa", "mme", "he"];
+const L1_CONJ = ["nna", "no", "hono", "teno", "ti", "yi", "ya", "'ya", "si", "se", "nke", "nsa", "mme", "he", "'e"];
 const L2_CASE_CONVERB = [
   "senni", "nniiti", "tenniiti", "tenni", "teenti", "geeshsha", "ra", "wa", "nni",
-  "ha", "ho", "te", "ti", "ta", "ro", "uro", "tiro", "hero", "ero", "nara", "inara", "aana", "giddo", "le", "aate", "ate",
+  "ha", "ho", "hu", "te", "ti", "ta", "ro", "uro", "tiro", "hero", "ero", "nara", "inara", "aana", "giddo", "le", "aate", "ate", "ite",
   "nanni", "inanni", "nani", "inani", "tanani", "itayi", "tayi", "ene"
 ];
 const L3_NEG = ["umokki", "ittokki", "inokki", "tinokki", "nummokki", "kki", "nnaancho", "tooti", "ooti", "toonte", "oonte"];
@@ -51,7 +51,7 @@ const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "oolle", "cho", "tte", "tta", "i
 const L5_PASS_VERB = [
   "lanni", "amanni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna", "tanni", "itanni",
   "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinonni",
-  "inanni", "nanni", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri"
+  "inanni", "nanni", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri", "e"
 ];
 
 // Recursive Cushitic Agglutinative Chain Validator (Kawachi 2007, Anbessa Teferra 2000)
@@ -77,11 +77,17 @@ function isValidAgglutinativeWord(w) {
     }
   }
 
-  // Layer 1: Conjunction (-nna, -no)
+  // Layer 1: Conjunction (-nna, -no, -nke, -'e)
   for (const c of L1_CONJ) {
     if (w.endsWith(c) && w.length >= c.length + 2) {
       const stem = w.slice(0, -c.length);
       if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem)) return true;
+      if (c === "nke" || c === "'e" || c === "mme" || c === "ya" || c === "'ya") {
+        for (const tv of ["a", "o", "e", "i", "u"]) {
+          if (SIDAAMU_DICTIONARY.has(stem + tv)) return true;
+          if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv)) return true;
+        }
+      }
     }
   }
 

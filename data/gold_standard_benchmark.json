@@ -488,5 +488,75 @@
     "gold_target": "Ama'ya mine heedhe oosote sagale shiqisha hasidhanno.",
     "category": "Benefactive Genitive & Middle Desiderative (hasidhanno)",
     "notes": "Benefactive genitive oosote sagale (food for children) with middle desiderative verb hasidhanno."
+  },
+  {
+    "id": 71,
+    "input": "Isi wolaphote looso loosa dandaannota kulino.",
+    "gold_target": "Isi wolaphotenni looso loosa dandaannota kulino.",
+    "category": "Instrumental Case Adverbial (-tenni) & Subordinate Clause (-ta)",
+    "notes": "Manner adverbial wolaphotenni (freely) with complement clause marker dandaannota (that he can)."
+  },
+  {
+    "id": 72,
+    "input": "Ama'ya, wole barra haaro maxaafa uyitta'e?",
+    "gold_target": "Ama'ya, wole barra haaro maxaafa aatta'e?",
+    "category": "Monoconsonantal Root (aa) & 1sg Object Clitic (-'e)",
+    "notes": "Irregular verb aa (to give): 2f.sg aatta with 1sg object clitic -'e (will you give me?)."
+  },
+  {
+    "id": 73,
+    "input": "Mannu minensa heedhe keere afi're galte no.",
+    "gold_target": "Mannu minensa keeshshe keere afidhe heedhino.",
+    "category": "Durative Aspect & Middle Converb (afidhe)",
+    "notes": "Durative verb keeshshe (having stayed) and middle converb afidhe (having found peace)."
+  },
+  {
+    "id": 74,
+    "input": "Koo rodoo'ya, ga'a dikko haratto woy mine galtatto?",
+    "gold_target": "Koo rodoo'ya, ga'a dikko haratto woy mine keeshshatto?",
+    "category": "Disjunctive Question (woy) & 2sg.m Habitual",
+    "notes": "Disjunctive coordinator woy (or) with 2sg.m imperfective keeshshatto."
+  },
+  {
+    "id": 75,
+    "input": "Meentu qanchoho buna fushshite sagale shiqqishshanno.",
+    "gold_target": "Meentu qooxeesaho buna xoxxisite sagale shiqishashanno.",
+    "category": "Locative Substantive & Culinary Causative (xoxxisite)",
+    "notes": "Locative qooxeesaho (in the neighborhood/surroundings) with coffee roasting verb xoxxisite."
+  },
+  {
+    "id": 76,
+    "input": "Ninke sagale itne ka'nummohu gedensaanni looso ha'neemmo.",
+    "gold_target": "Ninke sagale inte ka'nummohu gedensaanni looso ha'neemmo.",
+    "category": "Nasalized Converb (inte) & Postpositional Temporal Relative",
+    "notes": "Nasalized converb inte (having eaten) and temporal relative clause ka'nummohu gedensaanni."
+  },
+  {
+    "id": 77,
+    "input": "Isi coommado buna age maxaafa nabbabba hanafi.",
+    "gold_target": "Isi coommado buna age maxaafa nabbabba hanafi.",
+    "category": "Infinitive Complement (-a) & Inchoative (hanafi)",
+    "notes": "Infinitive complement nabbabba with inchoative aspectual auxiliary hanafi (he began)."
+  },
+  {
+    "id": 78,
+    "input": "Rosaano rosu mine dagguro, rosiisaano ayirrisse macciishshitanno.",
+    "gold_target": "Rosaano rosu mine dagguro, rosiisaano ayirrisse macciishshitanno.",
+    "category": "Plural Gender Switch with Conditional (-uro) & Sibilant Assimilation",
+    "notes": "Plural collective rosaano triggering feminine conditional dagguro and manner converb ayirrisse."
+  },
+  {
+    "id": 79,
+    "input": "Ki'ne baalunku keerunni heertinanni gede hasidhinoonni?",
+    "gold_target": "Ki'ne baalunku keerunni heera hasidhinanni?",
+    "category": "2pl Direct Interrogative (-inanni)",
+    "notes": "Direct 2pl desiderative question hasidhinanni? (do you all desire/wish?)."
+  },
+  {
+    "id": 80,
+    "input": "Mitte beetto dancha borro seekkite borreessite kulinonke.",
+    "gold_target": "Mitte beetto dancha borro seekkite borreessite shiqqishunke.",
+    "category": "Transitive Converb & 1pl Benefactive Clitic (-nke)",
+    "notes": "Serial manner converb seekkite borreessite with 3f.sg perfective shiqqishunke (she presented to us)."
   }
 ]
