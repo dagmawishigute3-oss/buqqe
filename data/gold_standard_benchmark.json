@@ -68,5 +68,75 @@
     "input_noisy": "Koo beetto'ya, hiikka marto?",
     "gold_target": "Koo beetto'ya, hiikka haritto?",
     "linguistic_phenomenon": "Standard 2m.sg past inflection 'haritto' (you went)"
+  },
+  {
+    "id": 11,
+    "category": "Collective Subject 3sg Imperfective",
+    "input_noisy": "Mannu soodo minira hadhanno.",
+    "gold_target": "Mannu soodo minira haranno.",
+    "linguistic_phenomenon": "Masculine collective nominative 'mannu' + 3m.sg imperfective 'haranno' (from hara)"
+  },
+  {
+    "id": 12,
+    "category": "Continuous / Progressive Auxiliary Construction",
+    "input_noisy": "Ooso maxaafa nabbabbanni no.",
+    "gold_target": "Ooso maxaafa nabbabbanni no.",
+    "linguistic_phenomenon": "Reduplicated progressive verbal converb 'nabbabbanni' + auxiliary 'no' (already clean)"
+  },
+  {
+    "id": 13,
+    "category": "Feminine 3sg Past Dental Gemination",
+    "input_noisy": "Ise sagale itino.",
+    "gold_target": "Ise sagale ittino.",
+    "linguistic_phenomenon": "Feminine 3f.sg perfect agreement on 'ita' (to eat) with dental gemination 'ittino' (it + tino -> ittino)"
+  },
+  {
+    "id": 14,
+    "category": "Adverbial Manner Converb & Present Habitual",
+    "input_noisy": "Isi looso gurchisiise loosino.",
+    "gold_target": "Isi looso kaajjishe loosanno.",
+    "linguistic_phenomenon": "Adverbial converb 'kaajjishe' (diligently/firmly) + 3m.sg habitual 'loosanno' (he works)"
+  },
+  {
+    "id": 15,
+    "category": "1pl Sequential Converb & Glottal Assimilation",
+    "input_noisy": "Ninke Hawaassa mare keere afirnummo.",
+    "gold_target": "Ninke Hawaassa ha'ne keere afi'noommo.",
+    "linguistic_phenomenon": "Glottal-liquid assimilation r + n -> 'n in 1pl sequential converb 'ha'ne' and 1pl perfect 'afi'noommo'"
+  },
+  {
+    "id": 16,
+    "category": "Nominative Quantifier & Ablative State",
+    "input_noisy": "Manna baalunku keeru giddote heedhanno.",
+    "gold_target": "Mannu baalu keerunni heeranno.",
+    "linguistic_phenomenon": "Nominative subject 'mannu baalu' (all people) + ablative 'keerunni' (in peace) + 3m.sg 'heeranno'"
+  },
+  {
+    "id": 17,
+    "category": "Ablative Locative Postposition & Feminine Agreement",
+    "input_noisy": "Ise mini giddo heedhe borro borreessitino.",
+    "gold_target": "Ise mini giddoonni heedhe borro borreessitino.",
+    "linguistic_phenomenon": "Ablative locative postposition 'giddoonni' (from inside) + 3f.sg converb 'heedhe' + 3f.sg perfect 'borreessitino'"
+  },
+  {
+    "id": 18,
+    "category": "1sg Subordinate Negative Converb & 1sg Imperfective",
+    "input_noisy": "Ani borro nabbawokki daammo.",
+    "gold_target": "Ani borro nabbawumokki dawomo.",
+    "linguistic_phenomenon": "Kawachi §5.5.2 1sg subordinate negative converb '-umokki' (nabbawumokki) + 1sg imperfective 'dawomo'"
+  },
+  {
+    "id": 19,
+    "category": "Sequential Converb & 3m.sg Past",
+    "input_noisy": "Isi soodo ka'e looso marino.",
+    "gold_target": "Isi soodo ka'e looso harino.",
+    "linguistic_phenomenon": "Sequential converb 'ka'e' (having risen) + accusative 'looso' + 3m.sg past 'harino'"
+  },
+  {
+    "id": 20,
+    "category": "Feminine Plural Nominative & Transitive Action",
+    "input_noisy": "Meento soodo mine karsitanno.",
+    "gold_target": "Meentu soodo mine feyaanno.",
+    "linguistic_phenomenon": "Feminine plural nominative 'meentu' + accusative 'mine' + 3pl imperfective 'feyaanno' (from feya, to sweep)"
   }
 ]

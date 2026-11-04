@@ -24,6 +24,7 @@ let SIDAAMU_DICTIONARY = new Set([
   "heedhanno", "heera", "daanna", "maranno", "danno", "iti", "agura", "afanno",
   "afaa", "lao", "laea", "haadho", "haadha", "assa", "assanno", "kullanni", "kula",
   "hosa", "hositto", "hosootto", "mama", "hiikka", "ga'a", "mami", "ki'ne", "kine", "dayemmo",
+  "feya", "ha'ne", "hane", "ka'a", "ka'e",
   "keere", "keereho", "keerunni", "faaro", "ficho", "ficheechambalaalla", "luwa",
   "woma", "motichoha", "ama", "anna", "rodoo", "beetto", "beetti", "ooso", "mancho",
   "manna", "mannu", "barra", "hashsha", "soodo", "hawaro", "saate", "buna", "hawaassa",
@@ -44,12 +45,12 @@ const L2_CASE_CONVERB = [
   "ha", "ho", "te", "ti", "ta", "ro", "uro", "tiro", "aana", "giddo", "le", "aate", "ate",
   "nani", "inani", "tanani"
 ];
-const L3_NEG = ["kki", "nnaancho"];
+const L3_NEG = ["umokki", "ittokki", "inokki", "tinokki", "nummokki", "kki", "nnaancho"];
 const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "oolle", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye"];
 const L5_PASS_VERB = [
   "lanni", "amanni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna",
   "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinonni",
-  "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo"
+  "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo"
 ];
 
 // Recursive Cushitic Agglutinative Chain Validator (Kawachi 2007, Anbessa Teferra 2000)
@@ -106,6 +107,9 @@ function isValidAgglutinativeWord(w) {
     if (w.endsWith(c) && w.length >= c.length + 2) {
       const stem = w.slice(0, -c.length);
       if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem)) return true;
+      for (const tv of ["a", "e", "i", "o", "u"]) {
+        if (SIDAAMU_DICTIONARY.has(stem + tv) || isValidAgglutinativeWord(stem + tv)) return true;
+      }
     }
   }
 
