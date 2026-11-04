@@ -28,7 +28,7 @@ let SIDAAMU_DICTIONARY = new Set([
   "keere", "keereho", "keerunni", "faaro", "ficho", "ficheechambalaalla", "luwa",
   "woma", "motichoha", "ama", "anna", "rodoo", "beetto", "beetti", "ooso", "oosso", "mancho",
   "manna", "mannu", "barra", "hashsha", "soodo", "hawaro", "saate", "buna", "hawaassa", "hawassa",
-  "anbessa", "battinye",
+  "anbessa", "battinye", "geedha", "geedhe", "uyino",
 
   // Civic, Legal & Cultural Foundation Lemmas (Headwords only)
   "baala", "farco", "sircho", "qoosso", "afama", "kalqe", "keere",
@@ -40,10 +40,10 @@ let SIDAAMU_DICTIONARY = new Set([
 // Quantifier clitics: baal-a-nku -> baalanku / baalunku, mittu-nka -> mittunka (Kawachi 2007 §4.1.6)
 const L_QUANT = ["nku", "nka", "nta", "nti"];
 // Layer 1: Conjunctions, Focus, Polar Questions & Possessives (Kawachi §3.8, §4.1.5)
-const L1_CONJ = ["nna", "no", "hono", "teno", "ti", "yi", "ya", "si", "se", "nke", "nsa"];
+const L1_CONJ = ["nna", "no", "hono", "teno", "ti", "yi", "ya", "si", "se", "nke", "nsa", "mme", "he"];
 const L2_CASE_CONVERB = [
   "senni", "nniiti", "tenniiti", "tenni", "teenti", "geeshsha", "ra", "wa", "nni",
-  "ha", "ho", "te", "ti", "ta", "ro", "uro", "tiro", "aana", "giddo", "le", "aate", "ate",
+  "ha", "ho", "te", "ti", "ta", "ro", "uro", "tiro", "hero", "ero", "nara", "inara", "aana", "giddo", "le", "aate", "ate",
   "nanni", "inanni", "nani", "inani", "tanani", "itayi", "tayi", "ene"
 ];
 const L3_NEG = ["umokki", "ittokki", "inokki", "tinokki", "nummokki", "kki", "nnaancho", "tooti", "ooti", "toonte", "oonte"];
@@ -51,7 +51,7 @@ const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "oolle", "cho", "tte", "tta", "i
 const L5_PASS_VERB = [
   "lanni", "amanni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna",
   "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinonni",
-  "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo"
+  "inanni", "nanni", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri"
 ];
 
 // Recursive Cushitic Agglutinative Chain Validator (Kawachi 2007, Anbessa Teferra 2000)
@@ -145,6 +145,11 @@ function isValidAgglutinativeWord(w) {
         // Kawachi §2.3.2: Alveolar sibilant assimilation s+t -> ss (ros- + -tanno -> rossanno)
         if (stem.endsWith("ss")) {
           if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv)) return true;
+        }
+        // Kawachi §2.3.2: Coronal stop & liquid assimilation d+t -> dd, r+t -> dd (hed- + -tinanni -> heddinanni, har- + -tto -> hadditto)
+        if (stem.endsWith("dd")) {
+          if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv)) return true;
+          if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + "r" + tv)) return true;
         }
       }
     }

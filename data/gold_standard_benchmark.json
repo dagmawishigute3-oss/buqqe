@@ -348,5 +348,75 @@
     "gold_target": "Ki'ne soodo mininni ka'ene hiikka hadhinanni heedhinoyi?",
     "category": "Ablative, Sequential Converb & 2pl Progressive Interrogative",
     "notes": "Ablative mininni, sequential converb ka'ene, and 2pl progressive question hadhinanni heedhinoyi."
+  },
+  {
+    "id": 51,
+    "input": "Isi looso gurchisiise loosiro, dancha woxe afi'ranno.",
+    "gold_target": "Isi looso kaajjishe loosiro, dancha woxe afiranno.",
+    "category": "Conditional Subordinate Clause (-ro)",
+    "notes": "Conditional -ro with adverbial manner kaajjishe (diligently) and future imperfective afiranno."
+  },
+  {
+    "id": 52,
+    "input": "Tee beetto'ya, udduunneki ubbino daafira haaro udduunne uddidhe.",
+    "gold_target": "Tee beetto'ya, kuni uduunnikki geedhe ba'ino daafira, wole haaro uduunne uddiri.",
+    "category": "Reason Clause (daafira) & Imperative",
+    "notes": "Demonstrative kuni uduunnikki, reason subordinate daafira, and 2f imperative uddiri."
+  },
+  {
+    "id": 53,
+    "input": "Ooso kaallichchoho godo'litanni heedhe sagale agurte daggino.",
+    "gold_target": "Ooso qanchoho godo'litayi heedhe sagale agurte daggino.",
+    "category": "Simultaneous Converb & Serial Verbs",
+    "notes": "Simultaneous converb -itayi heedhe (while playing) with compound serial verbs agurte daggino."
+  },
+  {
+    "id": 54,
+    "input": "Ama'ya ga'a soodo buna nuushsho shiqqishshanno.",
+    "gold_target": "Ama'ya ga'a soodo coommado buna shiqqishshanno.",
+    "category": "Adjectival Modifier & Causative Sibilant Assimilation",
+    "notes": "Adjective coommado (sweet/delicious) modifying buna with causative shiqqishshanno."
+  },
+  {
+    "id": 55,
+    "input": "Mannu baalunku roso rosanno gede rosiisaano kaajjite loosanno.",
+    "gold_target": "Mannu baalunku roso rosanno gede rosiisaano kaajjite loosanno.",
+    "category": "Purposive Clause (gede) & Plural Concord",
+    "notes": "Purposive conjunction gede (in order that) and plural subject rosiisaano with feminine converb kaajjite."
+  },
+  {
+    "id": 56,
+    "input": "Koo rodoo'ya, tenne borro ki'nera uyiro nabbabbinoonni?",
+    "gold_target": "Rodoo'ya, konne maxaafa uyinommehero nabbawatto?",
+    "category": "Complex Passive Conditional & Object Agreement",
+    "notes": "Complex conditional affix chain: uy-ino-mme-hero (if it is given to you) with 2sg question nabbawatto."
+  },
+  {
+    "id": 57,
+    "input": "Ninke mini giddoonni fulle dikko hadhe buna hidhineemmo.",
+    "gold_target": "Ninke mininni fulle dikko ha'ne buna hidhineemmo.",
+    "category": "Liquid-Nasal Assimilation & Middle Voice 1pl",
+    "notes": "Converb fulle, liquid-nasal assimilation ha'ne (har- + -ne), and 1pl middle imperfective hidhineemmo."
+  },
+  {
+    "id": 58,
+    "input": "Isi angasi keerunni dhi'be sagale ita hanafino.",
+    "gold_target": "Isi angasi seekke hayishshire ka'iti, sagale ita hanafi.",
+    "category": "Reflexive Converb (-ire) & Consecutive Temporal (-iti)",
+    "notes": "Adverb seekke, reflexive converb hayishshire, temporal converb ka'iti, and short perfective hanafi."
+  },
+  {
+    "id": 59,
+    "input": "Ki'ne ga'a barru gurcho daatinnani heedhinoonni?",
+    "gold_target": "ki'ne ga'a barru gurcho dagginara heddinanni heedhdhinoonni?",
+    "category": "Purposive Allative Inflected Verb & 2pl Progressive",
+    "notes": "Purposive dagginara, mental verb heddinanni, and 2pl progressive heedhdhinoonni."
+  },
+  {
+    "id": 60,
+    "input": "Rosaano minensa dagguro, rosu maxaafa qixxeessitanno.",
+    "gold_target": "Rosaano minensa dagguro, rosu maxaafa qixxeessitanno.",
+    "category": "Plural Gender Switch with Conditional (-uro)",
+    "notes": "Plural collective rosaano triggering feminine conditional dagguro and feminine imperfective qixxeessitanno."
   }
 ]
