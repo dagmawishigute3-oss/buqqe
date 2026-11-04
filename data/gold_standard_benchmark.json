@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "category": "Vocative & Masculine 2sg Past",
+    "input_noisy": "koo mama hositto",
+    "gold_target": "Koo mama hositto?",
+    "linguistic_phenomenon": "Valid baseline greeting (2m.sg vocative koo + past hositto)"
+  },
+  {
+    "id": 2,
+    "category": "Feminine 2sg Gender Concord",
+    "input_noisy": "Tee hiikka haritto?",
+    "gold_target": "Tee hiikka haratta?",
+    "linguistic_phenomenon": "Gender concord: feminine vocative 'tee' requires 2f.sg inflection 'haratta' rather than masculine 'haritto'"
+  },
+  {
+    "id": 3,
+    "category": "Consonant Gemination & Vowel Length",
+    "input_noisy": "Ati keere hossooto?",
+    "gold_target": "Ati keere hosootto?",
+    "linguistic_phenomenon": "Orthography: single 's', double geminate 'tt', long vowel 'oo' (hosootto)"
+  },
+  {
+    "id": 4,
+    "category": "Directional Case & Progressive Interrogative",
+    "input_noisy": "Ki'ne mama hadhitinanni?",
+    "gold_target": "Ki'ne mamira hadhinani heedhinoyi?",
+    "linguistic_phenomenon": "Directional dative '-ra' (mamira) + auxiliary progressive converb chain with interrogative clitic '-yi'"
+  },
+  {
+    "id": 5,
+    "category": "Feminine Copula Clitic Agreement",
+    "input_noisy": "Tee dancha beetto ikkootto.",
+    "gold_target": "Tee ati dancha beettoti.",
+    "linguistic_phenomenon": "Feminine predicative copula clitic '-ti' attached to feminine noun 'beetto' (beettoti)"
+  },
+  {
+    "id": 6,
+    "category": "Lexical Choice & 1sg Concord",
+    "input_noisy": "Koo rodoo'ya, soodo daammo.",
+    "gold_target": "Koo rodoo'ya, ga'a dayemmo.",
+    "linguistic_phenomenon": "Natural temporal adverb 'ga'a' (tomorrow) + 1sg imperfective inflection 'dayemmo' (I will come)"
+  },
+  {
+    "id": 7,
+    "category": "Masculine 2sg Verb Inflection",
+    "input_noisy": "Ati sagale itto?",
+    "gold_target": "Ati sagale ititto?",
+    "linguistic_phenomenon": "2m.sg past inflection of 'ita' (to eat) is 'ititto'"
+  },
+  {
+    "id": 8,
+    "category": "Feminine 2sg Verb Inflection",
+    "input_noisy": "Tee sagale ititto?",
+    "gold_target": "Tee ati sagale ititta?",
+    "linguistic_phenomenon": "Feminine 2f.sg inflection of 'ita' requires feminine ending '-itta' (ititta)"
+  },
+  {
+    "id": 9,
+    "category": "Universal Quantifier & 2pl Honorific Concord",
+    "input_noisy": "Ki'ne keere nootooni?",
+    "gold_target": "Ki'ne baalunku keere hedhinoonni?",
+    "linguistic_phenomenon": "Quantifier 'baalunku' + 2pl honorific perfect inflection 'hedhinoonni' (from heera)"
+  },
+  {
+    "id": 10,
+    "category": "Masculine 2sg Past Concord",
+    "input_noisy": "Koo beetto'ya, hiikka marto?",
+    "gold_target": "Koo beetto'ya, hiikka haritto?",
+    "linguistic_phenomenon": "Standard 2m.sg past inflection 'haritto' (you went)"
+  }
+]

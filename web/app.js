@@ -23,7 +23,7 @@ let SIDAAMU_DICTIONARY = new Set([
   // Verbs & common vocabulary
   "heedhanno", "heera", "daanna", "maranno", "danno", "iti", "agura", "afanno",
   "afaa", "lao", "laea", "haadho", "haadha", "assa", "assanno", "kullanni", "kula",
-  "hosa", "hositto", "hosootto", "mama", "hiikka",
+  "hosa", "hositto", "hosootto", "mama", "hiikka", "ga'a", "mami", "ki'ne", "kine", "dayemmo",
   "keere", "keereho", "keerunni", "faaro", "ficho", "ficheechambalaalla", "luwa",
   "woma", "motichoha", "ama", "anna", "rodoo", "beetto", "beetti", "ooso", "mancho",
   "manna", "mannu", "barra", "hashsha", "soodo", "hawaro", "saate", "buna", "hawaassa",
@@ -37,17 +37,19 @@ let SIDAAMU_DICTIONARY = new Set([
 // Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 4-7)
 // Quantifier clitics: baal-a-nku -> baalanku / baalunku, mittu-nka -> mittunka (Kawachi 2007 §4.1.6)
 const L_QUANT = ["nku", "nka", "nta", "nti"];
-const L1_CONJ = ["nna", "no", "hono", "teno", "ti"];
+// Layer 1: Conjunctions, Focus, Polar Questions & Possessives (Kawachi §3.8, §4.1.5)
+const L1_CONJ = ["nna", "no", "hono", "teno", "ti", "yi", "ya", "si", "se", "nke", "nsa"];
 const L2_CASE_CONVERB = [
   "senni", "nniiti", "tenniiti", "tenni", "teenti", "geeshsha", "ra", "wa", "nni",
-  "ha", "ho", "te", "ti", "ta", "ro", "uro", "tiro", "aana", "giddo", "le", "aate", "ate"
+  "ha", "ho", "te", "ti", "ta", "ro", "uro", "tiro", "aana", "giddo", "le", "aate", "ate",
+  "nani", "inani", "tanani"
 ];
 const L3_NEG = ["kki", "nnaancho"];
 const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "oolle", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye"];
 const L5_PASS_VERB = [
   "lanni", "amanni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna",
   "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinonni",
-  "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa"
+  "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo"
 ];
 
 // Recursive Cushitic Agglutinative Chain Validator (Kawachi 2007, Anbessa Teferra 2000)
@@ -78,8 +80,6 @@ function isValidAgglutinativeWord(w) {
     if (w.endsWith(c) && w.length >= c.length + 2) {
       const stem = w.slice(0, -c.length);
       if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem)) return true;
-      w = stem;
-      break;
     }
   }
 
@@ -98,8 +98,6 @@ function isValidAgglutinativeWord(w) {
           if (SIDAAMU_DICTIONARY.has(altStem) || isValidAgglutinativeWord(altStem)) return true;
         }
       }
-      w = stem;
-      break;
     }
   }
 
@@ -108,8 +106,6 @@ function isValidAgglutinativeWord(w) {
     if (w.endsWith(c) && w.length >= c.length + 2) {
       const stem = w.slice(0, -c.length);
       if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem)) return true;
-      w = stem;
-      break;
     }
   }
 
@@ -117,23 +113,26 @@ function isValidAgglutinativeWord(w) {
   for (const c of L4_NOM_PLUR) {
     if (w.endsWith(c) && w.length >= c.length + 2) {
       const stem = w.slice(0, -c.length);
-      if (SIDAAMU_DICTIONARY.has(stem)) return true;
+      if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem)) return true;
       for (const tv of ["o", "e", "a", "i", "u"]) {
-        if (SIDAAMU_DICTIONARY.has(stem + tv)) return true;
-        if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv)) return true;
+        if (SIDAAMU_DICTIONARY.has(stem + tv) || isValidAgglutinativeWord(stem + tv)) return true;
+        if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv) || isValidAgglutinativeWord(stem.slice(0, -1) + tv)) return true;
       }
-      w = stem;
-      break;
     }
   }
 
-  // Layer 5: Passive / Aspect (-lanni, -anno)
+  // Layer 5: Passive / Aspect (-lanni, -anno, -inoonni)
   for (const c of L5_PASS_VERB) {
     if (w.endsWith(c) && w.length >= c.length + 2) {
       const stem = w.slice(0, -c.length);
       if (SIDAAMU_DICTIONARY.has(stem)) return true;
       for (const tv of ["a", "e", "i", "o", "u"]) {
         if (SIDAAMU_DICTIONARY.has(stem + tv)) return true;
+        // Kawachi §2.3.2: Palatalized verb stems with -dh- alternate with -r- (hedh- <-> heera)
+        if (stem.endsWith("dh")) {
+          if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + "er" + tv)) return true;
+          if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + "r" + tv)) return true;
+        }
       }
     }
   }
