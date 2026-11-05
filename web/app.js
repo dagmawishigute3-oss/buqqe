@@ -594,6 +594,21 @@ function getSuggestions(rawWord) {
     });
   }
 
+  // Handle digraph repeats like 'shshsh' -> 'shsh' (e.g. lawishshsha -> lawishsha)
+  const digraphNormalized = clean.replace(/(sh){3,}/g, 'shsh');
+  if (digraphNormalized !== clean && isValidAgglutinativeWord(digraphNormalized)) {
+    let formatted = digraphNormalized;
+    if (rawWord[0] === rawWord[0].toUpperCase() && rawWord.slice(1) === rawWord.slice(1).toLowerCase()) {
+      formatted = digraphNormalized[0].toUpperCase() + digraphNormalized.slice(1);
+    }
+    best.push({
+      word: formatted,
+      distance: 0.15,
+      reason: "Qubee xabbino (Gemination / Consonant doubling)",
+      isPureGemination: true
+    });
+  }
+
   for (const dictWord of SIDAAMU_DICTIONARY) {
     const dictCollapsed = collapse(dictWord);
     const isPureGemination = (cleanCollapsed === dictCollapsed);
