@@ -558,5 +558,75 @@
     "gold_target": "Mitte beetto dancha borro seekkite borreessite shiqqishunke.",
     "category": "Transitive Converb & 1pl Benefactive Clitic (-nke)",
     "notes": "Serial manner converb seekkite borreessite with 3f.sg perfective shiqqishunke (she presented to us)."
+  },
+  {
+    "id": 81,
+    "input": "Koo rodoo'ya, ga'a soodo sa'ate lee saate ka'neemmo.",
+    "gold_target": "Koo rodoo'ya, ga'a soodo lee saatenni ka'neemmo.",
+    "category": "Temporal Instrumental Adverbial (lee saatenni)",
+    "notes": "Numeral modifier lee with temporal instrumental saatenni (at six o'clock)."
+  },
+  {
+    "id": 82,
+    "input": "Mitte beetto mini giddora e'e buna shiqqishshanno.",
+    "gold_target": "Mitte beetto mini giddora e'e buna shiqqishshanno.",
+    "category": "Illative Directional (giddora) & Transitive Assimilation",
+    "notes": "Illative postposition mini giddora (into the house) with converb e'e and causative shiqqishshanno."
+  },
+  {
+    "id": 83,
+    "input": "Isi looso seekke loose woxe afi'rino.",
+    "gold_target": "Isi looso seekke loose woxe afi'rino.",
+    "category": "Manner Converb (seekke) & Perfective Resultative",
+    "notes": "Serial manner adverbial seekke with transitive loose and perfective afi'rino."
+  },
+  {
+    "id": 84,
+    "input": "Ama'ya mine heedhe ooso coommado sagale itissanno.",
+    "gold_target": "Ama'ya mine heedhe ooso coommado sagale itissanno.",
+    "category": "Causative Feeding Verb (itissanno)",
+    "notes": "Causative transitivizer it-iss-anno (feeds/causes to eat) with plural recipient ooso."
+  },
+  {
+    "id": 85,
+    "input": "Mannu baalunku keerunni heere looso loosanno.",
+    "gold_target": "Mannu baalunku keerunni heeranni looso loosanno.",
+    "category": "Simultaneous Converb (-anni)",
+    "notes": "Simultaneous durative converb heeranni (while living in peace)."
+  },
+  {
+    "id": 86,
+    "input": "Rodoo'ya, maxaafa uyinannita afitto?",
+    "gold_target": "Rodoo'ya, maxaafa uyinannita afitto?",
+    "category": "Passive Subordinate Clause (-nannita)",
+    "notes": "Subordinate complement clause uyinannita (that it will be given) with epistemic question afitto?"
+  },
+  {
+    "id": 87,
+    "input": "Ninke dikko ha'ne buna hidhine mine ageemmo.",
+    "gold_target": "Ninke dikko ha'ne buna hidhdhine mine angeemmo.",
+    "category": "Palatalized Middle Converb (hidhdhine) & Pre-velar Nasalization (angeemmo)",
+    "notes": "Middle converb hidhdhine (having bought for ourselves) and pre-velar nasalized 1pl imperfective angeemmo."
+  },
+  {
+    "id": 88,
+    "input": "Isi angasi hayishshire sagale ite ka'e dikko haranno.",
+    "gold_target": "Isi angasi hayishshire sagale ite ka'e dikko haranno.",
+    "category": "Quadruple Converb Chain Serialization",
+    "notes": "Quadruple converb chain: hayishshire -> ite -> ka'e -> haranno."
+  },
+  {
+    "id": 89,
+    "input": "Rosaano minensa dagguro, rosu hajo kaajjite xiinxallitanno.",
+    "gold_target": "Rosaano minensa dagguro, roso kaajjite xiinxallitanno.",
+    "category": "Plural Gender Switch with Direct Object (roso)",
+    "notes": "Collective plural rosaano with conditional dagguro, adverbial converb kaajjite, and xiinxallitanno."
+  },
+  {
+    "id": 90,
+    "input": "Ki'ne baalunku tenne borro seekkitine nabbabbinoonni?",
+    "gold_target": "Ki'ne baalunku tenne borro seekkitine nabbabbinoonni?",
+    "category": "2pl Honorific Question Agreement",
+    "notes": "2pl universal quantifier ki'ne baalunku with 2pl converb seekkitine and honorific interrogative nabbabbinoonni."
   }
 ]
