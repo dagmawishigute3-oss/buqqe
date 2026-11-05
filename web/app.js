@@ -33,6 +33,9 @@ let SIDAAMU_DICTIONARY = new Set([
   "boowirsa", "boowirsate", "boowira", "boowirshsha", "boowirsiisa", "boowirsinanni", "boowirsanno", "boowirsitanno", "boowirsino", "boowirsitino",
   "tiraafike", "tiraafikete", "muso", "qummisa", "qummissanno", "ayirrita", "ayirritino", "ayirritanno",
   "duduba", "dudubino", "dudduba", "duddubbino", "duddubanno", "lekkaasine", "lekkaasinu", "lekkaasincho", "mereerimunni", "mereerimma",
+  "rippoorte", "rippoortete", "rippoortenni", "rippoortubba", "baajjeette", "baajjeettete", "baajjeettenni",
+  "jeefishsha", "jeefishshi", "jeefishshu", "jeefishshate", "kaajjisha", "kaajjishate", "kaajjishanno", "kaajjishshanno",
+  "lallawa", "lallawu", "lallawubba", "lallawate", "lallawanno", "lallawino",
 
   // Civic, Legal & Cultural Foundation Lemmas (Headwords only)
   "baala", "farco", "sircho", "qoosso", "afama", "kalqe", "keere",
