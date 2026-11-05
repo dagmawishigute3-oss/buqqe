@@ -36,6 +36,10 @@ let SIDAAMU_DICTIONARY = new Set([
   "rippoorte", "rippoortete", "rippoortenni", "rippoortubba", "baajjeette", "baajjeettete", "baajjeettenni",
   "jeefishsha", "jeefishshi", "jeefishshu", "jeefishshate", "kaajjisha", "kaajjishate", "kaajjishanno", "kaajjishshanno",
   "lallawa", "lallawu", "lallawubba", "lallawate", "lallawanno", "lallawino",
+  "kia", "kiama", "kiamanno", "kiamtanno", "kiamino", "kiamtino", "kiantino", "kiamase", "kiamasi", "kiamansa", "kiate",
+  "rikerde", "rikerdete", "rikerdenni", "maratoone", "maraatoone", "maratoonete", "maraatoonete", "maratoonetenni", "maraatoonetenni",
+  "sekende", "sekendete", "sekendetenni", "atileete", "atileet", "atileetitte", "atileetaho", "atileeticho",
+  "keeniya", "keeniyu", "tigist", "asaffa", "asaffi", "asaffitenni", "ruut", "chipingeetich", "integiriiti", "yuniit", "haydirokiloorotiyazaydi",
 
   // Civic, Legal & Cultural Foundation Lemmas (Headwords only)
   "baala", "farco", "sircho", "qoosso", "afama", "kalqe", "keere",
@@ -616,6 +620,7 @@ function getSuggestions(rawWord) {
   }
 
   for (const dictWord of SIDAAMU_DICTIONARY) {
+    if (Math.abs(clean.length - dictWord.length) > 2) continue;
     const dictCollapsed = collapse(dictWord);
     const isPureGemination = (cleanCollapsed === dictCollapsed);
     const dist = isPureGemination ? 0.15 : cushiticDistance(clean, dictWord);

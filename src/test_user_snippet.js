@@ -17,8 +17,10 @@ global.document = {
 eval(fs.readFileSync('C:/Users/HP/.gemini/antigravity/scratch/afii-grammarly/web/lexicon_bundle.js', 'utf8'));
 eval(fs.readFileSync('C:/Users/HP/.gemini/antigravity/scratch/afii-grammarly/web/app.js', 'utf8'));
 
-const text = `2017 mixote jeefishshi rippoorte 2018 M.D raga kultanno mixonna mixo jeefinsanni baajjeette shiqqeenna kaajjisha amaalete mini amadino hasaawu sinyubba giddo afantannoreeti.
-Wole widoonni amaalete mini 2017 M.D qaru Odiitete rippoorte, Xaphoomu Yoo Mini mixote jeefishshi rippoorte shiqqeenna hasaawa lendeenna babbaxxitino lallawubba aanano hasaawanno yine agarranni.`;
+const text = `Kalqete rikerde ama Atileetitte wolqa leddanno xagga korkaatinni yannate geeshsha kiantino.
+Atileet Integiriiti Yuniit faajje aassitino garinni Keeniyu Atileetitte Ruut Chipingeetich yannate geeshsha hiittenne heewonnino kiamase faajje assitino.
+Maratoonetenni Kalqete Rikerde ama Ruut Chipingeetich Badheessu aganira assinoonni buuxonni Haydirokiloorotiyazaydi yaamamino xagicho afaminoseta faajje assinoonni.
+Chipingeetich Itophiyu Atileetitte Tigist Asaffitenni amadante keeshshitino Maraatoonete Kalqete Rikerde 2 saate 9 daqiiqi 56 sekende angasera amadase qaangannite`;
 
 mockEl.value = text;
 const issues = analyzeText();
