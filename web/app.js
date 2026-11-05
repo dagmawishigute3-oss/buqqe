@@ -47,7 +47,7 @@ const L2_CASE_CONVERB = [
   "nanni", "inanni", "nani", "inani", "tanani", "itayi", "tayi", "ene"
 ];
 const L3_NEG = ["umokki", "ittokki", "inokki", "tinokki", "nummokki", "kki", "nnaancho", "tooti", "ooti", "toonte", "oonte"];
-const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "oolle", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye"];
+const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "uwa", "oolle", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye"];
 const L5_PASS_VERB = [
   "lanni", "amanni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna", "tanni", "itanni",
   "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinonni",
@@ -390,15 +390,18 @@ function assimilateStemSuffix(stem, suffix) {
 function checkGrammarAgreement(text) {
   const grammarIssues = [];
   const words = [];
-  const regex = /\b[a-zA-Z'’\-]+\b/g;
+  const regex = /\b[a-zA-Z'’‘`\-]+\b/g;
   let match;
 
   while ((match = regex.exec(text)) !== null) {
+    const raw = match[0];
+    const normalized = raw.replace(/[’‘`]/g, "'");
     words.push({
-      text: match[0],
-      lower: match[0].toLowerCase().replace(/['’\-]/g, ''),
+      text: raw,
+      normalized: normalized,
+      lower: normalized.toLowerCase().replace(/['\-]/g, ''),
       start: match.index,
-      end: match.index + match[0].length
+      end: match.index + raw.length
     });
   }
 
@@ -601,14 +604,15 @@ function getSuggestions(rawWord) {
 function analyzeText() {
   const text = editor.value;
   let issues = [];
-  const regex = /\b[a-zA-Z'’\-]+\b/g;
+  const regex = /\b[a-zA-Z'’‘`\-]+\b/g;
   let match;
 
   // 1. Orthography / Spelling check
   while ((match = regex.exec(text)) !== null) {
     const word = match[0];
-    const lowerWord = word.toLowerCase();
-    const clean = lowerWord.replace(/['’\-]/g, '');
+    const normalizedWord = word.replace(/[’‘`]/g, "'");
+    const lowerWord = normalizedWord.toLowerCase();
+    const clean = lowerWord.replace(/['\-]/g, '');
 
     // Catch phonotactic violation: In Sidaamu Afoo, letters NEVER repeat 3+ times!
     // e.g. 'hossootoooooooooooooooo' has 3+ 'o's
