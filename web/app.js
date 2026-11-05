@@ -40,6 +40,10 @@ let SIDAAMU_DICTIONARY = new Set([
   "rikerde", "rikerdete", "rikerdenni", "maratoone", "maraatoone", "maratoonete", "maraatoonete", "maratoonetenni", "maraatoonetenni",
   "sekende", "sekendete", "sekendetenni", "atileete", "atileet", "atileetitte", "atileetaho", "atileeticho",
   "keeniya", "keeniyu", "tigist", "asaffa", "asaffi", "asaffitenni", "ruut", "chipingeetich", "integiriiti", "yuniit", "haydirokiloorotiyazaydi",
+  "galchima", "galchimi", "galchimunna", "galchimira", "lendene", "kilawe", "kilawete", "kilawubba",
+  "pirezidaantich", "pirezidaantichi", "pirezidaanticho", "pirezidaantichu",
+  "toodi", "bohi", "bohili", "bohilinna", "doonaald", "tiraampi",
+  "daawata", "daawattino", "daawanno", "daawate", "daa'ata", "daa'attino", "daa'anno", "daa'ate",
 
   // Civic, Legal & Cultural Foundation Lemmas (Headwords only)
   "baala", "farco", "sircho", "qoosso", "afama", "kalqe", "keere",
@@ -670,7 +674,7 @@ function getSuggestions(rawWord) {
 function analyzeText() {
   const text = editor.value;
   let issues = [];
-  const regex = /\b[a-zA-Z'’‘`\-]+\b/g;
+  const regex = /\b[a-zA-Z'’‘`\-]+(?:"[a-zA-Z'’‘`\-]+)*\b/g;
   let match;
 
   // 1. Orthography / Spelling check
@@ -678,20 +682,36 @@ function analyzeText() {
     const word = match[0];
     const normalizedWord = word.replace(/[’‘`]/g, "'");
     const lowerWord = normalizedWord.toLowerCase();
-    const clean = lowerWord.replace(/['\-]/g, '');
+    const clean = lowerWord.replace(/['\-"]/g, '');
 
     // Catch phonotactic violation: In Sidaamu Afoo, letters NEVER repeat 3+ times!
     // e.g. 'hossootoooooooooooooooo' has 3+ 'o's
     const hasExcessiveRepeats = /([a-z])\1{2,}/i.test(word);
     
+    // Internal double quote typo (accidental shift-key for glottal apostrophe, e.g. daa"attino -> daa'attino)
+    const hasInternalQuotes = word.includes('"');
+
     // All-uppercase abbreviations/acronyms (e.g. EBC, UN, AU, NGO) are valid
     const isAcronym = /^[A-Z]{2,6}$/.test(word);
     
     // Check if word is valid directly or through recursive Cushitic agglutinative deconstruction
-    let isValid = isAcronym || (!hasExcessiveRepeats && (isValidAgglutinativeWord(lowerWord) || isValidAgglutinativeWord(clean)));
+    let isValid = isAcronym || (!hasExcessiveRepeats && !hasInternalQuotes && (isValidAgglutinativeWord(lowerWord) || isValidAgglutinativeWord(clean)));
 
     if (!isValid && clean.length > 1) {
       let suggestions = [];
+
+      // Check if word contains internal double-quotes (accidental shift key for glottal apostrophe)
+      if (hasInternalQuotes) {
+        const glottalApostrophe = word.replace(/"/g, "'");
+        if (isValidAgglutinativeWord(glottalApostrophe.toLowerCase()) || isValidAgglutinativeWord(clean)) {
+          suggestions.push({
+            word: glottalApostrophe,
+            distance: 0.1,
+            reason: "Hudancho soorri (Glottal quote typo: use single apostrophe ' instead of double quote \")",
+            isPureGemination: true
+          });
+        }
+      }
 
       // If the word has 3+ repeats, check if collapsing down to 2 repeats produces a valid word (e.g. hosannnoha -> hosannoha)
       if (hasExcessiveRepeats) {
