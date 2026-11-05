@@ -43,13 +43,14 @@ const L_QUANT = ["nku", "nka", "nta", "nti"];
 const L1_CONJ = ["nna", "no", "hono", "teno", "ti", "yi", "ya", "'ya", "si", "se", "nke", "nsa", "mme", "he", "'e"];
 const L2_CASE_CONVERB = [
   "senni", "nniiti", "tenniiti", "tenni", "teenti", "geeshsha", "ra", "wa", "nni",
-  "ha", "ho", "hu", "te", "ti", "ta", "ro", "uro", "tiro", "hero", "ero", "nara", "inara", "aana", "giddo", "le", "aate", "ate", "ite",
+  "ha", "ho", "hu", "te", "ti", "ta", "ro", "uro", "tiro", "iro", "amiro", "amuro", "hero", "ero", "nara", "inara", "aana", "giddo", "le", "aate", "ate", "ite",
   "nanni", "inanni", "nani", "inani", "tanani", "itayi", "tayi", "ene"
 ];
 const L3_NEG = ["umokki", "ittokki", "inokki", "tinokki", "nummokki", "kki", "nnaancho", "tooti", "ooti", "toonte", "oonte"];
 const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "uwa", "oolle", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye"];
 const L5_PASS_VERB = [
   "lanni", "amanni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna", "tanni", "itanni",
+  "ama", "amanno", "amantanno", "amino", "amantino", "ame", "ami",
   "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinonni",
   "inanni", "nanni", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri", "e"
 ];
@@ -99,6 +100,13 @@ function isValidAgglutinativeWord(w) {
       if (c === "ta" && stem.endsWith("i")) continue;
 
       if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem)) return true;
+      // Kawachi §6.2: Passive conditional/aspect (dandaam-iro -> dandaa, loosam-iro -> loosa)
+      if (stem.endsWith("am")) {
+        const passBase = stem.slice(0, -2);
+        for (const tv of ["a", "o", "e", "i", "u", ""]) {
+          if (SIDAAMU_DICTIONARY.has(passBase + tv)) return true;
+        }
+      }
       // In Cushitic nominals, masculine citation vowel (-o, -e) alternates to -i- before case markers (Kawachi 2007 §4.2)
       if (stem.endsWith("i") && c !== "ta") {
         for (const tv of ["o", "e"]) {
@@ -139,6 +147,11 @@ function isValidAgglutinativeWord(w) {
       if (SIDAAMU_DICTIONARY.has(stem)) return true;
       for (const tv of ["a", "e", "i", "o", "u"]) {
         if (SIDAAMU_DICTIONARY.has(stem + tv)) return true;
+        // Kawachi §6.2: Passive voice -am- (dandaama -> dandaa, loosama -> loosa)
+        if (stem.endsWith("am")) {
+          const passBase = stem.slice(0, -2);
+          if (SIDAAMU_DICTIONARY.has(passBase + tv) || SIDAAMU_DICTIONARY.has(passBase)) return true;
+        }
         // Kawachi §2.3.2: Palatalized verb stems with -dh- alternate with -r- (hedh- <-> heera)
         if (stem.endsWith("dh")) {
           if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + "er" + tv)) return true;
