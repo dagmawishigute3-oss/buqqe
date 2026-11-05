@@ -29,7 +29,7 @@ let SIDAAMU_DICTIONARY = new Set([
   "woma", "motichoha", "ama", "anna", "rodoo", "roddo", "beetto", "beetti", "ooso", "oosso", "mancho",
   "manna", "mannu", "barra", "hashsha", "soodo", "hawaro", "saate", "buna", "hawaassa", "hawassa",
   "anbessa", "battinye", "geedha", "geedhe", "uyino", "jeefa", "jeeffisa", "jeeffise", "xoxxisa", "shiqishashanno",
-  "hinkiila", "hinkiilo",
+  "hinkiila", "hinkiilo", "hakkaanni", "masala", "masalsa", "injeessa", "injeessanno", "injeessate",
 
   // Civic, Legal & Cultural Foundation Lemmas (Headwords only)
   "baala", "farco", "sircho", "qoosso", "afama", "kalqe", "keere",
@@ -578,6 +578,21 @@ function getSuggestions(rawWord) {
   let best = [];
   const collapse = s => s.replace(/([a-z])\1+/g, '$1');
   const cleanCollapsed = collapse(clean);
+
+  // Dynamic agglutinative degemination check (e.g. dandoonssa -> dandoonsa)
+  const degeminated = clean.replace(/([b-df-hj-np-tv-z])\1/g, '$1');
+  if (degeminated !== clean && isValidAgglutinativeWord(degeminated)) {
+    let formatted = degeminated;
+    if (rawWord[0] === rawWord[0].toUpperCase() && rawWord.slice(1) === rawWord.slice(1).toLowerCase()) {
+      formatted = degeminated[0].toUpperCase() + degeminated.slice(1);
+    }
+    best.push({
+      word: formatted,
+      distance: 0.15,
+      reason: "Qubee xabbino (Gemination / Consonant doubling)",
+      isPureGemination: true
+    });
+  }
 
   for (const dictWord of SIDAAMU_DICTIONARY) {
     const dictCollapsed = collapse(dictWord);
