@@ -23,9 +23,9 @@ let SIDAAMU_DICTIONARY = new Set([
   // Verbs & common vocabulary
   "heedhanno", "heera", "daanna", "maranno", "danno", "iti", "agura", "afanno",
   "afaa", "lao", "laea", "haadho", "haadha", "assa", "assanno", "kullanni", "kula",
-  "hosa", "hositto", "hosootto", "mama", "hiikka", "ga'a", "mami", "ki'ne", "kine", "dayemmo",
-  "feya", "ha'ne", "hane", "ka'a", "ka'e",
-  "keere", "keereho", "keerunni", "faaro", "ficho", "ficheechambalaalla", "luwa",
+  "hosa", "hositto", "hosootto", "mama", "hiikka", "ga'a", "mami", "ki'ne", "kine", "dayemmo", "daemmo",
+  "feya", "ha'ne", "hane", "ka'a", "ka'e", "ha'nama", "ha'namora",
+  "keere", "keereho", "keerunni", "faaro", "ficho", "ficheechambalaalla", "fircheechambalaalla", "firchee-chambalaalla", "luwa",
   "woma", "motichoha", "ama", "anna", "rodoo", "roddo", "beetto", "beetti", "ooso", "oosso", "mancho",
   "manna", "mannu", "barra", "hashsha", "soodo", "hawaro", "saate", "buna", "hawaassa", "hawassa",
   "anbessa", "battinye", "geedha", "geedhe", "uyino", "jeefa", "jeeffisa", "jeeffise", "xoxxisa", "shiqishashanno",
