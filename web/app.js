@@ -31,6 +31,8 @@ let SIDAAMU_DICTIONARY = new Set([
   "anbessa", "battinye", "geedha", "geedhe", "uyino", "jeefa", "jeeffisa", "jeeffise", "xoxxisa", "shiqishashanno",
   "hinkiila", "hinkiilo", "hakkaanni", "masala", "masalsa", "injeessa", "injeessanno", "injeessate", "qaafo",
   "boowirsa", "boowirsate", "boowira", "boowirshsha", "boowirsiisa", "boowirsinanni", "boowirsanno", "boowirsitanno", "boowirsino", "boowirsitino",
+  "tiraafike", "tiraafikete", "muso", "qummisa", "qummissanno", "ayirrita", "ayirritino", "ayirritanno",
+  "duduba", "dudubino", "dudduba", "duddubbino", "duddubanno", "lekkaasine", "lekkaasinu", "lekkaasincho", "mereerimunni", "mereerimma",
 
   // Civic, Legal & Cultural Foundation Lemmas (Headwords only)
   "baala", "farco", "sircho", "qoosso", "afama", "kalqe", "keere",
@@ -44,12 +46,12 @@ const L_QUANT = ["nku", "nka", "nta", "nti"];
 // Layer 1: Conjunctions, Focus, Polar Questions & Possessives (Kawachi §3.8, §4.1.5)
 const L1_CONJ = ["nna", "no", "hono", "teno", "ti", "yi", "ya", "'ya", "si", "se", "sa", "nsa", "nke", "'ne", "mme", "he", "'e"];
 const L2_CASE_CONVERB = [
-  "senni", "nniiti", "tenniiti", "tenni", "teenti", "geeshsha", "ra", "wa", "nni",
+  "senni", "nniiti", "tenniiti", "tenni", "teenti", "geeshsha", "ra", "wa", "unni", "nni",
   "ha", "ho", "hu", "te", "ti", "ta", "ro", "uro", "tiro", "iro", "amiro", "amuro", "hero", "ero", "nara", "inara", "aana", "giddo", "le", "aate", "ate", "ite",
   "nanni", "inanni", "nani", "inani", "tanani", "itayi", "tayi", "ene"
 ];
 const L3_NEG = ["umokki", "ittokki", "inokki", "tinokki", "nummokki", "kki", "nnaancho", "tooti", "ooti", "toonte", "oonte"];
-const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "uwa", "oolle", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye"];
+const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "uwa", "oolle", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye", "aasincho", "aasine", "aasinu"];
 const L5_PASS_VERB = [
   "lanni", "amanni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna", "tanni", "itanni",
   "ama", "amanno", "amantanno", "amino", "amantino", "ame", "ami",
@@ -674,8 +676,11 @@ function analyzeText() {
     // e.g. 'hossootoooooooooooooooo' has 3+ 'o's
     const hasExcessiveRepeats = /([a-z])\1{2,}/i.test(word);
     
+    // All-uppercase abbreviations/acronyms (e.g. EBC, UN, AU, NGO) are valid
+    const isAcronym = /^[A-Z]{2,6}$/.test(word);
+    
     // Check if word is valid directly or through recursive Cushitic agglutinative deconstruction
-    let isValid = !hasExcessiveRepeats && (isValidAgglutinativeWord(lowerWord) || isValidAgglutinativeWord(clean));
+    let isValid = isAcronym || (!hasExcessiveRepeats && (isValidAgglutinativeWord(lowerWord) || isValidAgglutinativeWord(clean)));
 
     if (!isValid && clean.length > 1) {
       let suggestions = [];

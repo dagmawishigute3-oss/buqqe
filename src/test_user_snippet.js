@@ -17,7 +17,9 @@ global.document = {
 eval(fs.readFileSync('C:/Users/HP/.gemini/antigravity/scratch/afii-grammarly/web/lexicon_bundle.js', 'utf8'));
 eval(fs.readFileSync('C:/Users/HP/.gemini/antigravity/scratch/afii-grammarly/web/app.js', 'utf8'));
 
-const text = `Rosu mittu mittunku manchira ikkito woyyeessatenna mannihimmate qoossubba hattono dammatte wolapho ayirrinye boowirsate hosannnoha ikka noosi. Hattono babbaxxino sirchi woy amma’no noosa daga mereero sumuu yaa, dandee hee’ranna halamate ayyaana kaajjishannohanna halantino mootimma uurrinsha keere agarate loossanno loossa hala’litanno gede assannonna jawaachishannoha ikka noosi.`;
+const text = `Itophiyaho mereerimunni Tiraafikete danonni barrunni 14 manni lubbo sa'annotanna 31 manni geeshshira qole ayirritino bisu muso iillitannota doogote tiraafike keeraanchimma biironni afi'noonni taje xawissanno.
+Gobbate deerrinni xaaddanno tiraafikete dano 70% ikkanno manni injiitino woy kolishsho doogora iillitanno dano ikkitino gede mashalaqqe qummissanno.
+Iillitanno dano mereerinni 85 anga aliiditi oofaanote soronni iillitanno dano ikkitinotanna gattino anga hodhisaanote tekinikete ikkadimma xe'nenninna lekkaasinu doogo taysate korinni ikkinota EBC duddubbino.`;
 
 mockEl.value = text;
 const issues = analyzeText();
