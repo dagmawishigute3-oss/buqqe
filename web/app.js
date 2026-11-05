@@ -30,6 +30,7 @@ let SIDAAMU_DICTIONARY = new Set([
   "manna", "mannu", "barra", "hashsha", "soodo", "hawaro", "saate", "buna", "hawaassa", "hawassa",
   "anbessa", "battinye", "geedha", "geedhe", "uyino", "jeefa", "jeeffisa", "jeeffise", "xoxxisa", "shiqishashanno",
   "hinkiila", "hinkiilo", "hakkaanni", "masala", "masalsa", "injeessa", "injeessanno", "injeessate", "qaafo",
+  "boowirsa", "boowirsate", "boowira", "boowirshsha", "boowirsiisa", "boowirsinanni", "boowirsanno", "boowirsitanno", "boowirsino", "boowirsitino",
 
   // Civic, Legal & Cultural Foundation Lemmas (Headwords only)
   "baala", "farco", "sircho", "qoosso", "afama", "kalqe", "keere",
@@ -41,7 +42,7 @@ let SIDAAMU_DICTIONARY = new Set([
 // Quantifier clitics: baal-a-nku -> baalanku / baalunku, mittu-nka -> mittunka (Kawachi 2007 §4.1.6)
 const L_QUANT = ["nku", "nka", "nta", "nti"];
 // Layer 1: Conjunctions, Focus, Polar Questions & Possessives (Kawachi §3.8, §4.1.5)
-const L1_CONJ = ["nna", "no", "hono", "teno", "ti", "yi", "ya", "'ya", "si", "se", "nke", "nsa", "mme", "he", "'e"];
+const L1_CONJ = ["nna", "no", "hono", "teno", "ti", "yi", "ya", "'ya", "si", "se", "sa", "nsa", "nke", "'ne", "mme", "he", "'e"];
 const L2_CASE_CONVERB = [
   "senni", "nniiti", "tenniiti", "tenni", "teenti", "geeshsha", "ra", "wa", "nni",
   "ha", "ho", "hu", "te", "ti", "ta", "ro", "uro", "tiro", "iro", "amiro", "amuro", "hero", "ero", "nara", "inara", "aana", "giddo", "le", "aate", "ate", "ite",
@@ -84,7 +85,7 @@ function isValidAgglutinativeWord(w) {
     if (w.endsWith(c) && w.length >= c.length + 2) {
       const stem = w.slice(0, -c.length);
       if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem)) return true;
-      if (c === "nke" || c === "'e" || c === "mme" || c === "ya" || c === "'ya") {
+      if (c === "nke" || c === "'e" || c === "mme" || c === "ya" || c === "'ya" || c === "sa" || c === "nsa" || c === "'ne" || c === "si" || c === "se") {
         for (const tv of ["a", "o", "e", "i", "u"]) {
           if (SIDAAMU_DICTIONARY.has(stem + tv)) return true;
           if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv)) return true;
@@ -640,8 +641,19 @@ function getSuggestions(rawWord) {
     return a.distance - b.distance;
   });
 
-  // Never suggest the exact same word
-  return best.filter(s => s.word && s.word.toLowerCase() !== clean).slice(0, 3);
+  // Deduplicate suggestions by word and filter out the exact word typed
+  const seen = new Set();
+  const uniqueBest = [];
+  for (const s of best) {
+    if (!s.word) continue;
+    const lower = s.word.toLowerCase();
+    if (!seen.has(lower) && lower !== clean) {
+      seen.add(lower);
+      uniqueBest.push(s);
+    }
+  }
+
+  return uniqueBest.slice(0, 3);
 }
 
 // Analyze current document
@@ -666,14 +678,44 @@ function analyzeText() {
     let isValid = !hasExcessiveRepeats && (isValidAgglutinativeWord(lowerWord) || isValidAgglutinativeWord(clean));
 
     if (!isValid && clean.length > 1) {
-      // If the word has 3+ repeats, normalize it first: collapse 3+ repeats down to 2
-      const normalizedClean = clean.replace(/([a-z])\1{2,}/g, '$1$1');
-      let suggestions = getSuggestions(normalizedClean);
+      let suggestions = [];
 
-      // If no suggestion found, also try collapsing to single letter
-      if (suggestions.length === 0 && hasExcessiveRepeats) {
-        const singleCollapsed = clean.replace(/([a-z])\1{2,}/g, '$1');
-        suggestions = getSuggestions(singleCollapsed);
+      // If the word has 3+ repeats, check if collapsing down to 2 repeats produces a valid word (e.g. hosannnoha -> hosannoha)
+      if (hasExcessiveRepeats) {
+        const normalized2 = clean.replace(/([a-z])\1{2,}/g, '$1$1');
+        if (isValidAgglutinativeWord(normalized2) || SIDAAMU_DICTIONARY.has(normalized2)) {
+          let formatted = normalized2;
+          if (word[0] === word[0].toUpperCase() && word.slice(1) === word.slice(1).toLowerCase()) {
+            formatted = normalized2[0].toUpperCase() + normalized2.slice(1);
+          }
+          suggestions.push({
+            word: formatted,
+            distance: 0.1,
+            reason: "Qubee xabbino (Gemination typo: max 2 repeats allowed)",
+            isPureGemination: true
+          });
+        }
+        const normalized1 = clean.replace(/([a-z])\1{2,}/g, '$1');
+        if (normalized1 !== normalized2 && (isValidAgglutinativeWord(normalized1) || SIDAAMU_DICTIONARY.has(normalized1))) {
+          let formatted = normalized1;
+          if (word[0] === word[0].toUpperCase() && word.slice(1) === word.slice(1).toLowerCase()) {
+            formatted = normalized1[0].toUpperCase() + normalized1.slice(1);
+          }
+          suggestions.push({
+            word: formatted,
+            distance: 0.15,
+            reason: "Qubee xabbino (Consonant repeat)",
+            isPureGemination: true
+          });
+        }
+      }
+
+      if (suggestions.length === 0) {
+        suggestions = getSuggestions(clean);
+        if (suggestions.length === 0 && hasExcessiveRepeats) {
+          const normalizedClean = clean.replace(/([a-z])\1{2,}/g, '$1$1');
+          suggestions = getSuggestions(normalizedClean);
+        }
       }
 
       // If STILL no close match, provide a fallback alert so it's NEVER silently ignored!
