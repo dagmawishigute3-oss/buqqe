@@ -104,7 +104,19 @@ let SIDAAMU_DICTIONARY = new Set([
   "cifa", "cifamme", "cifano", "cifitino", "cifitanno", "cifanno", "cifate", "cifanteenna",
   // fuga: "suffocation / to suffocate" (fuganteenna = suffocation + conj. -enna)
   // NOTE: fuga means suffocation, NOT emergence/coming-out
-  "fuga", "fugamme", "fuganteenna", "fuganno", "fugino", "fugatino", "fugate"
+  "fuga", "fugamme", "fuganteenna", "fuganno", "fugino", "fugatino", "fugate",
+
+  // Passage 12: Sidama Flag, Colors, Emblems & Geometry (Kawachi 2007, Anbessa Teferra 2000)
+  // gordaamo: "blue" (color on regional flag; gordaamu = masc. nom.; gordaamunna = conj.)
+  "gordaamo", "gordaamu", "gordaama", "gordaamaho", "gordaamate", "gordaamunni", "gordaamunna",
+  // shaalado / shaaladu: "thin / slender / narrow" (shaaladu = masc. nom. variant)
+  "shaalado", "shaaladu", "shaalada", "shaaladote", "shaaladunni",
+  // balaxa: "to get ahead of / precede / lead" (balaxate = purposive/infinitive -ate)
+  "balaxa", "balaxate", "balaxanno", "balaxino", "balaxinohu", "balaxitino", "balaxxe", "balaxote",
+  // heewisa / heewisama: "to compete" (heewisantanni = reciprocal converb "they competing")
+  "heewisa", "heewisanno", "heewisama", "heewisamanno", "heewisantanno", "heewisantanni", "heewisamate", "heewisamino",
+  // bakkalcho / bakkalchi: "star / morning star (Venus)" (bakkalchi = masc. nom./gen.)
+  "bakkalcho", "bakkalchi", "bakkalcha", "bakkalchote", "bakkalchura"
 ]);
 
 // Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 4-7)
@@ -123,7 +135,7 @@ const L5_PASS_VERB = [
   "lanni", "amanni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna", "tanni", "itanni",
   "ama", "amanno", "amantanno", "amino", "amantino", "ame", "ami",
   "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinonni",
-  "inanni", "nanni", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri", "e", "yu", "ninoommo", "tinoommo", "noommo"
+  "inanni", "nanni", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri", "e", "yu", "ninoommo", "tinoommo", "noommo", "ntanni", "antanni"
 ];
 
 // Memoization cache + depth guard for Cushitic agglutinative validator
