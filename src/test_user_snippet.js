@@ -17,7 +17,7 @@ global.document = {
 eval(fs.readFileSync('C:/Users/HP/.gemini/antigravity/scratch/afii-grammarly/web/lexicon_bundle.js', 'utf8'));
 eval(fs.readFileSync('C:/Users/HP/.gemini/antigravity/scratch/afii-grammarly/web/app.js', 'utf8'));
 
-const text = `Galchimi Lendene Kilawe Ameeriku Anninsa Toodi Bohilinna Ameeriku Pirezidaantich Doonaald Tiraampi daa"attino godo'lera wara'itte dhagge borreessitino`;
+const text = `Tanta'ninoommo qoqqowi mootimma seeru aliidimmanna gobboomu mittimma aana rumuxxitino garinni mittimmanke kaajjinshe uminke umonke gashshate, ayimmanke xawisate, afoonke, budenkenna balchoomanke boowirsi'rate hattono daganke latishshu horaameeyye assate hexxo gafa gantannohu mannihiimmittenna dimokiraasitte qoosso butukkukkinni loosu aana hossanno gede qoqqowu mootimma bisubbahu biilloonyu beehaachi xawadonna xa'mamooshshu nooha hattono dagate ollokkino lopho buuxisiisannoha asse uurrisannohu Bayriidi Seeri hee'rinkero ikkinota huwatatenni;`;
 
 mockEl.value = text;
 const issues = analyzeText();

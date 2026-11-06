@@ -48,7 +48,25 @@ let SIDAAMU_DICTIONARY = new Set([
   // Civic, Legal & Cultural Foundation Lemmas (Headwords only)
   "baala", "farco", "sircho", "qoosso", "afama", "kalqe", "keere",
   "wolapho", "damatte", "hoola", "ikka", "ayirrisa", "kalaqa",
-  "kalaqama", "ayirrinye", "hatto", "taalo", "aa"
+  "kalaqama", "ayirrinye", "hatto", "taalo", "aa",
+
+  // Passage 9: Constitutional/Governmental lemmas (Kawachi 2007 S5, Anbessa Teferra 2000)
+  // tanta'na: collective assembly "to form/structure together" (1pl perf. tanta'ninoommo)
+  "tanta'na", "tanta'naa", "tanta'ne",
+  // dimokiraasi: loanword *democracy*; dimokiraasitte = democratic (fem. -tte)
+  "dimokiraasi", "dimokiraasitte", "dimokiraasittu",
+  // butukku: foundation/basis; butukkukkinni = "without being fragmented"
+  "butukku", "butukkuho", "butukkura", "butukkute",
+  // biilloono: rights/privileges; biilloonyu = copula form (-yu 3sg masc.)
+  "biilloono", "biilloonyu", "biilloonyi", "biilloone", "biilloonu",
+  // beehaacho: rights-holder; beehaachi = genitive inflection
+  "beehaacho", "beehaachi", "beehaachu", "beehaacha",
+  // xawado: procedure/due-process; xawadonna = xawado + -nna (and)
+  "xawado", "xawadonna", "xawadote", "xawadora", "xawadoha",
+  // xa'ma: question/answerability; xa'mamooshshu = habitual nominalizer
+  "xa'ma", "xa'maa", "xa'mate", "xa'mano", "xa'mote",
+  // bayriidi: "Federal" (proper noun, loanword from Arabic via Amharic)
+  "bayriidi", "bayriidite", "bayriiditenni", "bayriidira"
 ]);
 
 // Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 4-7)
@@ -59,25 +77,36 @@ const L1_CONJ = ["nna", "no", "hono", "teno", "ti", "yi", "ya", "'ya", "si", "se
 const L2_CASE_CONVERB = [
   "senni", "nniiti", "tenniiti", "tenni", "teenti", "geeshsha", "ra", "wa", "unni", "nni",
   "ha", "ho", "hu", "te", "ti", "ta", "ro", "uro", "tiro", "iro", "amiro", "amuro", "hero", "ero", "nara", "inara", "aana", "giddo", "le", "aate", "ate", "ite",
-  "nanni", "inanni", "nani", "inani", "tanani", "itayi", "tayi", "ene"
+  "nanni", "inanni", "nani", "inani", "tanani", "itayi", "tayi", "ene", "nshe", "kkinni", "nkinni"
 ];
 const L3_NEG = ["umokki", "ittokki", "inokki", "tinokki", "nummokki", "kki", "nnaancho", "tooti", "ooti", "toonte", "oonte"];
-const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "uwa", "oolle", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye", "aasincho", "aasine", "aasinu"];
+const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "uwa", "oolle", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye", "aasincho", "aasine", "aasinu", "mooshsho", "mooshshu", "mooshshe"];
 const L5_PASS_VERB = [
   "lanni", "amanni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna", "tanni", "itanni",
   "ama", "amanno", "amantanno", "amino", "amantino", "ame", "ami",
   "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinonni",
-  "inanni", "nanni", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri", "e"
+  "inanni", "nanni", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri", "e", "yu", "ninoommo", "tinoommo", "noommo"
 ];
 
+// Memoization cache + depth guard for Cushitic agglutinative validator
+const _agglutMemo = new Map();
+function isValidAgglutinativeWord(w, _depth) {
+  if (!_depth) _depth = 0;
+  if (_depth > 6) return false;  // hard recursion cap
+  if (SIDAAMU_DICTIONARY.has(w)) return true;
+  if (_agglutMemo.has(w)) return _agglutMemo.get(w);
+  const result = _isValidAgglutinativeWordInner(w, _depth);
+  _agglutMemo.set(w, result);
+  return result;
+}
 // Recursive Cushitic Agglutinative Chain Validator (Kawachi 2007, Anbessa Teferra 2000)
-function isValidAgglutinativeWord(w) {
+function _isValidAgglutinativeWordInner(w, _depth) {
   if (SIDAAMU_DICTIONARY.has(w)) return true;
 
   // Prefix Negation (Kawachi 2007 §5.5: di- + verb, e.g. di-dagino, di-afino)
   if (w.startsWith("di") && w.length >= 5) {
     const affirmative = w.slice(2);
-    if (SIDAAMU_DICTIONARY.has(affirmative) || isValidAgglutinativeWord(affirmative)) return true;
+    if (SIDAAMU_DICTIONARY.has(affirmative) || isValidAgglutinativeWord(affirmative, _depth + 1)) return true;
   }
 
   // Universal Quantifier Determiner Clitics (Kawachi 2007 §4.1.6)
@@ -97,7 +126,7 @@ function isValidAgglutinativeWord(w) {
   for (const c of L1_CONJ) {
     if (w.endsWith(c) && w.length >= c.length + 2) {
       const stem = w.slice(0, -c.length);
-      if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem)) return true;
+      if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem, _depth + 1)) return true;
       if (c === "nke" || c === "'e" || c === "mme" || c === "ya" || c === "'ya" || c === "sa" || c === "nsa" || c === "'ne" || c === "si" || c === "se") {
         for (const tv of ["a", "o", "e", "i", "u"]) {
           if (SIDAAMU_DICTIONARY.has(stem + tv)) return true;
@@ -114,7 +143,7 @@ function isValidAgglutinativeWord(w) {
       // Feminine modifier -ta attaches only to feminine bases (dancha-ta, mitte-ta); masculine -i stems never take -ta
       if (c === "ta" && stem.endsWith("i")) continue;
 
-      if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem)) return true;
+      if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem, _depth + 1)) return true;
       // Kawachi §6.2: Passive conditional/aspect (dandaam-iro -> dandaa, loosam-iro -> loosa)
       if (stem.endsWith("am")) {
         const passBase = stem.slice(0, -2);
@@ -126,7 +155,7 @@ function isValidAgglutinativeWord(w) {
       if (stem.endsWith("i") && c !== "ta") {
         for (const tv of ["o", "e"]) {
           const altStem = stem.slice(0, -1) + tv;
-          if (SIDAAMU_DICTIONARY.has(altStem) || isValidAgglutinativeWord(altStem)) return true;
+          if (SIDAAMU_DICTIONARY.has(altStem) || isValidAgglutinativeWord(altStem, _depth + 1)) return true;
         }
       }
     }
@@ -136,9 +165,9 @@ function isValidAgglutinativeWord(w) {
   for (const c of L3_NEG) {
     if (w.endsWith(c) && w.length >= c.length + 2) {
       const stem = w.slice(0, -c.length);
-      if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem)) return true;
+      if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem, _depth + 1)) return true;
       for (const tv of ["a", "e", "i", "o", "u"]) {
-        if (SIDAAMU_DICTIONARY.has(stem + tv) || isValidAgglutinativeWord(stem + tv)) return true;
+        if (SIDAAMU_DICTIONARY.has(stem + tv) || isValidAgglutinativeWord(stem + tv, _depth + 1)) return true;
       }
     }
   }
@@ -147,10 +176,10 @@ function isValidAgglutinativeWord(w) {
   for (const c of L4_NOM_PLUR) {
     if (w.endsWith(c) && w.length >= c.length + 2) {
       const stem = w.slice(0, -c.length);
-      if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem)) return true;
+      if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem, _depth + 1)) return true;
       for (const tv of ["o", "e", "a", "i", "u"]) {
-        if (SIDAAMU_DICTIONARY.has(stem + tv) || isValidAgglutinativeWord(stem + tv)) return true;
-        if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv) || isValidAgglutinativeWord(stem.slice(0, -1) + tv)) return true;
+        if (SIDAAMU_DICTIONARY.has(stem + tv) || isValidAgglutinativeWord(stem + tv, _depth + 1)) return true;
+        if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv) || isValidAgglutinativeWord(stem.slice(0, -1) + tv, _depth + 1)) return true;
       }
     }
   }
@@ -186,11 +215,18 @@ function isValidAgglutinativeWord(w) {
           if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + "r" + tv)) return true;
         }
       }
+      // Kawachi §2.4: Glottal-final verb stems (class V): stem ends in ' before TAM suffixes
+      // e.g. tanta' + -ninoommo -> tanta'ninoommo; lookup tanta'na, tanta'naa, tanta'ne
+      if (stem.endsWith("'")) {
+        for (const inf of ["na", "naa", "ne", "a", "o"]) {
+          if (SIDAAMU_DICTIONARY.has(stem + inf)) return true;
+        }
+      }
     }
   }
 
   return false;
-}
+}  // end _isValidAgglutinativeWordInner
 
 // Load 30,584+ words from expanded lexicon bundle if available
 if (window.EXPANDED_LEXICON && Array.isArray(window.EXPANDED_LEXICON)) {
@@ -198,11 +234,24 @@ if (window.EXPANDED_LEXICON && Array.isArray(window.EXPANDED_LEXICON)) {
   console.log(`Loaded ${window.EXPANDED_LEXICON.length.toLocaleString()} words from bundle.`);
 }
 
+// Build length-indexed dictionary for fast getSuggestions pruning
+// Maps each word-length to its list of words (Kawachi speedup optimization)
+const DICT_BY_LENGTH = new Map();
+function _buildLengthIndex() {
+  for (const w of SIDAAMU_DICTIONARY) {
+    const len = w.length;
+    if (!DICT_BY_LENGTH.has(len)) DICT_BY_LENGTH.set(len, []);
+    DICT_BY_LENGTH.get(len).push(w);
+  }
+}
+_buildLengthIndex();
+
 // Try to fetch expanded external lexicon if present as fallback
 fetch('../data/sidaamu_lexicon.json')
   .then(res => res.json())
   .then(data => {
     Object.keys(data).forEach(w => SIDAAMU_DICTIONARY.add(w.toLowerCase()));
+    _buildLengthIndex();  // rebuild index with new words
     updateStatusDisplay();
   })
   .catch(() => {
@@ -558,32 +607,37 @@ function checkGrammarAgreement(text) {
 
   return grammarIssues;
 }
+// Preallocated DP buffer for cushiticDistance (avoids per-call GC pressure)
+const _dpBuf = new Float32Array(64 * 64);  // supports words up to 63 chars
 function cushiticDistance(w1, w2) {
   if (w1 === w2) return 0;
-  
-  // Collapse duplicate letters:
-  // e.g. 'harita' and 'harritta' -> both collapse to 'harita'!
+
+  // Collapse duplicate letters for gemination check
   const collapse = s => s.replace(/([a-z])\1+/g, '$1');
-  if (collapse(w1) === collapse(w2)) {
-    return 0.15; // Ultra-high priority for pure gemination or vowel length!
-  }
+  if (collapse(w1) === collapse(w2)) return 0.15;
 
   const m = w1.length, n = w2.length;
-  const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
-  for (let i = 0; i <= m; i++) dp[i][0] = i;
-  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  if (m >= 64 || n >= 64) return 99;  // too long; skip
+
+  // Fill DP using preallocated buffer (row-major: index = i*64 + j)
+  for (let i = 0; i <= m; i++) _dpBuf[i * 64] = i;
+  for (let j = 0; j <= n; j++) _dpBuf[j] = j;
 
   for (let i = 1; i <= m; i++) {
+    let rowMin = Infinity;
     for (let j = 1; j <= n; j++) {
       const cost = w1[i - 1] === w2[j - 1] ? 0 : 1.2;
-      dp[i][j] = Math.min(
-        dp[i - 1][j] + 1,
-        dp[i][j - 1] + 1,
-        dp[i - 1][j - 1] + cost
+      const val = Math.min(
+        _dpBuf[(i - 1) * 64 + j] + 1,
+        _dpBuf[i * 64 + (j - 1)] + 1,
+        _dpBuf[(i - 1) * 64 + (j - 1)] + cost
       );
+      _dpBuf[i * 64 + j] = val;
+      if (val < rowMin) rowMin = val;
     }
+    if (rowMin > 1.4) return 99;  // early exit: no path can beat threshold
   }
-  return dp[m][n];
+  return _dpBuf[m * 64 + n];
 }
 
 // Find closest dictionary suggestions
@@ -623,8 +677,21 @@ function getSuggestions(rawWord) {
     });
   }
 
-  for (const dictWord of SIDAAMU_DICTIONARY) {
-    if (Math.abs(clean.length - dictWord.length) > 2) continue;
+  // Collect candidate words from length-indexed buckets with first-char prefix filter
+  // (Cushitic spelling errors almost never change the first letter — Kawachi 2007 §2)
+  const maxDelta = clean.length >= 8 ? 1 : 2;
+  const firstChar = clean[0];
+  const candidates = [];
+  for (let d = -maxDelta; d <= maxDelta; d++) {
+    const bucket = DICT_BY_LENGTH.get(clean.length + d);
+    if (bucket) {
+      for (const w of bucket) {
+        if (w[0] === firstChar) candidates.push(w);
+      }
+    }
+  }
+
+  for (const dictWord of candidates) {
     const dictCollapsed = collapse(dictWord);
     const isPureGemination = (cleanCollapsed === dictCollapsed);
     const dist = isPureGemination ? 0.15 : cushiticDistance(clean, dictWord);
@@ -672,6 +739,7 @@ function getSuggestions(rawWord) {
 
 // Analyze current document
 function analyzeText() {
+  _agglutMemo.clear();  // reset memo cache for each analysis run
   const text = editor.value;
   let issues = [];
   const regex = /\b[a-zA-Z'’‘`\-]+(?:"[a-zA-Z'’‘`\-]+)*\b/g;
