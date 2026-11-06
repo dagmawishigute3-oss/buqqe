@@ -75,18 +75,20 @@ let SIDAAMU_DICTIONARY = new Set([
   "buxi", "buxima", "buximate", "buximanno", "buximino", "buximatenna",
   // sakaali: "obstacle/hindrance" (sakaalinni = from/through obstacle, ablative)
   "sakaali", "sakaalinni", "sakaaliho", "sakaalira", "sakaalite",
-  // sanaaga: "to gather/assemble/congregate" (sanaagamme = 1pl "we gathered")
+  // sanaaga: "to be held firmly/gripped" (by poverty or obstacles, unable to move forward)
+  // sanaagamme = 1pl converb "being gripped/held as (we)"
   "sanaaga", "sanaagamme", "sanaagano", "sanaagitino", "sanaagitanno",
-  // doorsho/doorshi: "choice/option" (doorshu = masc. nominative)
-  "doorsho", "doorshi", "doorshu", "doorshora", "doorshote", "doorshubba",
+  // doorsha/doorshi: "choice/option" (doorshu = inflected form; doorsho is INCORRECT)
+  "doorsha", "doorshi", "doorshu", "doorshara", "doorshate", "doorshubba", "doorshanna",
   // bocu/boci: "a portion / the portion"
   "bocu", "boci", "bocura", "bocute", "bocunni", "bocuubba",
-  // sani: "that/those" (near-distal demonstrative, Kawachi 2007 §4.1.3)
+  // sani: confirmed valid by native speaker (context: "bocu boci sani aleenni");
+  // precise meaning distinct from demonstrative; usage = particular/specific portion/item
   "sani", "sane", "sano",
   // tantana: political term "to be structured/formed as" (e.g. regional state from zone)
   // tantanamme = 1pl "we (collectively) formed/structured as"; apostrophe elided in this form
   "tantana", "tantanamme", "tantanano", "tantanitino", "tantanitanno",
-  // jajja/jajjo: "strength/vigor" (jajju = masc. nominative "the strength")
+  // jajja/jajjo: asset/property/resource (NOT strength/vigor); jajju = masc. nominative
   "jajja", "jajjo", "jajju", "jajjora", "jajjote", "jajjonni",
   // rippaabilike: "Republic" (loanword; Itophiyu Federaalete Dimokiraasete Rippaabilike)
   "rippaabilike", "rippabilike", "rippaabilikete", "rippaabiliketenni"
