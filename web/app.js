@@ -65,7 +65,7 @@ let SIDAAMU_DICTIONARY = new Set([
   "xawado", "xawadonna", "xawadote", "xawadora", "xawadoha",
   // xa'ma: question/answerability; xa'mamooshshu = habitual nominalizer
   "xa'ma", "xa'maa", "xa'mate", "xa'mano", "xa'mote",
-  // bayriidi: "Federal" (proper noun, loanword from Arabic via Amharic)
+  // bayriidi: "upper" (as in upper house/chamber; e.g. Bayriidi Seeri = Upper Council)
   "bayriidi", "bayriidite", "bayriiditenni", "bayriidira"
 ]);
 
