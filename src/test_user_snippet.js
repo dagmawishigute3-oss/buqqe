@@ -17,7 +17,7 @@ global.document = {
 eval(fs.readFileSync('C:/Users/HP/.gemini/antigravity/scratch/afii-grammarly/web/lexicon_bundle.js', 'utf8'));
 eval(fs.readFileSync('C:/Users/HP/.gemini/antigravity/scratch/afii-grammarly/web/app.js', 'utf8'));
 
-const text = `Ayimmanke diwanteenna, afiinke, budinkenna balchoominke bowiranno kaayyo ruukkiteenna, latishshunninna miinju lophonni badhera gatankenni buximate sakaalinni sanaagamme, hattono polotikunna dagoomitte wolapho hoonge tenne rakkonni fulate wirro sharro assa doorshu nookkita ikkase huwatatenni sai bocu boci sani aleenni ikkitanno yannara qoqqowu mootimmanni tantanamme uminke umonke gashshate assinoommo qaraartino sharronni batinye mannu lubbo, bisunna jajju kakkalo baantanni keeshshine Itophiyu Federaalete Dimokiraasete Rippaabilike Bayriidi Seeri fajjanno garinni assinoonni dagate muronni uminketa qoqqowu mootimma tanta'ninoommoha ikkasinni;`;
+const text = `Ninke Sidaamu daga sai mittu sani aleenni ikkitanno yannara dana soorri're wirro higanni keeshshinoha miicote gashshoote diigate wole Itophiyu daga ledo assinanni keeshshinoommo kaajjado sharronni miicote gashshooti diigaminoha ikkirono, Itophiyu Federaalete Dimokiraasete Rippaabilike giddo sharronke dhagge, ayimmankenna daganke akkimalsha hedote giddo worinokkinna fajjonke gobbaanni tantanamino qoqqowi giddo cifamme uminke qoqqowu mootimmanni tantanamate qoossonke fuganteenna keeshshankenni;`;
 
 mockEl.value = text;
 const issues = analyzeText();

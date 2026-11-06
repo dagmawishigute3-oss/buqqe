@@ -91,7 +91,20 @@ let SIDAAMU_DICTIONARY = new Set([
   // jajja/jajjo: asset/property/resource (NOT strength/vigor); jajju = masc. nominative
   "jajja", "jajjo", "jajju", "jajjora", "jajjote", "jajjonni",
   // rippaabilike: "Republic" (loanword; Itophiyu Federaalete Dimokiraasete Rippaabilike)
-  "rippaabilike", "rippabilike", "rippaabilikete", "rippaabiliketenni"
+  "rippaabilike", "rippabilike", "rippaabilikete", "rippaabiliketenni",
+
+  // Passage 11: Constitutional/political lemmas (Kawachi 2007, Anbessa Teferra 2000)
+  // miico: "oppression" (miicote = oppression + case -te; NOT agreement/treaty)
+  "miico", "miicote", "miicora", "miiconni", "miiconna", "miicooshshe", "miicootenna",
+  // akkima/akkimalsha: confirmed valid by native speaker; meaning not fully determined
+  // akkimalsha likely = akkima (equal/fair) + nominal derivation -lsha
+  "akkima", "akkimalsha", "akkimalshacho", "akkimalshanno",
+  // cifa: "to force inside / be pressed in against one's will"
+  // cifamme = 1pl "we being forced inside" (e.g. Sidama inside SNNPR without consent)
+  "cifa", "cifamme", "cifano", "cifitino", "cifitanno", "cifanno", "cifate", "cifanteenna",
+  // fuga: "suffocation / to suffocate" (fuganteenna = suffocation + conj. -enna)
+  // NOTE: fuga means suffocation, NOT emergence/coming-out
+  "fuga", "fugamme", "fuganteenna", "fuganno", "fugino", "fugatino", "fugate"
 ]);
 
 // Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 4-7)
