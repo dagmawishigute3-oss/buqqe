@@ -17,7 +17,7 @@ global.document = {
 eval(fs.readFileSync('C:/Users/HP/.gemini/antigravity/scratch/afii-grammarly/web/lexicon_bundle.js', 'utf8'));
 eval(fs.readFileSync('C:/Users/HP/.gemini/antigravity/scratch/afii-grammarly/web/app.js', 'utf8'));
 
-const text = `Tanta'ninoommo qoqqowi mootimma seeru aliidimmanna gobboomu mittimma aana rumuxxitino garinni mittimmanke kaajjinshe uminke umonke gashshate, ayimmanke xawisate, afoonke, budenkenna balchoomanke boowirsi'rate hattono daganke latishshu horaameeyye assate hexxo gafa gantannohu mannihiimmittenna dimokiraasitte qoosso butukkukkinni loosu aana hossanno gede qoqqowu mootimma bisubbahu biilloonyu beehaachi xawadonna xa'mamooshshu nooha hattono dagate ollokkino lopho buuxisiisannoha asse uurrisannohu Bayriidi Seeri hee'rinkero ikkinota huwatatenni;`;
+const text = `Ayimmanke diwanteenna, afiinke, budinkenna balchoominke bowiranno kaayyo ruukkiteenna, latishshunninna miinju lophonni badhera gatankenni buximate sakaalinni sanaagamme, hattono polotikunna dagoomitte wolapho hoonge tenne rakkonni fulate wirro sharro assa doorshu nookkita ikkase huwatatenni sai bocu boci sani aleenni ikkitanno yannara qoqqowu mootimmanni tantanamme uminke umonke gashshate assinoommo qaraartino sharronni batinye mannu lubbo, bisunna jajju kakkalo baantanni keeshshine Itophiyu Federaalete Dimokiraasete Rippaabilike Bayriidi Seeri fajjanno garinni assinoonni dagate muronni uminketa qoqqowu mootimma tanta'ninoommoha ikkasinni;`;
 
 mockEl.value = text;
 const issues = analyzeText();

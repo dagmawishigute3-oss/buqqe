@@ -66,7 +66,30 @@ let SIDAAMU_DICTIONARY = new Set([
   // xa'ma: question/answerability; xa'mamooshshu = habitual nominalizer
   "xa'ma", "xa'maa", "xa'mate", "xa'mano", "xa'mote",
   // bayriidi: "upper" (as in upper house/chamber; e.g. Bayriidi Seeri = Upper Council)
-  "bayriidi", "bayriidite", "bayriiditenni", "bayriidira"
+  "bayriidi", "bayriidite", "bayriiditenni", "bayriidira",
+
+  // Passage 10: Constitutional/political lemmas (Kawachi 2007, Anbessa Teferra 2000)
+  // ruukka: "rare/tight/difficult/repressed" (ruukkiteenna = being tight/difficult + -enna conj.)
+  "ruukka", "ruukkite", "ruukkiteenna", "ruukkitanno", "ruukkino", "ruukkitino",
+  // buxi/buxima: "to poverty/suppress" (buximate = converb form)
+  "buxi", "buxima", "buximate", "buximanno", "buximino", "buximatenna",
+  // sakaali: "obstacle/hindrance" (sakaalinni = from/through obstacle, ablative)
+  "sakaali", "sakaalinni", "sakaaliho", "sakaalira", "sakaalite",
+  // sanaaga: "to gather/assemble/congregate" (sanaagamme = 1pl "we gathered")
+  "sanaaga", "sanaagamme", "sanaagano", "sanaagitino", "sanaagitanno",
+  // doorsho/doorshi: "choice/option" (doorshu = masc. nominative)
+  "doorsho", "doorshi", "doorshu", "doorshora", "doorshote", "doorshubba",
+  // bocu/boci: "a portion / the portion"
+  "bocu", "boci", "bocura", "bocute", "bocunni", "bocuubba",
+  // sani: "that/those" (near-distal demonstrative, Kawachi 2007 §4.1.3)
+  "sani", "sane", "sano",
+  // tantana: political term "to be structured/formed as" (e.g. regional state from zone)
+  // tantanamme = 1pl "we (collectively) formed/structured as"; apostrophe elided in this form
+  "tantana", "tantanamme", "tantanano", "tantanitino", "tantanitanno",
+  // jajja/jajjo: "strength/vigor" (jajju = masc. nominative "the strength")
+  "jajja", "jajjo", "jajju", "jajjora", "jajjote", "jajjonni",
+  // rippaabilike: "Republic" (loanword; Itophiyu Federaalete Dimokiraasete Rippaabilike)
+  "rippaabilike", "rippabilike", "rippaabilikete", "rippaabiliketenni"
 ]);
 
 // Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 4-7)
