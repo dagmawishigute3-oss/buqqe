@@ -116,7 +116,20 @@ let SIDAAMU_DICTIONARY = new Set([
   // heewisa / heewisama: "to compete" (heewisantanni = reciprocal converb "they competing")
   "heewisa", "heewisanno", "heewisama", "heewisamanno", "heewisantanno", "heewisantanni", "heewisamate", "heewisamino",
   // bakkalcho / bakkalchi: "star / morning star (Venus)" (bakkalchi = masc. nom./gen.)
-  "bakkalcho", "bakkalchi", "bakkalcha", "bakkalchote", "bakkalchura"
+  "bakkalcho", "bakkalchi", "bakkalcha", "bakkalchote", "bakkalchura",
+
+  // Passage 13: Cultural/Constitutional Anthem & Vision Lexicon (Kawachi 2007, Anbessa Teferra 2000)
+  // albillicho: "in the future / ahead" (orthography verified with geminate -ll-)
+  "albillicho", "albillichonna", "albillichora",
+  // ajuuja: "vision" (kaayyonna ajuuja = goal and vision)
+  "ajuuja", "ajuujate", "ajuujara", "ajuujanna", "ajuujasi", "ajuujase", "ajuujanke",
+  // filiqqisa: "to reflect / radiate" (filiqqissannota = 3sg.fem relative accusative)
+  "filiqqisa", "filiqqisanno", "filiqqissanno", "filiqqissannota", "filiqqisate", "filiqqisino", "filiqqisitino",
+  // hanqafa: "to embrace / encompass"
+  // Note: hanqafe = 1sg/3sg.masc converb ("isi hanqafe"); hanqaffe = 3sg.fem converb (f+t -> ff: "ise/daga hanqaffe")
+  "hanqafa", "hanqafe", "hanqaffe", "hanqafate", "hanqafanno", "hanqaffanno", "hanqafino", "hanqaffino",
+  // tittirsha: "interpretation / elaboration / detail" (tittirshu, tittirsha, tittirshunni)
+  "tittirsha", "tittirsho", "tittirshu", "tittirshunni", "tittirshaho", "tittirshate"
 ]);
 
 // Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 4-7)
