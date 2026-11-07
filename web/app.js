@@ -157,6 +157,8 @@ let SIDAAMU_DICTIONARY = new Set([
   "dhibba", "dhibbu", "dhibbi", "dhibbate", "dhibbara", "dhibbanna", "dhibbasi",
   // hakime / hakimootu: "physician / medical practitioners" (standard single -k- confirmed by native speaker)
   "hakime", "hakimcho", "hakimoota", "hakimootu", "hakimootaho", "hakimootara",
+  // hidha: "to buy"; hidhdhino = 3sg.masc middle ("he bought for himself"); hidhdhitino = 3pl ("they bought")
+  "hidhdhino", "hidhdhitino", "hidhdhanno", "hidhdhe", "hidhdheennano",
   // marfe: "injection / vaccine / syringe" (standard medical term in everyday use)
   "marfe", "marfete", "marfenni", "marfera"
 ]);
@@ -516,7 +518,7 @@ const GRAMMAR_RULES = {
     msg: "Gender concord: 'kaa' (Masculine 2nd Person) requires masculine verb inflection."
   },
   "ise": {
-    valid: ["tanno", "tino", "tidhanno", "teemmo", "tinote", "tannote", "ggino", "ffino", "ssino", "ttino", "dhdhino", "ddino"],
+    valid: ["tanno", "tino", "tidhanno", "teemmo", "tinote", "tannote", "ggino", "ffino", "ssino", "ttino", "dhdhino", "ddino", "dhino", "dhitino"],
     invalid: ["anno", "ino", "emmo", "oommo", "inohu"],
     suggest: "tanno",
     msg: "Grammar concord: 'ise' (Feminine) requires verb ending '-tanno' / '-tino'"
