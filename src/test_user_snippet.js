@@ -17,7 +17,8 @@ global.document = {
 eval(fs.readFileSync('C:/Users/HP/.gemini/antigravity/scratch/afii-grammarly/web/lexicon_bundle.js', 'utf8'));
 eval(fs.readFileSync('C:/Users/HP/.gemini/antigravity/scratch/afii-grammarly/web/app.js', 'utf8'));
 
-const text = `Dagate fayyimma agadhate heeshshote qorophpho assa lowo geeshsha hasiissannote. Dhibbu taraawannokki gede oosote talaashe aanna, xaginaammete buuxo yannatenni assa dhibeeyye keerunni fayyissanno. Mini giddo xalalate xawado seekkine agadhanna keereho ikkino waye aga fayyimmate kaajjado qara ikkinota hakkiimootu kultanno.`;
+// Corrected Passage 16 using confirmed Sidaamu vocabulary: 'marfe' (injection/vaccine) & 'hakimootu' (single -k-)
+const text = `Dagate fayyimma agadhate heeshshote qorophpho assa lowo geeshsha hasiissannote. Dhibbu taraawannokki gede oosote marfe aanna, xaginaammete buuxo yannatenni assa dhibeeyye keerunni fayyissanno. Mini giddo xalalate xawado seekkine agadhanna keereho ikkino waye aga fayyimmate kaajjado qara ikkinota hakimootu kultanno.`;
 
 mockEl.value = text;
 const issues = analyzeText();

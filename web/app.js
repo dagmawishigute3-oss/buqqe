@@ -155,10 +155,10 @@ let SIDAAMU_DICTIONARY = new Set([
   "qorophpho", "qorophphi", "qorophphe", "qorophphote", "qorophphora", "qorophphonni",
   // dhibba / dhibbu / dhibbi: "disease / illness" (dhibbu = masc. nom. "the disease")
   "dhibba", "dhibbu", "dhibbi", "dhibbate", "dhibbara", "dhibbanna", "dhibbasi",
-  // talaashe: "vaccination / immunization" (health education terminology)
-  "talaashe", "talaasho", "talaashenni", "talaashera", "talaashete",
-  // hakkiime / hakkiimootu: "physician / medical practitioners" (hakkiimootu = human nom. pl.)
-  "hakkiime", "hakkiimcho", "hakkiimoota", "hakkiimootu", "hakkiimootaho", "hakkiimootara"
+  // hakime / hakimootu: "physician / medical practitioners" (standard single -k- confirmed by native speaker)
+  "hakime", "hakimcho", "hakimoota", "hakimootu", "hakimootaho", "hakimootara",
+  // marfe: "injection / vaccine / syringe" (standard medical term in everyday use)
+  "marfe", "marfete", "marfenni", "marfera"
 ]);
 
 // Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 4-7)
