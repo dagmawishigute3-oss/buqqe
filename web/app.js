@@ -141,7 +141,14 @@ let SIDAAMU_DICTIONARY = new Set([
   // burisame: "traditional Fichee ceremonial dish (bulla & butter)" (confirmed with epenthetic -i-)
   "burisame", "burisamate", "burisamera", "burisamenni",
   // songo / songote: "council of elders / traditional assembly"
-  "songo", "songote", "songora", "songonni", "songonna"
+  "songo", "songote", "songora", "songonni", "songonna",
+
+  // Passage 15: Agriculture & Traditional Cooperative Labor (Kawachi 2007, Anbessa Teferra 2000)
+  // handaara: "sector / sphere / domain" (handaaraati = sector + -aati copula)
+  "handaara", "handaaru", "handaaraho", "handaarate", "handaaraati", "handaaranna",
+  // gurmu: "group / team / cluster" (distinct from gumu = fruit/seed)
+  // gurmu gurmunni = in groups / collectively; gurmunni = ablative/instrumental
+  "gurmu", "gurma", "gurmunni", "gurmura", "gurmubba", "gurmutenni", "gurmuno"
 ]);
 
 // Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 4-7)
@@ -219,6 +226,12 @@ function _isValidAgglutinativeWordInner(w, _depth) {
       if (c === "ta" && stem.endsWith("i")) continue;
 
       if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem, _depth + 1)) return true;
+      // Copula & converb clitics attach after stem vowel elision (Kawachi 2007 §4.3): handaar-aati -> handaara
+      if (c === "aati" || c === "eeti" || c === "ooti" || c === "aate" || c === "ate" || c === "ite") {
+        for (const tv of ["a", "o", "e", "i", "u"]) {
+          if (SIDAAMU_DICTIONARY.has(stem + tv) || isValidAgglutinativeWord(stem + tv, _depth + 1)) return true;
+        }
+      }
       // Kawachi §6.2: Passive conditional/aspect (dandaam-iro -> dandaa, loosam-iro -> loosa)
       if (stem.endsWith("am")) {
         const passBase = stem.slice(0, -2);
