@@ -129,7 +129,19 @@ let SIDAAMU_DICTIONARY = new Set([
   // Note: hanqafe = 1sg/3sg.masc converb ("isi hanqafe"); hanqaffe = 3sg.fem converb (f+t -> ff: "ise/daga hanqaffe")
   "hanqafa", "hanqafe", "hanqaffe", "hanqafate", "hanqafanno", "hanqaffanno", "hanqafino", "hanqaffino",
   // tittirsha: "interpretation / elaboration / detail" (tittirshu, tittirsha, tittirshunni)
-  "tittirsha", "tittirsho", "tittirshu", "tittirshunni", "tittirshaho", "tittirshate"
+  "tittirsha", "tittirsho", "tittirshu", "tittirshunni", "tittirshaho", "tittirshate",
+
+  // Passage 14: Traditional Culture, Luwa System & Fichee-Chambalaalla (Kawachi 2007, Anbessa Teferra 2000)
+  // ayyaanto / ayyaantu: "astrologers / traditional lunar calendar time-keepers" (ayyaantu = nom. pl.)
+  "ayyaanto", "ayyaantu", "ayyaantote", "ayyaantora", "ayyaantunni",
+  // ayyaana: "holiday / celebration" (ayyaanaati = ayyaana + -aati copula)
+  "ayyaana", "ayyaanu", "ayyaanaho", "ayyaanara", "ayyaanate", "ayyaanaati",
+  // luwa / luwu: "Luwa traditional age-grade generational governance system" (luwu = masc. nom.)
+  "luwu", "luwura", "luwute", "luwunni", "luwunna",
+  // burisame: "traditional Fichee ceremonial dish (bulla & butter)" (confirmed with epenthetic -i-)
+  "burisame", "burisamate", "burisamera", "burisamenni",
+  // songo / songote: "council of elders / traditional assembly"
+  "songo", "songote", "songora", "songonni", "songonna"
 ]);
 
 // Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 4-7)
@@ -139,7 +151,7 @@ const L_QUANT = ["nku", "nka", "nta", "nti"];
 const L1_CONJ = ["nna", "no", "hono", "teno", "ti", "yi", "ya", "'ya", "si", "se", "sa", "nsa", "nke", "'ne", "mme", "he", "'e"];
 const L2_CASE_CONVERB = [
   "senni", "nniiti", "tenniiti", "tenni", "teenti", "geeshsha", "ra", "wa", "unni", "nni",
-  "ha", "ho", "hu", "te", "ti", "ta", "ro", "uro", "tiro", "iro", "amiro", "amuro", "hero", "ero", "nara", "inara", "aana", "giddo", "le", "aate", "ate", "ite",
+  "ha", "ho", "hu", "te", "ti", "ta", "ro", "uro", "tiro", "iro", "amiro", "amuro", "hero", "ero", "nara", "inara", "aana", "giddo", "le", "aate", "ate", "ite", "aati", "eeti", "ooti",
   "nanni", "inanni", "nani", "inani", "tanani", "itayi", "tayi", "ene", "nshe", "kkinni", "nkinni"
 ];
 const L3_NEG = ["umokki", "ittokki", "inokki", "tinokki", "nummokki", "kki", "nnaancho", "tooti", "ooti", "toonte", "oonte"];
