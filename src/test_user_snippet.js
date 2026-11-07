@@ -17,7 +17,7 @@ global.document = {
 eval(fs.readFileSync('C:/Users/HP/.gemini/antigravity/scratch/afii-grammarly/web/lexicon_bundle.js', 'utf8'));
 eval(fs.readFileSync('C:/Users/HP/.gemini/antigravity/scratch/afii-grammarly/web/app.js', 'utf8'));
 
-const text = `Sidaamu gobba giddo weesetenna bunahu latishshi daga heeshshote aana bayriidi handaaraati. Weese sagalete kakkalo ikkase calla ikkikkinni, waasa, bullanna ha'micho assine itanni keeshshinanni. Hakko ledo, buna seekkine kaasanna murate yanna iillitanno woyte, mannu gurmu gurmunni qote looso loosa Sidaamu budi giddoyti rosu garanna kaajjado mittimma leellishanno.`;
+const text = `Dagate fayyimma agadhate heeshshote qorophpho assa lowo geeshsha hasiissannote. Dhibbu taraawannokki gede oosote talaashe aanna, xaginaammete buuxo yannatenni assa dhibeeyye keerunni fayyissanno. Mini giddo xalalate xawado seekkine agadhanna keereho ikkino waye aga fayyimmate kaajjado qara ikkinota hakkiimootu kultanno.`;
 
 mockEl.value = text;
 const issues = analyzeText();

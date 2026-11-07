@@ -148,7 +148,17 @@ let SIDAAMU_DICTIONARY = new Set([
   "handaara", "handaaru", "handaaraho", "handaarate", "handaaraati", "handaaranna",
   // gurmu: "group / team / cluster" (distinct from gumu = fruit/seed)
   // gurmu gurmunni = in groups / collectively; gurmunni = ablative/instrumental
-  "gurmu", "gurma", "gurmunni", "gurmura", "gurmubba", "gurmutenni", "gurmuno"
+  "gurmu", "gurma", "gurmunni", "gurmura", "gurmubba", "gurmutenni", "gurmuno",
+
+  // Passage 16: Public Health, Medical Care & Prevention (Kawachi 2007, Anbessa Teferra 2000)
+  // qorophpho: "caution / precaution" (noun); qorophphi = 2sg imperative; qorophphe = 2pl imperative
+  "qorophpho", "qorophphi", "qorophphe", "qorophphote", "qorophphora", "qorophphonni",
+  // dhibba / dhibbu / dhibbi: "disease / illness" (dhibbu = masc. nom. "the disease")
+  "dhibba", "dhibbu", "dhibbi", "dhibbate", "dhibbara", "dhibbanna", "dhibbasi",
+  // talaashe: "vaccination / immunization" (health education terminology)
+  "talaashe", "talaasho", "talaashenni", "talaashera", "talaashete",
+  // hakkiime / hakkiimootu: "physician / medical practitioners" (hakkiimootu = human nom. pl.)
+  "hakkiime", "hakkiimcho", "hakkiimoota", "hakkiimootu", "hakkiimootaho", "hakkiimootara"
 ]);
 
 // Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 4-7)
@@ -162,7 +172,7 @@ const L2_CASE_CONVERB = [
   "nanni", "inanni", "nani", "inani", "tanani", "itayi", "tayi", "ene", "nshe", "kkinni", "nkinni"
 ];
 const L3_NEG = ["umokki", "ittokki", "inokki", "tinokki", "nummokki", "kki", "nnaancho", "tooti", "ooti", "toonte", "oonte"];
-const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "uwa", "oolle", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye", "aasincho", "aasine", "aasinu", "mooshsho", "mooshshu", "mooshshe"];
+const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "uwa", "oolle", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye", "aasincho", "aasine", "aasinu", "mooshsho", "mooshshu", "mooshshe", "oota", "ootu"];
 const L5_PASS_VERB = [
   "lanni", "amanni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna", "tanni", "itanni",
   "ama", "amanno", "amantanno", "amino", "amantino", "ame", "ami",
