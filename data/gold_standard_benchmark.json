@@ -730,9 +730,9 @@
   {
     "id": 105,
     "category": "Feminine Converb (hanqaffe) & Palatalized Verb Concord (afidhino)",
-    "input": "Ise amase baxillunni hanqaffe maasso afidhino.",
-    "gold_target": "Ise amase baxillunni hanqaffe maasso afidhino.",
-    "notes": "Feminine 3sg subject (ise) takes geminate converb (hanqaffe) and palatalized feminine perfective afidhino (contrasting with masculine afirino; Kawachi 2007 §2.3.2 r+t->dh)."
+    "input": "Ise amase baxillunni hanqaffe maasso afidhdhino.",
+    "gold_target": "Ise amase baxillunni hanqaffe maasso afidhdhino.",
+    "notes": "Feminine 3sg subject (ise) takes geminate converb (hanqaffe) and geminated palatalized feminine perfective afidhdhino (Kawachi 2007 §2.3.2 r+t->dhdh, contrasting with masculine afirino)."
   },
   {
     "id": 106,

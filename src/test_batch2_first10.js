@@ -22,7 +22,7 @@ const sentences = [
   "Ooso mine ado aganninna waasa ittanni no.",
   "Ise bu'llanna burisame seekkite qixxeessitino.",
   "Isi rodoosi hagiirrunni hanqafe keere xa'mi.",
-  "Ise amase baxillunni hanqaffe maasso afidhino.",
+  "Ise amase baxillunni hanqaffe maasso afidhdhino.",
   "Hakimichu fayyimmate qoropho assa hasiissannotata kulino.",
   "Techo Sidaamu dagara bayriidi ayyaanati.",
   "Insa dikko gurmunni hadhe saada hidhdhitino.",

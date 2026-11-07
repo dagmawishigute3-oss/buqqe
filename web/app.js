@@ -159,6 +159,9 @@ let SIDAAMU_DICTIONARY = new Set([
   "hakime", "hakimcho", "hakimoota", "hakimootu", "hakimootaho", "hakimootara",
   // hidha: "to buy"; hidhdhino = 3sg.masc middle ("he bought for himself"); hidhdhitino = 3pl ("they bought")
   "hidhdhino", "hidhdhitino", "hidhdhanno", "hidhdhe", "hidhdheennano",
+  // afira / afi'ra: middle voice "to receive/get/find for oneself"
+  // masculine: afirino; feminine: afidhdhino (r+t -> dhdh gemination confirmed by native speaker)
+  "afira", "afirino", "afidhdhino", "afidhdhanno", "afidhdhe", "afidhino",
   // marfe: "injection / vaccine / syringe" (standard medical term in everyday use)
   "marfe", "marfete", "marfenni", "marfera"
 ]);
@@ -313,6 +316,12 @@ function _isValidAgglutinativeWordInner(w, _depth) {
         if (stem.endsWith("dd")) {
           if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv)) return true;
           if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + "r" + tv)) return true;
+        }
+        // Kawachi §2.3.2: Middle voice liquid & coronal assimilation r+t -> dhdh, dh+t -> dhdh
+        // e.g. afir- + -tino -> afidhdhino; hidh- + -tino -> hidhdhino
+        if (stem.endsWith("dhdh")) {
+          if (SIDAAMU_DICTIONARY.has(stem.slice(0, -4) + "r" + tv)) return true;
+          if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + tv)) return true;
         }
       }
       // Kawachi §2.4: Glottal-final verb stems (class V): stem ends in ' before TAM suffixes
