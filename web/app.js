@@ -162,6 +162,15 @@ let SIDAAMU_DICTIONARY = new Set([
   // afira / afi'ra: middle voice "to receive/get/find for oneself"
   // masculine: afirino; feminine: afidhdhino (r+t -> dhdh gemination confirmed by native speaker)
   "afira", "afirino", "afidhdhino", "afidhdhanno", "afidhdhe", "afidhino",
+  // coyi'ra / coye: "to speak / say / talk"
+  // coyidhdha = temporal converb "when speaking / as they spoke" (r+t -> dhdh)
+  "coyi'ra", "coyi'ranno", "coyidhdha", "coyidhe", "coyidhdhe", "coyishi", "coyishiisha",
+  // xinto: "foundation / base / cornerstone" (kaajjado xintote = strong foundation)
+  "xinto", "xintote", "xintora", "xintonni", "xintonna", "xintu",
+  // keeraancho / keerancho: "peaceful / righteous" (keeraancho dagooma = peaceful society)
+  "keeraancho", "keerancho", "keeraanchu", "keeranchu", "keeraano", "keeraanote",
+  // allaala: "to herd / tend livestock"; allaalaancho / allaalaanchu = shepherd/herdsman
+  "allaala", "allaalanno", "allaalino", "allaalaancho", "allaalaanchu", "allaalaanotera",
   // marfe: "injection / vaccine / syringe" (standard medical term in everyday use)
   "marfe", "marfete", "marfenni", "marfera"
 ]);
@@ -174,7 +183,7 @@ const L1_CONJ = ["nna", "no", "hono", "teno", "ti", "yi", "ya", "'ya", "si", "se
 const L2_CASE_CONVERB = [
   "senni", "nniiti", "tenniiti", "tenni", "teenti", "geeshsha", "ra", "wa", "unni", "nni",
   "ha", "ho", "hu", "te", "ti", "ta", "ro", "uro", "tiro", "iro", "amiro", "amuro", "hero", "ero", "nara", "inara", "aana", "giddo", "le", "aate", "ate", "ite", "aati", "eeti", "ooti",
-  "nanni", "inanni", "nani", "inani", "tanani", "itayi", "tayi", "ene", "nshe", "kkinni", "nkinni"
+  "nanni", "inanni", "nani", "inani", "tanani", "itayi", "tayi", "ene", "nshe", "kkinni", "nkinni", "nkkanni", "nkanni"
 ];
 const L3_NEG = ["umokki", "ittokki", "inokki", "tinokki", "nummokki", "kki", "nnaancho", "tooti", "ooti", "toonte", "oonte"];
 const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "uwa", "oolle", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye", "aasincho", "aasine", "aasinu", "mooshsho", "mooshshu", "mooshshe", "oota", "ootu"];
@@ -200,9 +209,9 @@ function isValidAgglutinativeWord(w, _depth) {
 function _isValidAgglutinativeWordInner(w, _depth) {
   if (SIDAAMU_DICTIONARY.has(w)) return true;
 
-  // Prefix Negation (Kawachi 2007 §5.5: di- + verb, e.g. di-dagino, di-afino)
-  if (w.startsWith("di") && w.length >= 5) {
-    const affirmative = w.slice(2);
+  // Prefix Negation (Kawachi 2007 §5.5: di- / di'- + verb, e.g. di-dagino, di-afino, di'-afino)
+  if ((w.startsWith("di") || w.startsWith("di'")) && w.length >= 5) {
+    const affirmative = w.startsWith("di'") ? w.slice(3) : w.slice(2);
     if (SIDAAMU_DICTIONARY.has(affirmative) || isValidAgglutinativeWord(affirmative, _depth + 1)) return true;
   }
 
