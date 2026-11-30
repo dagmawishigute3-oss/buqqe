@@ -1,5 +1,5 @@
 /**
- * Afii-Grammarly Frontend Engine
+ * Buqqe Frontend Engine
  * Implements client-side Cushitic Levenshtein distance,
  * live text backdrop highlighting, and one-click replacement.
  */

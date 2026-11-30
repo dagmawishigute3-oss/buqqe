@@ -1,11 +1,11 @@
-# Afii-Grammarly: Production Orthography & Grammar Concord Assistant for Sidaamu Afoo
+# Buqqe: Production Orthography & Grammar Concord Assistant for Sidaamu Afoo
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](https://opensource.org/licenses/MIT)
 [![Language: Sidaamu Afoo](https://img.shields.io/badge/Language-Sidaamu%20Afoo%20(sid)-blue.svg)](#)
 [![Lexicon: 119,345 Forms](https://img.shields.io/badge/Lexicon-119%2C345%20Verified%20Words-purple.svg)](#linguistic--computational-architecture)
 [![Benchmark: Afii--Gold--100](https://img.shields.io/badge/Benchmark-Afii--Gold--100%20(100%25%20Clean)-brightgreen.svg)](#-the-afii-gold-100-benchmark)
 [![Platform: Client--Side Web & Python](https://img.shields.io/badge/Platform-Web%20(Sub--2ms)%20%7C%20Colab%20Seq2Seq-orange.svg)](#)
 
-> **Afii-Grammarly** is the first production-grade, open-source orthography and grammatical concord assistant engineered specifically for **Sidaamu Afoo** (a Highland East Cushitic language spoken by over 4 million people in southern Ethiopia).
+> **Buqqe** is the first production-grade, open-source orthography and grammatical concord assistant engineered specifically for **Sidaamu Afoo** (a Highland East Cushitic language spoken by over 4 million people in southern Ethiopia).
 
 ---
 
@@ -15,7 +15,7 @@ Since 1993, Sidaamu Afoo has been written in a standardized modified Latin ortho
 
 While theoretical research on Sidaama morphology was conducted at **Hawassa University** (*Mekonen Moke Wagara, 2022*) and international universities (*Kazuhiro Kawachi, 2007 SUNY Buffalo*; *Dr. Anbessa Teferra, 2000/2020*), these findings remained locked inside closed PDF dissertations. 
 
-**Afii-Grammarly** translates these academic principles into a zero-latency, production-ready web application and introduces **Afii-Gold-100**, the first public diagnostic gold standard benchmark for Sidaamu Afoo computational linguistics.
+**Buqqe** translates these academic principles into a zero-latency, production-ready web application and introduces **Afii-Gold-100**, the first public diagnostic gold standard benchmark for Sidaamu Afoo computational linguistics.
 
 ---
 
@@ -70,7 +70,7 @@ Implements Kawachi (2007 §2.3) morphophonemic alternation rules:
 * Velar Stop Assimilation: $g + t \rightarrow gg$ (*dag-* + *-tino* $\rightarrow$ *daggino*)
 
 ### 3. Syntactic Concord (Kramer & Anbessa Teferra 2020)
-* **Plural Nominal Gender Switch:** In Sidaamu syntax, collective and plural nominal subjects (*manna*, *ooso*, *meento*, nouns ending in *-uwwa*) syntactically trigger **feminine 3sg verb agreement**, rather than masculine agreement. Afii-Grammarly detects and enforces this unique Afroasiatic syntactic concord.
+* **Plural Nominal Gender Switch:** In Sidaamu syntax, collective and plural nominal subjects (*manna*, *ooso*, *meento*, nouns ending in *-uwwa*) syntactically trigger **feminine 3sg verb agreement**, rather than masculine agreement. Buqqe detects and enforces this unique Afroasiatic syntactic concord.
 * **Direct Address Vocatives:** Differentiates masculine vocatives (*koo*) requiring masculine 2sg verbal endings (*hositto*) from feminine vocatives (*tee*) requiring feminine 2sg endings (*haratta*, *harittoo*).
 
 ---
@@ -89,7 +89,7 @@ Located in [`data/gold_standard_benchmark.json`](data/gold_standard_benchmark.js
 ## 📂 Repository Structure
 
 ```
-afii-grammarly/
+buqqe/
 │
 ├── web/                       # Client-side Google Docs/Grammarly-style web app
 │   ├── index.html             # Highlighting editor interface with backdrop overlay
