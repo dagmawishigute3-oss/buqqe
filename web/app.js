@@ -172,7 +172,9 @@ let SIDAAMU_DICTIONARY = new Set([
   // allaala: "to herd / tend livestock"; allaalaancho / allaalaanchu = shepherd/herdsman
   "allaala", "allaalanno", "allaalino", "allaalaancho", "allaalaanchu", "allaalaanotera",
   // marfe: "injection / vaccine / syringe" (standard medical term in everyday use)
-  "marfe", "marfete", "marfenni", "marfera"
+  "marfe", "marfete", "marfenni", "marfera",
+  // hayikkisa: "to water livestock / give water to drink" (derives hayikkissanno via s+t->ss)
+  "hayikkisa"
 ]);
 
 // Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 4-7)
