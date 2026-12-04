@@ -857,8 +857,8 @@
     "id": 123,
     "category": "Correlative Negation (ikkikkinni) & Elder Concord (kultino)",
     "input": "Geerru heeshshote lawishsha calla ikkikkinni dagoomaho maasso afidhinota kultino.",
-    "gold_target": "Geerru heeshshote lawishsha calla ikkikkinni dagoomaho maasso afidhinota kultino.",
-    "notes": "Negative converb ikkikkinni (without being / not only) + relative accusative afidhinota + plural concord kultino."
+    "gold_target": "Geerru heeshshote lawishsha calla ikkikkinni dagoomaho maasso afidhdhinota kultino.",
+    "notes": "Negative converb ikkikkinni + middle voice geminate assimilation r+t->dhdh in afidhdhinota (verified by native speaker) + plural concord kultino."
   },
   {
     "id": 124,
@@ -871,15 +871,15 @@
     "id": 125,
     "category": "Purposive Infinitive (hidhate) & Adjectival Quality (coommado)",
     "input": "Mitte rodoo buuro hidhate dikkote hadhe coommado buuro hidhitino.",
-    "gold_target": "Mitte rodoo buuro hidhate dikkote hadhe coommado buuro hidhitino.",
-    "notes": "Feminine singular subject mitte rodoo with purposive hidhate, feminine converb hadhe, and finite hidhitino."
+    "gold_target": "Mitte rodoo buuro hidhate dikkote hadhe coommado buuro hidhdhitino.",
+    "notes": "Feminine singular subject mitte rodoo with purposive hidhate, feminine converb hadhe, and geminate middle finite hidhdhitino (dh+t->dhdh, verified by native speaker)."
   },
   {
     "id": 126,
     "category": "Collective Family Concord (mittimmatenni gamba yite)",
     "input": "Hawaro baala maate mittimmatenni gamba yite sagale itanno.",
-    "gold_target": "Hawaro baala maate mittimmatenni gamba yite sagale itanno.",
-    "notes": "Collective noun maate (family) taking feminine/collective 3sg converb yite and habitual verb itanno."
+    "gold_target": "Hawarro baala maate mittimmatenni gamba yite sagale ittanno.",
+    "notes": "Geminate adverb Hawarro (evening, -rr-) + collective noun maate taking feminine/collective 3sg converb yite and geminate verb ittanno (t+t->tt, verified by native speaker)."
   },
   {
     "id": 127,
