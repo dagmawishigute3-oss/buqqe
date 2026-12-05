@@ -161,10 +161,72 @@ def audit_tokens_with_buqqe(tokens):
     }
 
 
+def extract_complete_sentences(raw_text: str, unknown_words: set) -> list:
+    """Extract only intact, non-fragment sentences within single pages (safe for torn/missing pages)."""
+    pages = re.split(r"--- PAGE [^\n]+ ---", raw_text)
+    complete = []
+    seen = set()
+
+    for page_block in pages:
+        # Remove page footer lines and join line-break hyphens
+        cleaned_lines = []
+        for ln in page_block.splitlines():
+            s = ln.strip()
+            if not s or re.search(r"\bPage\s*\|\s*\d+", s, re.IGNORECASE):
+                continue
+            # Trim common border speckle symbols
+            s = re.sub(r"^[|;:~=\-_\s]+|[|;~=\s]+$", "", s)
+            if s:
+                cleaned_lines.append(s)
+        if not cleaned_lines:
+            continue
+
+        joined = "\n".join(cleaned_lines)
+        joined = re.sub(r"-\s*\n\s*", "", joined)
+        joined = joined.replace("’", "'").replace("‘", "'").replace("`", "'").replace("ʼ", "'")
+        # Normalize single newlines inside paragraphs into spaces
+        joined = re.sub(r"\s*\n\s*", " ", joined)
+
+        # Split at sentence-ending punctuation
+        candidates = re.split(r"(?<=[.!?])\s+", joined)
+        for cand in candidates:
+            cand = cand.strip()
+            # Must begin cleanly with an uppercase letter and end with terminal punctuation
+            if not cand or not re.match(r"^[A-Z]", cand) or cand[-1] not in ".!?":
+                continue
+            # Reject noisy OCR / TOC dotted leader lines or stray border symbols
+            if re.search(r"[|~=_\\{}\[\]<>]|\.{3,}", cand):
+                continue
+            words = re.findall(r"\b[a-zA-Z]+(?:'[a-zA-Z]+)*\b", cand.lower())
+            if len(words) < 5 or len(words) > 45:
+                continue
+            # Ensure prose density (avoid mostly numeric/table entries)
+            digits = len(re.findall(r"\d+", cand))
+            if digits > max(2, len(words) // 3):
+                continue
+            # Compute Buqqe known-word ratio so severely torn/garbled fragments are skipped
+            valid_words = [w for w in words if len(w) >= 3]
+            if not valid_words:
+                continue
+            known_ratio = sum(1 for w in valid_words if w not in unknown_words) / len(valid_words)
+            if known_ratio < 0.70:
+                continue
+            if cand not in seen:
+                seen.add(cand)
+                complete.append({
+                    "sentence": cand,
+                    "word_count": len(words),
+                    "known_ratio": round(known_ratio, 3)
+                })
+
+    return sorted(complete, key=lambda x: (-x["known_ratio"], -x["word_count"]))
+
+
 def main():
     parser = argparse.ArgumentParser(description="Buqqe Book OCR & Audit Pipeline")
     parser.add_argument("files", nargs="*", help="Specific PDF filenames in data/books_raw/ (default: all new PDFs)")
     parser.add_argument("--force", action="store_true", help="Re-process even if extracted .txt already exists")
+    parser.add_argument("--sentences-only", action="store_true", help="Re-extract sentences from existing .txt without re-OCRing")
     parser.add_argument("--workers", type=int, default=min(6, os.cpu_count() or 4), help="Parallel OCR workers")
     args = parser.parse_args()
 
@@ -180,7 +242,20 @@ def main():
         stem = os.path.splitext(os.path.basename(pdf))[0]
         txt_out = os.path.join(EXTRACTED_DIR, f"{stem}.txt")
         audit_out = os.path.join(QUARANTINE_DIR, f"{stem}_audit.json")
+        sent_out = os.path.join(EXTRACTED_DIR, f"{stem}_sentences.json")
         pdf_path = pdf if os.path.isabs(pdf) else os.path.join(RAW_DIR, pdf)
+
+        if args.sentences_only and os.path.exists(txt_out) and os.path.exists(audit_out):
+            with open(txt_out, "r", encoding="utf-8") as f:
+                raw_text = f.read()
+            with open(audit_out, "r", encoding="utf-8") as f:
+                audit = json.load(f)
+            unknown_set = {x["word"] for x in audit["unknown_ranked"]}
+            sentences = extract_complete_sentences(raw_text, unknown_set)
+            with open(sent_out, "w", encoding="utf-8") as f:
+                json.dump(sentences, f, indent=2, ensure_ascii=False)
+            print(f"{stem}: extracted {len(sentences)} clean complete sentences -> {os.path.basename(sent_out)}")
+            continue
 
         if os.path.exists(txt_out) and not args.force:
             print(f"Skipping {os.path.basename(pdf)} (already extracted; pass --force to re-run)")
@@ -196,8 +271,14 @@ def main():
         with open(audit_out, "w", encoding="utf-8") as f:
             json.dump(audit, f, indent=2, ensure_ascii=False)
 
+        unknown_set = {x["word"] for x in audit["unknown_ranked"]}
+        sentences = extract_complete_sentences(raw_text, unknown_set)
+        with open(sent_out, "w", encoding="utf-8") as f:
+            json.dump(sentences, f, indent=2, ensure_ascii=False)
+
         cov = (audit["known_unique"] / max(1, audit["unique_tokens"])) * 100
         print(f"  Tokens: {audit['total_tokens']} | Unique: {audit['unique_tokens']} | Covered by Buqqe: {audit['known_unique']} ({cov:.1f}%)")
+        print(f"  Complete clean sentences extracted (fragment-free): {len(sentences)}")
         print(f"  Unknown/Quarantined unique words: {audit['unknown_unique']}")
         print(f"  Top 25 recurring unknown words (freq >= 2):")
         for item in [x for x in audit["unknown_ranked"] if x["count"] >= 2][:25]:
