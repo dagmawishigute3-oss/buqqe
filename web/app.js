@@ -209,9 +209,15 @@ let SIDAAMU_DICTIONARY = new Set([
   "nadaaje", "lipheessa", "meetere", "kiilomeetire", "giraame", "kiilogiraame",
   "miililitire", "celsiyusi", "celsius", "fahrenheit", "elektirike", "mekaanikaale", "kondoome",
   "kapho", "babbaxxa", "ha'rinsho", "halaalanya", "uddi'ra", "xe'a", "bati'ra",
-  "ofooshshiisha", "gargadha", "gawajja", "riqiwa", "bu'a", "xaphishsha", "qorqorto",
+  "ofoshshiisha", "gargadha", "gawajja", "riqiwa", "bu'a", "xaphishsha", "qorqorto",
   "bikko", "xiyya", "araado", "cooma", "filiqishsha", "boccaasa", "amada",
-  "amadisiisa", "shiqa", "lexxa"
+  "amadisiisa", "shiqa", "lexxa",
+  // Book 5 (Grade 1 Environmental Science - Qarqaru Sayinse Umi Kifile): clean curriculum lemmas
+  "wodiido", "gobbaaydi", "guraaydi", "darawo", "arrawo", "culunqa", "su'niille",
+  "tunsicho", "ga'ra", "fiqiiqa", "haayishsha", "haayishshira", "loosi'ra",
+  "egena", "hegersa", "maareekka", "harishsha", "fiixoonsa", "xeertisa",
+  "chooke", "doowircho", "heyyakko", "iwiiwe", "kuusama", "teeda", "meo",
+  "hodhisa", "shimmaadda", "ahaaho", "ahaahe", "zebira"
 ]);
 
 // Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 4-7)
@@ -227,10 +233,10 @@ const L2_CASE_CONVERB = [
 const L3_NEG = ["umokki", "ittokki", "inokki", "tinokki", "nummokki", "kki", "nnaancho", "tooti", "ooti", "toonte", "oonte"];
 const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "uwa", "oolle", "uulle", "male", "imale", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye", "aasincho", "aasine", "aasinu", "mooshsho", "mooshshu", "mooshshe", "oota", "ootu"];
 const L5_PASS_VERB = [
-  "lanni", "amanni", "anni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna", "tanni", "itanni",
-  "ama", "amanno", "amantanno", "amino", "amantino", "ame", "ami",
-  "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinonni", "tine", "tini", "ine", "ini",
-  "inanni", "nanni", "itanno", "itino", "itanna", "itinoonni", "ante", "iyye", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri", "e", "yu", "ninoommo", "tinoommo", "noommo", "noonni", "oonni", "ntanni", "antanni"
+  "lanni", "amanni", "anni", "siisanno", "anno", "tanno", "ino", "tino", "inno", "tinno", "anna", "tanna", "tanni", "itanni",
+  "ama", "amanno", "amantanno", "amino", "amantino", "aminno", "amantinno", "ame", "ami",
+  "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinoonni", "tinonni", "tine", "tini", "ine", "ini",
+  "inanni", "nanni", "itanno", "itino", "itinno", "itine", "itinanni", "itanna", "itinoonni", "ante", "iyye", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri", "e", "yu", "ninoommo", "tinoommo", "noommo", "noonni", "oonni", "ntanni", "antanni"
 ];
 
 // Memoization cache + depth guard for Cushitic agglutinative validator
@@ -285,8 +291,8 @@ function _isValidAgglutinativeWordInner(w, _depth) {
   for (const c of L2_CASE_CONVERB) {
     if (w.endsWith(c) && w.length >= c.length + 2) {
       const stem = w.slice(0, -c.length);
-      // Feminine modifier -ta attaches only to feminine bases (dancha-ta, mitte-ta); masculine -i stems never take -ta
-      if (c === "ta" && stem.endsWith("i")) continue;
+      // Feminine modifier -ta attaches only to feminine bases or -nni/-unni genitive modifiers (Itophiyunnita, rosaanonnita), never plain masculine -i stems
+      if (c === "ta" && stem.endsWith("i") && !stem.endsWith("nni")) continue;
 
       if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem, _depth + 1)) return true;
       // Copula, instrumental & converb clitics attach after stem vowel elision (Kawachi 2007 §4.2-4.3): handaar-aati -> handaara, itophiy-unni -> itophiya

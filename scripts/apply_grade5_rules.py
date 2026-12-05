@@ -28,7 +28,7 @@ new_dict_end = '''  "tareessa", "tuuta", "widiwoorra", "wiqiishsha", "ximbiiwa",
   "nadaaje", "lipheessa", "meetere", "kiilomeetire", "giraame", "kiilogiraame",
   "miililitire", "celsiyusi", "celsius", "fahrenheit", "elektirike", "mekaanikaale", "kondoome",
   "kapho", "babbaxxa", "ha'rinsho", "halaalanya", "uddi'ra", "xe'a", "bati'ra",
-  "ofooshshiisha", "gargadha", "gawajja", "riqiwa", "bu'a", "xaphishsha", "qorqorto",
+  "ofoshshiisha", "gargadha", "gawajja", "riqiwa", "bu'a", "xaphishsha", "qorqorto",
   "bikko", "xiyya", "araado", "cooma", "filiqishsha", "boccaasa", "amada",
   "amadisiisa", "shiqa", "lexxa"
 ]);'''
@@ -56,9 +56,9 @@ new_l4 = '''const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "uwa", "oolle", "uul
 assert old_l4 in text, "Could not find L4_NOM_PLUR"
 text = text.replace(old_l4, new_l4, 1)
 
-# 5. Expand L5_PASS_VERB (-itanno, -itino, -itanna, -itinoonni, -iyye, -ante)
+# 5. Expand L5_PASS_VERB (-itanno, -itino, -inno/-tinno plural perf., -itanna, -itinoonni, -iyye, -ante)
 old_l5 = '''  "inanni", "nanni", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri", "e", "yu", "ninoommo", "tinoommo", "noommo", "noonni", "oonni", "ntanni", "antanni"'''
-new_l5 = '''  "inanni", "nanni", "itanno", "itino", "itanna", "itinoonni", "ante", "iyye", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri", "e", "yu", "ninoommo", "tinoommo", "noommo", "noonni", "oonni", "ntanni", "antanni"'''
+new_l5 = '''  "inanni", "nanni", "itanno", "itino", "inno", "tinno", "itinno", "aminno", "amantinno", "itanna", "itinoonni", "ante", "iyye", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri", "e", "yu", "ninoommo", "tinoommo", "noommo", "noonni", "oonni", "ntanni", "antanni"'''
 assert old_l5 in text, "Could not find L5_PASS_VERB"
 text = text.replace(old_l5, new_l5, 1)
 
