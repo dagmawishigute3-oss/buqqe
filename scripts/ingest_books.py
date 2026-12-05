@@ -1,0 +1,208 @@
+"""
+Buqqe Book Ingestion, Parallel OCR, & Quarantine Pipeline
+Processes scanned PDFs in data/books_raw/ (auto-splitting 2-page landscape spreads),
+runs 300-DPI watermark-suppressing preprocessing + parallel English-DAWG-disabled Tesseract OCR,
+saves cleaned text locally (gitignored), and writes quarantined unknown word frequencies.
+"""
+
+import argparse
+import os
+import re
+import json
+import subprocess
+import tempfile
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+import pymupdf
+import numpy as np
+from PIL import Image, ImageOps
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAW_DIR = os.path.join(BASE_DIR, "data", "books_raw")
+EXTRACTED_DIR = os.path.join(BASE_DIR, "data", "books_extracted")
+QUARANTINE_DIR = os.path.join(BASE_DIR, "data", "books_quarantine")
+TESS_EXE = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+
+
+def preprocess_page_image(img: Image.Image) -> Image.Image:
+    """Suppress colored/cyan watermarks using fast normalized blue channel."""
+    _, _, b = img.split()
+    arr = np.array(b, dtype=np.float32)
+    small = b.resize((max(1, b.width // 32), max(1, b.height // 32)), Image.Resampling.BILINEAR)
+    bg = small.resize(b.size, Image.Resampling.BILINEAR)
+    bg_arr = np.maximum(np.array(bg, dtype=np.float32), 40.0)
+    norm = np.clip((arr / bg_arr) * 235.0, 0, 255).astype(np.uint8)
+    return ImageOps.autocontrast(Image.fromarray(norm), cutoff=(2, 5))
+
+
+def split_spread_if_landscape(img: Image.Image):
+    """Split landscape 2-page book spreads into [left, right] pages."""
+    w, h = img.size
+    if w > h * 1.15:
+        left = img.crop((int(w * 0.025), int(h * 0.02), int(w * 0.495), int(h * 0.975)))
+        right = img.crop((int(w * 0.505), int(h * 0.02), int(w * 0.975), int(h * 0.975)))
+        return [left, right]
+    return [img.crop((int(w * 0.02), int(h * 0.02), int(w * 0.98), int(h * 0.98)))]
+
+
+def ocr_image(img: Image.Image) -> str:
+    """Run Tesseract with English dictionaries disabled so Cushitic stems are not mangled."""
+    with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tmp:
+        tmp_path = tmp.name
+    try:
+        img.save(tmp_path)
+        cmd = [
+            TESS_EXE, tmp_path, "stdout", "-l", "eng", "--psm", "6",
+            "-c", "load_system_dawg=0", "-c", "load_freq_dawg=0"
+        ]
+        res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        return res.stdout
+    finally:
+        if os.path.exists(tmp_path):
+            os.remove(tmp_path)
+
+
+def _ocr_task(args):
+    label, img = args
+    cleaned = preprocess_page_image(img)
+    txt = ocr_image(cleaned).strip()
+    return f"{label}\n{txt}"
+
+
+def extract_pdf(pdf_path: str, workers: int = 4) -> str:
+    """Extract text from embedded layer or via parallel 300-DPI OCR."""
+    doc = pymupdf.open(pdf_path)
+    ordered_slots = []
+    ocr_jobs = []
+
+    for i, page in enumerate(doc):
+        direct_txt = page.get_text().strip()
+        if len(direct_txt) > 80:
+            ordered_slots.append((len(ordered_slots), f"--- PAGE {i+1} (DIGITAL) ---\n{direct_txt}", None))
+            continue
+        pix = page.get_pixmap(dpi=300)
+        full_img = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+        halves = split_spread_if_landscape(full_img)
+        for j, half in enumerate(halves):
+            label = f"--- PAGE {i+1}" + (f".{j+1}" if len(halves) > 1 else "") + " ---"
+            slot_idx = len(ordered_slots)
+            ordered_slots.append((slot_idx, None, (label, half)))
+            ocr_jobs.append((slot_idx, label, half))
+
+    if ocr_jobs:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            results = list(pool.map(lambda job: (job[0], _ocr_task((job[1], job[2]))), ocr_jobs))
+        result_map = dict(results)
+        return "\n\n".join(
+            precomputed if precomputed is not None else result_map[idx]
+            for idx, precomputed, _ in ordered_slots
+        )
+    return "\n\n".join(precomputed for _, precomputed, _ in ordered_slots)
+
+
+def clean_and_tokenize(raw_text: str):
+    """Normalize Sidaamu glottal stops and extract alphabetic word tokens."""
+    norm = (
+        raw_text.replace("’", "'")
+        .replace("‘", "'")
+        .replace("`", "'")
+        .replace("ʼ", "'")
+        .replace("ʹ", "'")
+    )
+    # Rejoin line-break hyphenations: "kaajji-\nshanno" -> "kaajjishanno"
+    norm = re.sub(r"-\s*\n\s*", "", norm)
+    tokens = re.findall(r"\b[a-zA-Z]+(?:'[a-zA-Z]+)*\b", norm.lower())
+    return [t for t in tokens if len(t) >= 3]
+
+
+def audit_tokens_with_buqqe(tokens):
+    """Call Node to validate unique tokens using Buqqe's 5-layer Cushitic engine."""
+    counts = Counter(tokens)
+    unique_words = sorted(counts.keys())
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as tf:
+        json.dump(unique_words, tf)
+        words_file = tf.name
+
+    js_script = os.path.join(BASE_DIR, "src", "audit_words_temp.js")
+    with open(js_script, "w", encoding="utf-8") as jf:
+        jf.write(
+            "const fs = require('fs');\n"
+            "const mockEl = { value: '', addEventListener: () => {}, innerHTML: '', textContent: '', style: {}, appendChild: () => {}, querySelector: () => ({ textContent: '' }) };\n"
+            "global.window = {};\n"
+            "global.document = { querySelectorAll: () => [], createElement: () => ({ className: '', innerHTML: '', appendChild: () => {}, addEventListener: () => {} }), getElementById: () => mockEl };\n"
+            "global.fetch = () => Promise.reject('no network');\n"
+            "eval(fs.readFileSync('web/lexicon_bundle.js', 'utf8'));\n"
+            "eval(fs.readFileSync('web/app.js', 'utf8'));\n"
+            f"const words = JSON.parse(fs.readFileSync({json.dumps(words_file)}, 'utf8'));\n"
+            "const unknown = words.filter(w => !isValidAgglutinativeWord(w));\n"
+            "console.log(JSON.stringify({ totalUnique: words.length, unknown }));\n"
+        )
+
+    try:
+        res = subprocess.run(["node", js_script], cwd=BASE_DIR, capture_output=True, text=True, encoding="utf-8")
+        last_line = [ln for ln in res.stdout.strip().splitlines() if ln.startswith("{")][-1]
+        data = json.loads(last_line)
+    finally:
+        for p in (words_file, js_script):
+            if os.path.exists(p):
+                os.remove(p)
+
+    unknown_ranked = sorted(
+        [{"word": w, "count": counts[w]} for w in data["unknown"]],
+        key=lambda x: (-x["count"], x["word"])
+    )
+    return {
+        "total_tokens": len(tokens),
+        "unique_tokens": data["totalUnique"],
+        "known_unique": data["totalUnique"] - len(unknown_ranked),
+        "unknown_unique": len(unknown_ranked),
+        "unknown_ranked": unknown_ranked,
+        "top_known": [{"word": w, "count": c} for w, c in counts.most_common(30) if w not in set(data["unknown"])]
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Buqqe Book OCR & Audit Pipeline")
+    parser.add_argument("files", nargs="*", help="Specific PDF filenames in data/books_raw/ (default: all new PDFs)")
+    parser.add_argument("--force", action="store_true", help="Re-process even if extracted .txt already exists")
+    parser.add_argument("--workers", type=int, default=min(6, os.cpu_count() or 4), help="Parallel OCR workers")
+    args = parser.parse_args()
+
+    os.makedirs(EXTRACTED_DIR, exist_ok=True)
+    os.makedirs(QUARANTINE_DIR, exist_ok=True)
+
+    pdfs = args.files if args.files else sorted(f for f in os.listdir(RAW_DIR) if f.lower().endswith(".pdf"))
+    if not pdfs:
+        print("No PDFs found in data/books_raw/")
+        return
+
+    for pdf in pdfs:
+        stem = os.path.splitext(os.path.basename(pdf))[0]
+        txt_out = os.path.join(EXTRACTED_DIR, f"{stem}.txt")
+        audit_out = os.path.join(QUARANTINE_DIR, f"{stem}_audit.json")
+        pdf_path = pdf if os.path.isabs(pdf) else os.path.join(RAW_DIR, pdf)
+
+        if os.path.exists(txt_out) and not args.force:
+            print(f"Skipping {os.path.basename(pdf)} (already extracted; pass --force to re-run)")
+            continue
+
+        print(f"Processing {os.path.basename(pdf)} with {args.workers} workers at 300 DPI...")
+        raw_text = extract_pdf(pdf_path, workers=args.workers)
+        with open(txt_out, "w", encoding="utf-8") as f:
+            f.write(raw_text)
+
+        tokens = clean_and_tokenize(raw_text)
+        audit = audit_tokens_with_buqqe(tokens)
+        with open(audit_out, "w", encoding="utf-8") as f:
+            json.dump(audit, f, indent=2, ensure_ascii=False)
+
+        cov = (audit["known_unique"] / max(1, audit["unique_tokens"])) * 100
+        print(f"  Tokens: {audit['total_tokens']} | Unique: {audit['unique_tokens']} | Covered by Buqqe: {audit['known_unique']} ({cov:.1f}%)")
+        print(f"  Unknown/Quarantined unique words: {audit['unknown_unique']}")
+        print(f"  Top 25 recurring unknown words (freq >= 2):")
+        for item in [x for x in audit["unknown_ranked"] if x["count"] >= 2][:25]:
+            print(f"    - {item['word']} ({item['count']}x)")
+
+
+if __name__ == "__main__":
+    main()
