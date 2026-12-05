@@ -76,12 +76,18 @@ def extract_pdf(pdf_path: str, workers: int = 4) -> str:
     ocr_jobs = []
 
     for i, page in enumerate(doc):
-        direct_txt = page.get_text().strip()
-        if len(direct_txt) > 80:
-            ordered_slots.append((len(ordered_slots), f"--- PAGE {i+1} (DIGITAL) ---\n{direct_txt}", None))
+        try:
+            direct_txt = page.get_text().strip()
+            if len(direct_txt) > 80:
+                ordered_slots.append((len(ordered_slots), f"--- PAGE {i+1} (DIGITAL) ---\n{direct_txt}", None))
+                continue
+            if len(page.get_images()) == 0:
+                continue
+            pix = page.get_pixmap(dpi=300)
+            full_img = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+        except Exception as exc:
+            print(f"  [Warn] Skipping unreadable page {i+1}: {exc}")
             continue
-        pix = page.get_pixmap(dpi=300)
-        full_img = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
         halves = split_spread_if_landscape(full_img)
         for j, half in enumerate(halves):
             label = f"--- PAGE {i+1}" + (f".{j+1}" if len(halves) > 1 else "") + " ---"
@@ -227,6 +233,7 @@ def main():
     parser.add_argument("files", nargs="*", help="Specific PDF filenames in data/books_raw/ (default: all new PDFs)")
     parser.add_argument("--force", action="store_true", help="Re-process even if extracted .txt already exists")
     parser.add_argument("--sentences-only", action="store_true", help="Re-extract sentences from existing .txt without re-OCRing")
+    parser.add_argument("--reaudit", action="store_true", help="Re-run Buqqe dictionary audit and sentence extraction on existing .txt")
     parser.add_argument("--workers", type=int, default=min(6, os.cpu_count() or 4), help="Parallel OCR workers")
     args = parser.parse_args()
 
@@ -257,14 +264,18 @@ def main():
             print(f"{stem}: extracted {len(sentences)} clean complete sentences -> {os.path.basename(sent_out)}")
             continue
 
-        if os.path.exists(txt_out) and not args.force:
+        if args.reaudit and os.path.exists(txt_out):
+            print(f"Re-auditing {os.path.basename(pdf)} from extracted text...")
+            with open(txt_out, "r", encoding="utf-8") as f:
+                raw_text = f.read()
+        elif os.path.exists(txt_out) and not args.force:
             print(f"Skipping {os.path.basename(pdf)} (already extracted; pass --force to re-run)")
             continue
-
-        print(f"Processing {os.path.basename(pdf)} with {args.workers} workers at 300 DPI...")
-        raw_text = extract_pdf(pdf_path, workers=args.workers)
-        with open(txt_out, "w", encoding="utf-8") as f:
-            f.write(raw_text)
+        else:
+            print(f"Processing {os.path.basename(pdf)} with {args.workers} workers at 300 DPI...")
+            raw_text = extract_pdf(pdf_path, workers=args.workers)
+            with open(txt_out, "w", encoding="utf-8") as f:
+                f.write(raw_text)
 
         tokens = clean_and_tokenize(raw_text)
         audit = audit_tokens_with_buqqe(tokens)

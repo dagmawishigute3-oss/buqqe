@@ -174,7 +174,12 @@ let SIDAAMU_DICTIONARY = new Set([
   // marfe: "injection / vaccine / syringe" (standard medical term in everyday use)
   "marfe", "marfete", "marfenni", "marfera",
   // hayikkisa: "to water livestock / give water to drink" (derives hayikkissanno via s+t->ss)
-  "hayikkisa"
+  "hayikkisa",
+  // Book 1 (2015 Regional Plan Execution Report): verified civic, economic & agricultural base lemmas
+  "gumula", "uya", "jeefisa", "dhuka", "giwire", "taakise", "xaphooma",
+  "sanade", "biddissa", "silancho", "silanchimma", "hanqafo", "mucci",
+  "qajeelsha", "maamara", "maamarra", "koshsha", "cafaqu", "goonbillu",
+  "toone", "milyone", "miliyoone", "litire"
 ]);
 
 // Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 4-7)
@@ -193,7 +198,7 @@ const L5_PASS_VERB = [
   "lanni", "amanni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna", "tanni", "itanni",
   "ama", "amanno", "amantanno", "amino", "amantino", "ame", "ami",
   "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinonni",
-  "inanni", "nanni", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri", "e", "yu", "ninoommo", "tinoommo", "noommo", "ntanni", "antanni"
+  "inanni", "nanni", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri", "e", "yu", "ninoommo", "tinoommo", "noommo", "noonni", "oonni", "ntanni", "antanni"
 ];
 
 // Memoization cache + depth guard for Cushitic agglutinative validator
@@ -334,6 +339,20 @@ function _isValidAgglutinativeWordInner(w, _depth) {
           if (SIDAAMU_DICTIONARY.has(stem.slice(0, -4) + "r" + tv)) return true;
           if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + tv)) return true;
         }
+        // Kawachi §2.3.2: 1pl nasal/sonorant/sibilant assimilation with -noonni/-oommo
+        // l+n->ll (gumul+noonni->gumulloonni), r+n->rr (har+noonni->harroonni),
+        // s+n->ns (jeefis+noonni->jeefinsoonni), sh+n->nsh (iillish+noonni->iillinshoonni)
+        if (c === "oonni" || c === "oommo" || c === "eemmo") {
+          if (stem.endsWith("ll") || stem.endsWith("rr")) {
+            if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv)) return true;
+          }
+          if (stem.endsWith("ns")) {
+            if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + "s" + tv)) return true;
+          }
+          if (stem.endsWith("nsh")) {
+            if (SIDAAMU_DICTIONARY.has(stem.slice(0, -3) + "sh" + tv)) return true;
+          }
+        }
       }
       // Kawachi §2.4: Glottal-final verb stems (class V): stem ends in ' before TAM suffixes
       // e.g. tanta' + -ninoommo -> tanta'ninoommo; lookup tanta'na, tanta'naa, tanta'ne
@@ -342,6 +361,15 @@ function _isValidAgglutinativeWordInner(w, _depth) {
           if (SIDAAMU_DICTIONARY.has(stem + inf)) return true;
         }
       }
+    }
+  }
+
+  // Kawachi §4.1.2: Masculine nominal nominative/genitive case (-a/-o/-e -> -u or -i)
+  // e.g., qarqara -> qarqaru, deerra -> deerru, giwire -> giwiru, amadooshshe -> amadooshshi
+  if ((w.endsWith("u") || w.endsWith("i")) && w.length >= 5) {
+    const basePrefix = w.slice(0, -1);
+    for (const cit of ["a", "o", "e"]) {
+      if (SIDAAMU_DICTIONARY.has(basePrefix + cit)) return true;
     }
   }
 
