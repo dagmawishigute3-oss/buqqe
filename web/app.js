@@ -254,18 +254,21 @@ let SIDAAMU_DICTIONARY = new Set([
   "bilchaante", "cirunkunni", "gumulsha", "ofiisere", "reekko", "booca",
   "fojo", "mootoomme", "fooreensike", "kaameera", "meedaliya", "rivaane",
   "fande", "awaawura", "finca", "gungumma", "ragira", "taqu", "biiloo'ma",
-  "giddooyidi", "wo'millunni"
+  "giddooyidi", "wo'millunni",
+  // Conversational & Everyday Sidaamu (WAXAL / AfriVoice scripted audit): canonical stems
+  "boohaara", "sicco", "ofollo", "caamma", "laalo", "baxisa", "uddira",
+  "gitaare", "koatte", "seesa"
 ]);
 
 // Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 4-7)
 // Quantifier clitics: baal-a-nku -> baalanku / baalunku, mittu-nka -> mittunka (Kawachi 2007 §4.1.6)
 const L_QUANT = ["nku", "nka", "nta", "nti"];
 // Layer 1: Conjunctions, Focus, Polar Questions & Possessives (Kawachi §3.8, §4.1.5)
-const L1_CONJ = ["nna", "na", "no", "hono", "teno", "ti", "ri", "re", "yi", "ya", "'ya", "si", "se", "sa", "nsa", "nke", "'ne", "mme", "he", "'e"];
+const L1_CONJ = ["nna", "na", "no", "hono", "teno", "ti", "richi", "richu", "richo", "ri", "re", "yi", "ya", "'ya", "si", "se", "sa", "nsa", "nke", "'ne", "mme", "he", "'e"];
 const L2_CASE_CONVERB = [
   "wiinni", "senni", "nniiti", "tenniiti", "tenni", "teenti", "eenna", "geeshsha", "ra", "wa", "unni", "nni",
   "ha", "ho", "hu", "te", "ti", "ta", "ro", "uro", "turo", "ituro", "tiro", "iro", "amiro", "amuro", "hero", "ero", "nara", "inara", "aana", "giddo", "le", "aate", "ate", "ite", "aati", "eeti", "ooti",
-  "nanni", "inanni", "nani", "inani", "tanani", "itayi", "tayi", "ene", "nshe", "kkinni", "nkinni", "nkkanni", "nkanni"
+  "nanni", "inanni", "nani", "inani", "tanani", "itayi", "tayi", "inayi", "nayi", "ene", "nshe", "kkinni", "nkinni", "nkkanni", "nkanni"
 ];
 const L3_NEG = ["umokki", "ittokki", "inokki", "tinokki", "nummokki", "kki", "nnaancho", "tooti", "ooti", "toonte", "oonte"];
 const L4_NOM_PLUR = [
@@ -388,8 +391,8 @@ function _isValidAgglutinativeWordInner(w, _depth) {
       if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem, _depth + 1)) return true;
       // Infinitive/purpose -ate/-aate/-ite on causative verb stems (jeefisiisate, ayirrisiisate, attamisiisate)
       if ((c === "ate" || c === "aate" || c === "ite") && _hasVerbStem(stem)) return true;
-      // Copula, instrumental & converb clitics attach after stem vowel elision (Kawachi 2007 §4.2-4.3): handaar-aati -> handaara, itophiy-unni -> itophiya
-      if (c === "unni" || c === "aati" || c === "eeti" || c === "ooti" || c === "aate" || c === "ate" || c === "ite") {
+      // Copula, instrumental, progressive converb & clitics attach after stem vowel elision (Kawachi 2007 §4.2-4.3): handaar-aati -> handaara, la'-nayi -> la'a
+      if (c === "unni" || c === "aati" || c === "eeti" || c === "ooti" || c === "aate" || c === "ate" || c === "ite" || c === "nayi" || c === "inayi" || c === "tayi" || c === "itayi") {
         for (const tv of ["a", "o", "e", "i", "u"]) {
           if (SIDAAMU_DICTIONARY.has(stem + tv) || isValidAgglutinativeWord(stem + tv, _depth + 1)) return true;
         }
