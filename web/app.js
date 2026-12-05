@@ -244,7 +244,17 @@ let SIDAAMU_DICTIONARY = new Set([
   "qaxara", "qineesa", "woyyaawa", "xagishsha", "xintamooshshe", "keena",
   "lifixa", "massagooshshe", "cu'mo", "cufama", "file", "foliishsho", "fulo",
   "goofa", "registiraara", "xinxallo", "yekkeera", "yekkeerama", "buusama",
-  "buusansa", "shiloota"
+  "buusansa", "shiloota",
+  // Books 11-17 (Affini Gaazeexa Kiiro 5-11/2012 - Judges, Attorney Gen, Police, Existing Laws, Auditor Gen, Ethics, Media): canonical lemmas
+  "disipiliine", "akatoomme", "pirezidaante", "jeneraale", "komishiinere",
+  "komishiinericha", "qorto", "qummeessa", "huluullo", "shiqisho", "borreesso",
+  "damooza", "maaja", "geego", "woyyo", "saajine", "inspekitere", "komaandere",
+  "suusa", "laanfe", "seejjo", "akisiyoone", "mallaada", "kibbansho",
+  "maanuwaale", "qorophisha", "illaallisa", "illaallisha", "widhoworo",
+  "bilchaante", "cirunkunni", "gumulsha", "ofiisere", "reekko", "booca",
+  "fojo", "mootoomme", "fooreensike", "kaameera", "meedaliya", "rivaane",
+  "fande", "awaawura", "finca", "gungumma", "ragira", "taqu", "biiloo'ma",
+  "giddooyidi", "wo'millunni"
 ]);
 
 // Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 4-7)
@@ -253,7 +263,7 @@ const L_QUANT = ["nku", "nka", "nta", "nti"];
 // Layer 1: Conjunctions, Focus, Polar Questions & Possessives (Kawachi §3.8, §4.1.5)
 const L1_CONJ = ["nna", "na", "no", "hono", "teno", "ti", "ri", "re", "yi", "ya", "'ya", "si", "se", "sa", "nsa", "nke", "'ne", "mme", "he", "'e"];
 const L2_CASE_CONVERB = [
-  "wiinni", "senni", "nniiti", "tenniiti", "tenni", "teenti", "geeshsha", "ra", "wa", "unni", "nni",
+  "wiinni", "senni", "nniiti", "tenniiti", "tenni", "teenti", "eenna", "geeshsha", "ra", "wa", "unni", "nni",
   "ha", "ho", "hu", "te", "ti", "ta", "ro", "uro", "turo", "ituro", "tiro", "iro", "amiro", "amuro", "hero", "ero", "nara", "inara", "aana", "giddo", "le", "aate", "ate", "ite", "aati", "eeti", "ooti",
   "nanni", "inanni", "nani", "inani", "tanani", "itayi", "tayi", "ene", "nshe", "kkinni", "nkinni", "nkkanni", "nkanni"
 ];
@@ -261,7 +271,7 @@ const L3_NEG = ["umokki", "ittokki", "inokki", "tinokki", "nummokki", "kki", "nn
 const L4_NOM_PLUR = [
   "ubba", "ooshshe", "ooshshu", "ooshshi", "uwwa", "uwa", "oolle", "uulle", "male", "imale", "weelo",
   "cho", "tte", "tta", "imma", "aancho", "aanchu", "aanchi", "aano", "aanu", "eeyye",
-  "aasincho", "aasine", "aasinu", "mooshsho", "mooshshu", "mooshshe", "oota", "ootu",
+  "aasincho", "aasine", "aasinu", "mooshsho", "mooshshu", "mooshshe", "oota", "ootu", "ooti",
   "ishsha", "ishshi", "ishshu", "eenya", "eenyi", "eenyu"
 ];
 const L5_PASS_VERB = [
@@ -269,7 +279,7 @@ const L5_PASS_VERB = [
   "ama", "amanno", "amantanno", "amino", "amantino", "aminno", "amantinno", "ame", "ami",
   "antanno", "antino", "antinno", "antinoonni", "antinanni", "ante", "anta",
   "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinoonni", "tinonni", "tine", "tini", "ine", "ini",
-  "inanni", "nanni", "itanno", "itino", "itinno", "itine", "itinanni", "itanna", "itinoonni", "iyye", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri", "e", "yu", "ninoommo", "tinoommo", "noommo", "noonni", "oonni", "ntanni", "antanni"
+  "inanni", "nanni", "itanno", "itino", "itinno", "itine", "itinanni", "itanna", "itinoonni", "iyye", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri", "e", "te", "yu", "ninoommo", "tinoommo", "noommo", "noonni", "oonni", "ntanni", "antanni"
 ];
 
 // Match either a direct verb stem in the lexicon or a single causative derivation (-isiis/-siis/-iish/-is)
@@ -332,6 +342,8 @@ function isValidAgglutinativeWord(w, _depth) {
 // Recursive Cushitic Agglutinative Chain Validator (Kawachi 2007, Anbessa Teferra 2000)
 function _isValidAgglutinativeWordInner(w, _depth) {
   if (SIDAAMU_DICTIONARY.has(w)) return true;
+  // Bare causative infinitive/citation ending in -a (ayirrisiisa, keeshshiisha, mootoonsiisa)
+  if (w.endsWith("a") && w.length >= 6 && _hasVerbStem(w.slice(0, -1))) return true;
 
   // Prefix Negation (Kawachi 2007 §5.5: di- / di'- + verb, e.g. di-dagino, di-afino, di'-afino)
   if ((w.startsWith("di") || w.startsWith("di'")) && w.length >= 5) {
@@ -481,15 +493,19 @@ function _isValidAgglutinativeWordInner(w, _depth) {
         if (stem.endsWith("qq") || stem.endsWith("kk")) {
           if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv)) return true;
         }
+        // Kawachi §2.3.2: Labiodental progressive assimilation f+t->ff (suffanno, gooffanno)
+        if (stem.endsWith("ff")) {
+          if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv)) return true;
+        }
         if (stem.endsWith("dhdh")) {
           if (SIDAAMU_DICTIONARY.has(stem.slice(0, -4) + "r" + tv)) return true;
           if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + tv)) return true;
         }
         // Kawachi §2.3.2: 1pl nasal/sonorant/sibilant/labial assimilation with -noonni/-oommo/-ne/-nanni
-        // l+n->ll (gumul+noonni->gumulloonni), r+n->rr (dawar+te->dawarre),
+        // l+n->ll (gumul+noonni->gumulloonni), r+n->rr (dawar+te->dawarre), m+n->mm (huluullam+noonni->huluullammoonni),
         // s+n->ns (amadisiis+ne->amadisiinse), sh+n->nsh (iillish+noonni->iillinshoonni), b/w+n->mb (riqiw+ne->riqimbe)
         if (c === "oonni" || c === "oommo" || c === "eemmo" || c === "e" || c === "anni") {
-          if (stem.endsWith("ll") || stem.endsWith("rr")) {
+          if (stem.endsWith("ll") || stem.endsWith("rr") || stem.endsWith("mm")) {
             if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv)) return true;
           }
           if (stem.endsWith("ns")) {
