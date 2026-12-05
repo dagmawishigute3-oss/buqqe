@@ -183,7 +183,16 @@ let SIDAAMU_DICTIONARY = new Set([
   // Book 2 (Regional Council Proceedings): verified civic, legal & geographic lemmas
   "ripoorte", "bajeette", "ayirraddu", "fitihe", "worada", "woradda",
   "gatamarsha", "sheemaate", "asifaalte", "baarizaafe", "tayxe", "malga",
-  "sa'u", "yitaata"
+  "sa'u", "yitaata",
+  // Book 3 (Grade 9 Sidaamu Afoo Official Textbook): curriculum & Fichaalla glossary lemmas
+  "coyfooliishsho", "horoonsi'ra", "sufo", "misilsha", "gedensiidi", "fatilsha",
+  "petiroleeme", "guuta", "bi're", "honcofo", "kooviid", "hay", "wo'naala",
+  "qalo", "fidalsa", "borraatishsha", "seesi-kiiro", "qaalissamme", "maammaashsha",
+  "diraama", "misilaano", "akkimale", "buha", "buruuxa", "buusa", "ca'lamaddi",
+  "darbama", "dilaala", "elto", "gadacho", "hardisa", "hedeweelchimma", "hekko",
+  "hurura", "huura", "hurguma", "injo", "kamala", "kiama", "lallawa", "laqqeta",
+  "lifinxe", "mannihimma", "mua", "gea", "qoocca", "radha", "sumuda", "suudisama",
+  "tareessa", "tuuta", "widiwoorra", "wiqiishsha", "ximbiiwa", "xoqola", "hasaawa"
 ]);
 
 // Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 4-7)
@@ -197,11 +206,11 @@ const L2_CASE_CONVERB = [
   "nanni", "inanni", "nani", "inani", "tanani", "itayi", "tayi", "ene", "nshe", "kkinni", "nkinni", "nkkanni", "nkanni"
 ];
 const L3_NEG = ["umokki", "ittokki", "inokki", "tinokki", "nummokki", "kki", "nnaancho", "tooti", "ooti", "toonte", "oonte"];
-const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "uwa", "oolle", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye", "aasincho", "aasine", "aasinu", "mooshsho", "mooshshu", "mooshshe", "oota", "ootu"];
+const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "uwa", "oolle", "uulle", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye", "aasincho", "aasine", "aasinu", "mooshsho", "mooshshu", "mooshshe", "oota", "ootu"];
 const L5_PASS_VERB = [
   "lanni", "amanni", "anni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna", "tanni", "itanni",
   "ama", "amanno", "amantanno", "amino", "amantino", "ame", "ami",
-  "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinonni",
+  "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinonni", "tine", "tini", "ine", "ini",
   "inanni", "nanni", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri", "e", "yu", "ninoommo", "tinoommo", "noommo", "noonni", "oonni", "ntanni", "antanni"
 ];
 
@@ -339,6 +348,11 @@ function _isValidAgglutinativeWordInner(w, _depth) {
         }
         // Kawachi §2.3.2: Middle voice liquid & coronal assimilation r+t -> dhdh, dh+t -> dhdh
         // e.g. afir- + -tino -> afidhdhino; hidh- + -tino -> hidhdhino
+        // Kawachi §2.3.2: Labial stop/glide assimilation b+t->bb, w+t->bb (hasaaw+tine->hasaabbine, nabbaw+tini->nabbabbini)
+        if (stem.endsWith("bb")) {
+          if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv)) return true;
+          if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + "w" + tv)) return true;
+        }
         if (stem.endsWith("dhdh")) {
           if (SIDAAMU_DICTIONARY.has(stem.slice(0, -4) + "r" + tv)) return true;
           if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + tv)) return true;
