@@ -41,3 +41,8 @@ venv.bak/
 # OS metadata
 .DS_Store
 Thumbs.db
+
+# Copyrighted raw & extracted books (keep local only, never push to GitHub)
+data/books_raw/
+data/books_extracted/
+data/books_quarantine/
