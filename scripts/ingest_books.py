@@ -118,16 +118,22 @@ def extract_pdf(pdf_path: str, workers: int = 4, batch_pages: int = 12, reverse:
     return "\n\n".join(output_chunks)
 
 
-def clean_and_tokenize(raw_text: str):
-    """Normalize Sidaamu glottal stops and extract alphabetic word tokens."""
-    stripped = re.sub(r"--- PAGE [^\n]+ ---", " ", raw_text)
+def normalize_glottal_stops(text: str) -> str:
+    """Normalize smart apostrophes and word-internal double glottal typos (la”a / daa''attino -> la'a / daa'attino)."""
     norm = (
-        stripped.replace("’", "'")
+        text.replace("’", "'")
         .replace("‘", "'")
         .replace("`", "'")
         .replace("ʼ", "'")
         .replace("ʹ", "'")
     )
+    return re.sub(r"(?<=[a-zA-Z])(?:''|[”\"])(?=[a-zA-Z])", "'", norm)
+
+
+def clean_and_tokenize(raw_text: str):
+    """Normalize Sidaamu glottal stops and extract alphabetic word tokens."""
+    stripped = re.sub(r"--- PAGE [^\n]+ ---", " ", raw_text)
+    norm = normalize_glottal_stops(stripped)
     # Rejoin line-break hyphenations: "kaajji-\nshanno" -> "kaajjishanno"
     norm = re.sub(r"-\s*\n\s*", "", norm)
     tokens = re.findall(r"\b[a-zA-Z]+(?:'[a-zA-Z]+)*\b", norm.lower())
@@ -202,7 +208,7 @@ def extract_complete_sentences(raw_text: str, unknown_words: set) -> list:
 
         joined = "\n".join(cleaned_lines)
         joined = re.sub(r"-\s*\n\s*", "", joined)
-        joined = joined.replace("’", "'").replace("‘", "'").replace("`", "'").replace("ʼ", "'")
+        joined = normalize_glottal_stops(joined)
         # Normalize single newlines inside paragraphs into spaces
         joined = re.sub(r"\s*\n\s*", " ", joined)
 
