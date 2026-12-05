@@ -217,7 +217,11 @@ let SIDAAMU_DICTIONARY = new Set([
   "tunsicho", "ga'ra", "fiqiiqa", "haayishsha", "haayishshira", "loosi'ra",
   "egena", "hegersa", "maareekka", "harishsha", "fiixoonsa", "xeertisa",
   "chooke", "doowircho", "heyyakko", "iwiiwe", "kuusama", "teeda", "meo",
-  "hodhisa", "shimmaadda", "ahaaho", "ahaahe", "zebira"
+  "hodhisa", "shimmaadda", "ahaaho", "ahaahe", "zebira",
+  // Book 6 (Grade 2 Environmental Science - Qarqaru Sayinse Layinki Kifile): clean curriculum lemmas
+  "taaysa", "fididdo", "bedeeda", "hiqqaqqama", "bacarraamo", "co'icha",
+  "milaace", "hooncho", "kurraaze", "masigiida", "maxanxire", "qereqe'nicho",
+  "shonte", "xaawula", "fixxa", "xagisa", "barrisa", "vaayrese"
 ]);
 
 // Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 4-7)
@@ -365,6 +369,11 @@ function _isValidAgglutinativeWordInner(w, _depth) {
           const passBase = stem.slice(0, -2);
           if (SIDAAMU_DICTIONARY.has(passBase + tv) || SIDAAMU_DICTIONARY.has(passBase)) return true;
         }
+        // Kawachi §6.3: Middle / Autobenefactive voice -i'r- (hayishsha->hayishshi'r-, xagisa->xagisi'r-, barrisa->barrisi'r-)
+        if (stem.endsWith("i'r")) {
+          const midBase = stem.slice(0, -3);
+          if (SIDAAMU_DICTIONARY.has(midBase + tv) || SIDAAMU_DICTIONARY.has(midBase)) return true;
+        }
         // Kawachi §2.3.2: Palatalized verb stems with -dh- alternate with -r- (hedh- <-> heera)
         if (stem.endsWith("dh")) {
           if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + "er" + tv)) return true;
@@ -433,6 +442,14 @@ function _isValidAgglutinativeWordInner(w, _depth) {
           if (SIDAAMU_DICTIONARY.has(stem + inf)) return true;
         }
       }
+    }
+  }
+
+  // Kawachi §6.3: Middle / Autobenefactive citation form -i'ra (hayishsha -> hayishshi'ra, fiqiiqa -> fiqiiqi'ra, fixxa -> fixxi'ra)
+  if (w.endsWith("i'ra") && w.length >= 6) {
+    const midRoot = w.slice(0, -4);
+    for (const cit of ["a", "e", "o", "u", "i"]) {
+      if (SIDAAMU_DICTIONARY.has(midRoot + cit)) return true;
     }
   }
 
