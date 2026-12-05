@@ -179,14 +179,18 @@ let SIDAAMU_DICTIONARY = new Set([
   "gumula", "uya", "jeefisa", "dhuka", "giwire", "taakise", "xaphooma",
   "sanade", "biddissa", "silancho", "silanchimma", "hanqafo", "mucci",
   "qajeelsha", "maamara", "maamarra", "koshsha", "cafaqu", "goonbillu",
-  "toone", "milyone", "miliyoone", "litire"
+  "toone", "milyone", "miliyoone", "litire",
+  // Book 2 (Regional Council Proceedings): verified civic, legal & geographic lemmas
+  "ripoorte", "bajeette", "ayirraddu", "fitihe", "worada", "woradda",
+  "gatamarsha", "sheemaate", "asifaalte", "baarizaafe", "tayxe", "malga",
+  "sa'u", "yitaata"
 ]);
 
 // Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 4-7)
 // Quantifier clitics: baal-a-nku -> baalanku / baalunku, mittu-nka -> mittunka (Kawachi 2007 §4.1.6)
 const L_QUANT = ["nku", "nka", "nta", "nti"];
 // Layer 1: Conjunctions, Focus, Polar Questions & Possessives (Kawachi §3.8, §4.1.5)
-const L1_CONJ = ["nna", "no", "hono", "teno", "ti", "yi", "ya", "'ya", "si", "se", "sa", "nsa", "nke", "'ne", "mme", "he", "'e"];
+const L1_CONJ = ["nna", "na", "no", "hono", "teno", "ti", "yi", "ya", "'ya", "si", "se", "sa", "nsa", "nke", "'ne", "mme", "he", "'e"];
 const L2_CASE_CONVERB = [
   "senni", "nniiti", "tenniiti", "tenni", "teenti", "geeshsha", "ra", "wa", "unni", "nni",
   "ha", "ho", "hu", "te", "ti", "ta", "ro", "uro", "tiro", "iro", "amiro", "amuro", "hero", "ero", "nara", "inara", "aana", "giddo", "le", "aate", "ate", "ite", "aati", "eeti", "ooti",
@@ -195,7 +199,7 @@ const L2_CASE_CONVERB = [
 const L3_NEG = ["umokki", "ittokki", "inokki", "tinokki", "nummokki", "kki", "nnaancho", "tooti", "ooti", "toonte", "oonte"];
 const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "uwa", "oolle", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye", "aasincho", "aasine", "aasinu", "mooshsho", "mooshshu", "mooshshe", "oota", "ootu"];
 const L5_PASS_VERB = [
-  "lanni", "amanni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna", "tanni", "itanni",
+  "lanni", "amanni", "anni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna", "tanni", "itanni",
   "ama", "amanno", "amantanno", "amino", "amantino", "ame", "ami",
   "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinonni",
   "inanni", "nanni", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri", "e", "yu", "ninoommo", "tinoommo", "noommo", "noonni", "oonni", "ntanni", "antanni"
@@ -351,6 +355,15 @@ function _isValidAgglutinativeWordInner(w, _depth) {
           }
           if (stem.endsWith("nsh")) {
             if (SIDAAMU_DICTIONARY.has(stem.slice(0, -3) + "sh" + tv)) return true;
+          }
+        }
+        // Kawachi §2.3.2: 1pl nasal metathesis g+n->ng (massag+n+anni->massanganni) and d+n->nd (gud+n+e->gunde)
+        if (c === "anni" || c === "oommo" || c === "oonni" || c === "eemmo" || c === "e" || c === "ummo") {
+          if (stem.endsWith("ng")) {
+            if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + "g" + tv)) return true;
+          }
+          if (stem.endsWith("nd")) {
+            if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + "d" + tv)) return true;
           }
         }
       }
