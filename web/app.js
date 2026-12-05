@@ -192,26 +192,45 @@ let SIDAAMU_DICTIONARY = new Set([
   "darbama", "dilaala", "elto", "gadacho", "hardisa", "hedeweelchimma", "hekko",
   "hurura", "huura", "hurguma", "injo", "kamala", "kiama", "lallawa", "laqqeta",
   "lifinxe", "mannihimma", "mua", "gea", "qoocca", "radha", "sumuda", "suudisama",
-  "tareessa", "tuuta", "widiwoorra", "wiqiishsha", "ximbiiwa", "xoqola", "hasaawa"
+  "tareessa", "tuuta", "widiwoorra", "wiqiishsha", "ximbiiwa", "xoqola", "hasaawa",
+  // Book 4 (Grade 5 Environmental Science - Qarqaru Sayinse): QAALLATE TIRO & core curriculum lemmas
+  "amanama", "daado", "dii'ra", "diiru", "gaxa", "hude", "iibbillu", "jilba",
+  "kaarta", "bikkaancho", "dona", "moolle", "muxxe", "qelpheepho", "qoropho",
+  "renguaje", "seendille", "taalootu", "termomeetire", "uurrinshu", "wolqa", "udiinicho",
+  "aliyye", "soojjaato", "giddoydi", "shiimiidi", "xeertinye", "qasiiso",
+  "wuqiyaanoose", "kompaase", "taraawo", "zoone", "cilaalo",
+  "itophiya", "afirika", "suudaane", "sumaale", "jibuuti", "jibuute", "aksuume",
+  "abbay", "tekeze", "oomo", "gannaale", "semeeni", "awuroppa", "hindi", "arawe",
+  "yunesko", "jaagooli", "konso", "kushi", "gondare", "guraage", "addisaawu", "tigre",
+  "eedisi", "eediisi", "vayrese", "hellee", "shiilla", "seella", "daaha",
+  "liiqa", "liiqama", "yogoore", "salto", "afale", "efeleqqo", "qochima", "xuuxxo",
+  "buujjama", "qunfe", "gomicho", "loju", "cilo", "suude", "niyutireente",
+  "kemikaale", "asiide", "okisijiine", "alkoole", "kaarbohaydireete", "zayte",
+  "nadaaje", "lipheessa", "meetere", "kiilomeetire", "giraame", "kiilogiraame",
+  "miililitire", "celsiyusi", "celsius", "fahrenheit", "elektirike", "mekaanikaale", "kondoome",
+  "kapho", "babbaxxa", "ha'rinsho", "halaalanya", "uddi'ra", "xe'a", "bati'ra",
+  "ofooshshiisha", "gargadha", "gawajja", "riqiwa", "bu'a", "xaphishsha", "qorqorto",
+  "bikko", "xiyya", "araado", "cooma", "filiqishsha", "boccaasa", "amada",
+  "amadisiisa", "shiqa", "lexxa"
 ]);
 
 // Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 4-7)
 // Quantifier clitics: baal-a-nku -> baalanku / baalunku, mittu-nka -> mittunka (Kawachi 2007 §4.1.6)
 const L_QUANT = ["nku", "nka", "nta", "nti"];
 // Layer 1: Conjunctions, Focus, Polar Questions & Possessives (Kawachi §3.8, §4.1.5)
-const L1_CONJ = ["nna", "na", "no", "hono", "teno", "ti", "yi", "ya", "'ya", "si", "se", "sa", "nsa", "nke", "'ne", "mme", "he", "'e"];
+const L1_CONJ = ["nna", "na", "no", "hono", "teno", "ti", "ri", "re", "yi", "ya", "'ya", "si", "se", "sa", "nsa", "nke", "'ne", "mme", "he", "'e"];
 const L2_CASE_CONVERB = [
-  "senni", "nniiti", "tenniiti", "tenni", "teenti", "geeshsha", "ra", "wa", "unni", "nni",
-  "ha", "ho", "hu", "te", "ti", "ta", "ro", "uro", "tiro", "iro", "amiro", "amuro", "hero", "ero", "nara", "inara", "aana", "giddo", "le", "aate", "ate", "ite", "aati", "eeti", "ooti",
+  "wiinni", "senni", "nniiti", "tenniiti", "tenni", "teenti", "geeshsha", "ra", "wa", "unni", "nni",
+  "ha", "ho", "hu", "te", "ti", "ta", "ro", "uro", "turo", "ituro", "tiro", "iro", "amiro", "amuro", "hero", "ero", "nara", "inara", "aana", "giddo", "le", "aate", "ate", "ite", "aati", "eeti", "ooti",
   "nanni", "inanni", "nani", "inani", "tanani", "itayi", "tayi", "ene", "nshe", "kkinni", "nkinni", "nkkanni", "nkanni"
 ];
 const L3_NEG = ["umokki", "ittokki", "inokki", "tinokki", "nummokki", "kki", "nnaancho", "tooti", "ooti", "toonte", "oonte"];
-const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "uwa", "oolle", "uulle", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye", "aasincho", "aasine", "aasinu", "mooshsho", "mooshshu", "mooshshe", "oota", "ootu"];
+const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "uwa", "oolle", "uulle", "male", "imale", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye", "aasincho", "aasine", "aasinu", "mooshsho", "mooshshu", "mooshshe", "oota", "ootu"];
 const L5_PASS_VERB = [
   "lanni", "amanni", "anni", "siisanno", "anno", "tanno", "ino", "tino", "anna", "tanna", "tanni", "itanni",
   "ama", "amanno", "amantanno", "amino", "amantino", "ame", "ami",
   "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinonni", "tine", "tini", "ine", "ini",
-  "inanni", "nanni", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri", "e", "yu", "ninoommo", "tinoommo", "noommo", "noonni", "oonni", "ntanni", "antanni"
+  "inanni", "nanni", "itanno", "itino", "itanna", "itinoonni", "ante", "iyye", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri", "e", "yu", "ninoommo", "tinoommo", "noommo", "noonni", "oonni", "ntanni", "antanni"
 ];
 
 // Memoization cache + depth guard for Cushitic agglutinative validator
@@ -270,8 +289,8 @@ function _isValidAgglutinativeWordInner(w, _depth) {
       if (c === "ta" && stem.endsWith("i")) continue;
 
       if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem, _depth + 1)) return true;
-      // Copula & converb clitics attach after stem vowel elision (Kawachi 2007 §4.3): handaar-aati -> handaara
-      if (c === "aati" || c === "eeti" || c === "ooti" || c === "aate" || c === "ate" || c === "ite") {
+      // Copula, instrumental & converb clitics attach after stem vowel elision (Kawachi 2007 §4.2-4.3): handaar-aati -> handaara, itophiy-unni -> itophiya
+      if (c === "unni" || c === "aati" || c === "eeti" || c === "ooti" || c === "aate" || c === "ate" || c === "ite") {
         for (const tv of ["a", "o", "e", "i", "u"]) {
           if (SIDAAMU_DICTIONARY.has(stem + tv) || isValidAgglutinativeWord(stem + tv, _depth + 1)) return true;
         }
@@ -300,6 +319,18 @@ function _isValidAgglutinativeWordInner(w, _depth) {
       if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem, _depth + 1)) return true;
       for (const tv of ["a", "e", "i", "o", "u"]) {
         if (SIDAAMU_DICTIONARY.has(stem + tv) || isValidAgglutinativeWord(stem + tv, _depth + 1)) return true;
+      }
+    }
+  }
+
+  // Kawachi §4.1.2: Penultimate consonant gemination plural (dona->donna, worada->woradda, zoone->zoonna, kemikaale->kemikaalla)
+  if (w.length >= 5 && (w.endsWith("a") || w.endsWith("u") || w.endsWith("i"))) {
+    const c1 = w[w.length - 2];
+    const c2 = w[w.length - 3];
+    if (c1 === c2 && !"aeiou'".includes(c1)) {
+      const sgStem = w.slice(0, -2);
+      for (const tv of ["a", "e", "o", "u", "i"]) {
+        if (SIDAAMU_DICTIONARY.has(sgStem + tv)) return true;
       }
     }
   }
@@ -353,14 +384,18 @@ function _isValidAgglutinativeWordInner(w, _depth) {
           if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv)) return true;
           if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + "w" + tv)) return true;
         }
+        // Kawachi §2.3.2: Velar/uvular progressive assimilation q+t->qq (liiqqanno), k+t->kk
+        if (stem.endsWith("qq") || stem.endsWith("kk")) {
+          if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv)) return true;
+        }
         if (stem.endsWith("dhdh")) {
           if (SIDAAMU_DICTIONARY.has(stem.slice(0, -4) + "r" + tv)) return true;
           if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + tv)) return true;
         }
-        // Kawachi §2.3.2: 1pl nasal/sonorant/sibilant assimilation with -noonni/-oommo
-        // l+n->ll (gumul+noonni->gumulloonni), r+n->rr (har+noonni->harroonni),
-        // s+n->ns (jeefis+noonni->jeefinsoonni), sh+n->nsh (iillish+noonni->iillinshoonni)
-        if (c === "oonni" || c === "oommo" || c === "eemmo") {
+        // Kawachi §2.3.2: 1pl nasal/sonorant/sibilant/labial assimilation with -noonni/-oommo/-ne/-nanni
+        // l+n->ll (gumul+noonni->gumulloonni), r+n->rr (dawar+te->dawarre),
+        // s+n->ns (amadisiis+ne->amadisiinse), sh+n->nsh (iillish+noonni->iillinshoonni), b/w+n->mb (riqiw+ne->riqimbe)
+        if (c === "oonni" || c === "oommo" || c === "eemmo" || c === "e" || c === "anni") {
           if (stem.endsWith("ll") || stem.endsWith("rr")) {
             if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv)) return true;
           }
@@ -369,6 +404,10 @@ function _isValidAgglutinativeWordInner(w, _depth) {
           }
           if (stem.endsWith("nsh")) {
             if (SIDAAMU_DICTIONARY.has(stem.slice(0, -3) + "sh" + tv)) return true;
+          }
+          if (stem.endsWith("mb")) {
+            if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + "b" + tv)) return true;
+            if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + "w" + tv)) return true;
           }
         }
         // Kawachi §2.3.2: 1pl nasal metathesis g+n->ng (massag+n+anni->massanganni) and d+n->nd (gud+n+e->gunde)
@@ -392,8 +431,8 @@ function _isValidAgglutinativeWordInner(w, _depth) {
   }
 
   // Kawachi §4.1.2: Masculine nominal nominative/genitive case (-a/-o/-e -> -u or -i)
-  // e.g., qarqara -> qarqaru, deerra -> deerru, giwire -> giwiru, amadooshshe -> amadooshshi
-  if ((w.endsWith("u") || w.endsWith("i")) && w.length >= 5) {
+  // e.g., qarqara -> qarqaru, dona -> donu/doni, gaxa -> gaxi, giwire -> giwiru
+  if ((w.endsWith("u") || w.endsWith("i")) && w.length >= 4) {
     const basePrefix = w.slice(0, -1);
     for (const cit of ["a", "o", "e"]) {
       if (SIDAAMU_DICTIONARY.has(basePrefix + cit)) return true;
