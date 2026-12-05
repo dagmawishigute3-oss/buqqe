@@ -69,7 +69,8 @@ def _ocr_task(args):
     return f"{label}\n{txt}"
 
 
-def extract_pdf(pdf_path: str, workers: int = 4, batch_pages: int = 12, reverse: bool = False) -> str:
+def extract_pdf(pdf_path: str, workers: int = 4, batch_pages: int = 12, reverse: bool = False,
+                x_max: float = None, y_min: float = None, y_min_p1: float = None, y_max: float = None) -> str:
     """Extract text from embedded layer or via batched parallel 300-DPI OCR (low RAM for 300+ page books)."""
     doc = pymupdf.open(pdf_path)
     total_pages = len(doc)
@@ -87,8 +88,20 @@ def extract_pdf(pdf_path: str, workers: int = 4, batch_pages: int = 12, reverse:
                 pdf_tag = f" (PDF {i+1})" if reverse else ""
                 page = doc[i]
                 try:
-                    direct_txt = page.get_text().strip()
-                    if len(direct_txt) > 80:
+                    rect = page.rect
+                    clip_rect = None
+                    if x_max is not None or y_min is not None or y_min_p1 is not None or y_max is not None:
+                        top = (y_min_p1 if (i == 0 and y_min_p1 is not None) else y_min)
+                        clip_rect = pymupdf.Rect(
+                            0.0,
+                            top if top is not None else 0.0,
+                            x_max if x_max is not None else rect.width,
+                            y_max if y_max is not None else rect.height,
+                        )
+                    direct_txt = page.get_text("text", clip=clip_rect).strip() if clip_rect else page.get_text().strip()
+                    # Strip any stray Ethiopic/Ge'ez characters if a masthead/divider overlapped
+                    direct_txt = re.sub(r"[\u1200-\u137F\u2D80-\u2DDF\uAB00-\uAB2F]+", " ", direct_txt)
+                    if len(direct_txt) > 80 or (clip_rect is not None and len(direct_txt) > 0):
                         slots.append((len(slots), f"--- PAGE {book_pg}{pdf_tag} (DIGITAL) ---\n{direct_txt}"))
                         continue
                     if len(page.get_images()) == 0:
@@ -254,6 +267,10 @@ def main():
     parser.add_argument("--sentences-only", action="store_true", help="Re-extract sentences from existing .txt without re-OCRing")
     parser.add_argument("--reaudit", action="store_true", help="Re-run Buqqe dictionary audit and sentence extraction on existing .txt")
     parser.add_argument("--reverse", action="store_true", help="Process PDF pages in reverse order (last page -> first page)")
+    parser.add_argument("--x-max", type=float, default=None, help="Clip page text extraction to x <= x_max (pts)")
+    parser.add_argument("--y-min", type=float, default=None, help="Clip body pages to y >= y_min (pts)")
+    parser.add_argument("--y-min-p1", type=float, default=None, help="Clip page 1 to y >= y_min_p1 (pts)")
+    parser.add_argument("--y-max", type=float, default=None, help="Clip page text extraction to y <= y_max (pts)")
     parser.add_argument("--workers", type=int, default=min(6, os.cpu_count() or 4), help="Parallel OCR workers")
     args = parser.parse_args()
 
@@ -293,7 +310,15 @@ def main():
             continue
         else:
             print(f"Processing {os.path.basename(pdf)} with {args.workers} workers at 300 DPI (reverse={args.reverse})...")
-            raw_text = extract_pdf(pdf_path, workers=args.workers, reverse=args.reverse)
+            raw_text = extract_pdf(
+                pdf_path,
+                workers=args.workers,
+                reverse=args.reverse,
+                x_max=args.x_max,
+                y_min=args.y_min,
+                y_min_p1=args.y_min_p1,
+                y_max=args.y_max,
+            )
             with open(txt_out, "w", encoding="utf-8") as f:
                 f.write(raw_text)
 

@@ -221,7 +221,30 @@ let SIDAAMU_DICTIONARY = new Set([
   // Book 6 (Grade 2 Environmental Science - Qarqaru Sayinse Layinki Kifile): clean curriculum lemmas
   "taaysa", "fididdo", "bedeeda", "hiqqaqqama", "bacarraamo", "co'icha",
   "milaace", "hooncho", "kurraaze", "masigiida", "maxanxire", "qereqe'nicho",
-  "shonte", "xaawula", "fixxa", "xagisa", "barrisa", "vaayrese"
+  "shonte", "xaawula", "fixxa", "xagisa", "barrisa", "vaayrese",
+  // Books 7-10 (Affini Gaazeexa Kiiro 1-4/2012 - Constitution, Affini Est., Executive Organs, Courts): canonical legal/gov lemmas
+  "pirezidaanticha", "jeefisiisa", "ha'runsa", "ha'runso", "ha'risa", "roorreenya",
+  "biilto", "kado", "yawo", "keedo", "hobbaate", "hobbanke", "baajjeette",
+  "ku'laato", "ku'laancho", "hi'ra", "qaxxara", "qaxxaro", "qaxxarama",
+  "ella", "istiraateeje", "soma", "qorqorsha", "so'ro", "uyno", "haaroonsa",
+  "hasiishsha", "teesaancho", "foonqe", "aama", "gambisa", "mannooma", "miinja",
+  "mootoonsa", "biiloonsa", "taqqa", "qoricha", "dandiisa", "bobbakka", "dagaallo",
+  "dayrektere", "dayrektoreete", "institiyute", "ittisa", "milisha", "sektere",
+  "ayyaaya", "ayyaayamaancho", "fitaabeere", "murrisa", "dhaaddo", "faffo",
+  "mooraale", "nageya", "songaale", "woxarata", "woxaratto", "xa'mamooshshe",
+  "bowirsa", "tidhama", "gatamara", "maakiro", "quraanyo", "waasa", "waaso",
+  "islanchimma", "amaalaancho", "cinaano", "doora", "ho'la", "huno", "keeshsha",
+  "lekkisa", "naqqaso", "odiitericha", "piresse", "seejjama", "su'naado",
+  "ternovere", "toyatama", "wonsa", "kiiso", "kipha", "lallaba", "miiloomimma",
+  "riqiwo", "shallago", "attama", "allaalsha", "baqqiima", "boodillaana",
+  "diizayne", "dikki'ra", "fayinaanse", "fiizikaale", "ga'labbo", "gimaara",
+  "gimaroota", "horoonsha", "huwanyo", "investimente", "istatistikse", "istaatike",
+  "kaarkuleeme", "kalqooma", "kappitaale", "kominikeeshine", "komishineere",
+  "maazzagaajja", "micco", "mittooma", "muishsha", "paakeeje", "pilaane",
+  "qaxara", "qineesa", "woyyaawa", "xagishsha", "xintamooshshe", "keena",
+  "lifixa", "massagooshshe", "cu'mo", "cufama", "file", "foliishsho", "fulo",
+  "goofa", "registiraara", "xinxallo", "yekkeera", "yekkeerama", "buusama",
+  "buusansa", "shiloota"
 ]);
 
 // Sidaamu Multilayer Agglutinative Morphemes (Kawachi 2007, Chapter 4-7)
@@ -235,13 +258,65 @@ const L2_CASE_CONVERB = [
   "nanni", "inanni", "nani", "inani", "tanani", "itayi", "tayi", "ene", "nshe", "kkinni", "nkinni", "nkkanni", "nkanni"
 ];
 const L3_NEG = ["umokki", "ittokki", "inokki", "tinokki", "nummokki", "kki", "nnaancho", "tooti", "ooti", "toonte", "oonte"];
-const L4_NOM_PLUR = ["ubba", "ooshshe", "uwwa", "uwa", "oolle", "uulle", "male", "imale", "cho", "tte", "tta", "imma", "aancho", "aano", "eeyye", "aasincho", "aasine", "aasinu", "mooshsho", "mooshshu", "mooshshe", "oota", "ootu"];
+const L4_NOM_PLUR = [
+  "ubba", "ooshshe", "ooshshu", "ooshshi", "uwwa", "uwa", "oolle", "uulle", "male", "imale", "weelo",
+  "cho", "tte", "tta", "imma", "aancho", "aanchu", "aanchi", "aano", "aanu", "eeyye",
+  "aasincho", "aasine", "aasinu", "mooshsho", "mooshshu", "mooshshe", "oota", "ootu",
+  "ishsha", "ishshi", "ishshu", "eenya", "eenyi", "eenyu"
+];
 const L5_PASS_VERB = [
   "lanni", "amanni", "anni", "siisanno", "anno", "tanno", "ino", "tino", "inno", "tinno", "anna", "tanna", "tanni", "itanni",
   "ama", "amanno", "amantanno", "amino", "amantino", "aminno", "amantinno", "ame", "ami",
+  "antanno", "antino", "antinno", "antinoonni", "antinanni", "ante", "anta",
   "itto", "ittoo", "ootto", "atto", "aatto", "ummo", "oommo", "eemmo", "tinanni", "tinoonni", "tinonni", "tine", "tini", "ine", "ini",
-  "inanni", "nanni", "itanno", "itino", "itinno", "itine", "itinanni", "itanna", "itinoonni", "ante", "iyye", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri", "e", "yu", "ninoommo", "tinoommo", "noommo", "noonni", "oonni", "ntanni", "antanni"
+  "inanni", "nanni", "itanno", "itino", "itinno", "itine", "itinanni", "itanna", "itinoonni", "iyye", "adha", "idha", "adhanno", "idhanno", "adhe", "idhe", "siisa", "inoonni", "itta", "yemmo", "womo", "ire", "iri", "e", "yu", "ninoommo", "tinoommo", "noommo", "noonni", "oonni", "ntanni", "antanni"
 ];
+
+// Match either a direct verb stem in the lexicon or a single causative derivation (-isiis/-siis/-iish/-is)
+function _hasVerbStem(stem) {
+  if (!stem || stem.length < 3) return false;
+  const tvs = ["a", "e", "i", "o", "u", ""];
+  for (const tv of tvs) {
+    if (SIDAAMU_DICTIONARY.has(stem + tv)) return true;
+  }
+  if (stem.endsWith("isiis") && stem.length >= 8) {
+    const base = stem.slice(0, -5);
+    for (const tv of tvs) {
+      if (SIDAAMU_DICTIONARY.has(base + tv)) return true;
+    }
+  }
+  if (stem.endsWith("nsiis") && stem.length >= 8) {
+    const base = stem.slice(0, -5);
+    for (const tv of ["a", "e", "i", "o", "u"]) {
+      if (SIDAAMU_DICTIONARY.has(base + "m" + tv)) return true;
+    }
+  }
+  if (stem.endsWith("siis") && stem.length >= 7) {
+    const base = stem.slice(0, -4);
+    for (const tv of tvs) {
+      if (SIDAAMU_DICTIONARY.has(base + tv) || SIDAAMU_DICTIONARY.has(base + "s" + tv)) return true;
+    }
+  }
+  if (stem.endsWith("iish") && stem.length >= 7) {
+    const base = stem.slice(0, -4);
+    for (const tv of tvs) {
+      if (SIDAAMU_DICTIONARY.has(base + tv) || SIDAAMU_DICTIONARY.has(base + "sh" + tv)) return true;
+    }
+  }
+  if (stem.endsWith("iis") && stem.length >= 6) {
+    const base = stem.slice(0, -3);
+    for (const tv of tvs) {
+      if (SIDAAMU_DICTIONARY.has(base + tv)) return true;
+    }
+  }
+  if (stem.endsWith("is") && stem.length >= 5) {
+    const base = stem.slice(0, -2);
+    for (const tv of tvs) {
+      if (SIDAAMU_DICTIONARY.has(base + tv)) return true;
+    }
+  }
+  return false;
+}
 
 // Memoization cache + depth guard for Cushitic agglutinative validator
 const _agglutMemo = new Map();
@@ -299,6 +374,8 @@ function _isValidAgglutinativeWordInner(w, _depth) {
       if (c === "ta" && stem.endsWith("i") && !stem.endsWith("nni")) continue;
 
       if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem, _depth + 1)) return true;
+      // Infinitive/purpose -ate/-aate/-ite on causative verb stems (jeefisiisate, ayirrisiisate, attamisiisate)
+      if ((c === "ate" || c === "aate" || c === "ite") && _hasVerbStem(stem)) return true;
       // Copula, instrumental & converb clitics attach after stem vowel elision (Kawachi 2007 §4.2-4.3): handaar-aati -> handaara, itophiy-unni -> itophiya
       if (c === "unni" || c === "aati" || c === "eeti" || c === "ooti" || c === "aate" || c === "ate" || c === "ite") {
         for (const tv of ["a", "o", "e", "i", "u"]) {
@@ -350,6 +427,7 @@ function _isValidAgglutinativeWordInner(w, _depth) {
     if (w.endsWith(c) && w.length >= c.length + 2) {
       const stem = w.slice(0, -c.length);
       if (SIDAAMU_DICTIONARY.has(stem) || isValidAgglutinativeWord(stem, _depth + 1)) return true;
+      if ((c === "aancho" || c === "aanchu" || c === "aanchi" || c === "aano" || c === "aanu") && _hasVerbStem(stem)) return true;
       for (const tv of ["o", "e", "a", "i", "u"]) {
         if (SIDAAMU_DICTIONARY.has(stem + tv) || isValidAgglutinativeWord(stem + tv, _depth + 1)) return true;
         if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv) || isValidAgglutinativeWord(stem.slice(0, -1) + tv, _depth + 1)) return true;
@@ -361,7 +439,7 @@ function _isValidAgglutinativeWordInner(w, _depth) {
   for (const c of L5_PASS_VERB) {
     if (w.endsWith(c) && w.length >= c.length + 2) {
       const stem = w.slice(0, -c.length);
-      if (SIDAAMU_DICTIONARY.has(stem)) return true;
+      if (SIDAAMU_DICTIONARY.has(stem) || _hasVerbStem(stem)) return true;
       for (const tv of ["a", "e", "i", "o", "u"]) {
         if (SIDAAMU_DICTIONARY.has(stem + tv)) return true;
         // Kawachi §6.2: Passive voice -am- (dandaama -> dandaa, loosama -> loosa)
@@ -381,11 +459,11 @@ function _isValidAgglutinativeWordInner(w, _depth) {
         }
         // Kawachi §2.3.2: Palato-alveolar sibilant assimilation sh+t -> shsh (shiqqish- + -tanno -> shiqqishshanno)
         if (stem.endsWith("shsh")) {
-          if (SIDAAMU_DICTIONARY.has(stem.slice(0, -2) + tv)) return true;
+          if (_hasVerbStem(stem.slice(0, -2))) return true;
         }
-        // Kawachi §2.3.2: Alveolar sibilant assimilation s+t -> ss (ros- + -tanno -> rossanno)
+        // Kawachi §2.3.2: Alveolar sibilant assimilation s+t -> ss (ros- + -tanno -> rossanno, jeefisiis- + -tanno -> jeefisiissanno)
         if (stem.endsWith("ss")) {
-          if (SIDAAMU_DICTIONARY.has(stem.slice(0, -1) + tv)) return true;
+          if (_hasVerbStem(stem.slice(0, -1))) return true;
         }
         // Kawachi §2.3.2: Coronal stop & liquid assimilation d+t -> dd, r+t -> dd (hed- + -tinanni -> heddinanni, har- + -tto -> hadditto)
         if (stem.endsWith("dd")) {
