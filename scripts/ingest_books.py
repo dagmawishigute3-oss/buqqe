@@ -42,7 +42,7 @@ def split_spread_if_landscape(img: Image.Image):
         left = img.crop((int(w * 0.025), int(h * 0.02), int(w * 0.495), int(h * 0.975)))
         right = img.crop((int(w * 0.505), int(h * 0.02), int(w * 0.975), int(h * 0.975)))
         return [left, right]
-    return [img.crop((int(w * 0.02), int(h * 0.02), int(w * 0.98), int(h * 0.98)))]
+    return [img.crop((int(w * 0.03), int(h * 0.025), int(w * 0.94), int(h * 0.96)))]
 
 
 def ocr_image(img: Image.Image) -> str:
@@ -69,47 +69,60 @@ def _ocr_task(args):
     return f"{label}\n{txt}"
 
 
-def extract_pdf(pdf_path: str, workers: int = 4) -> str:
-    """Extract text from embedded layer or via parallel 300-DPI OCR."""
+def extract_pdf(pdf_path: str, workers: int = 4, batch_pages: int = 12, reverse: bool = False) -> str:
+    """Extract text from embedded layer or via batched parallel 300-DPI OCR (low RAM for 300+ page books)."""
     doc = pymupdf.open(pdf_path)
-    ordered_slots = []
-    ocr_jobs = []
+    total_pages = len(doc)
+    page_order = list(range(total_pages - 1, -1, -1)) if reverse else list(range(total_pages))
+    output_chunks = []
 
-    for i, page in enumerate(doc):
-        try:
-            direct_txt = page.get_text().strip()
-            if len(direct_txt) > 80:
-                ordered_slots.append((len(ordered_slots), f"--- PAGE {i+1} (DIGITAL) ---\n{direct_txt}", None))
-                continue
-            if len(page.get_images()) == 0:
-                continue
-            pix = page.get_pixmap(dpi=300)
-            full_img = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
-        except Exception as exc:
-            print(f"  [Warn] Skipping unreadable page {i+1}: {exc}")
-            continue
-        halves = split_spread_if_landscape(full_img)
-        for j, half in enumerate(halves):
-            label = f"--- PAGE {i+1}" + (f".{j+1}" if len(halves) > 1 else "") + " ---"
-            slot_idx = len(ordered_slots)
-            ordered_slots.append((slot_idx, None, (label, half)))
-            ocr_jobs.append((slot_idx, label, half))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for start in range(0, total_pages, batch_pages):
+            end = min(total_pages, start + batch_pages)
+            slots = []
+            ocr_jobs = []
+            for seq_pos in range(start, end):
+                i = page_order[seq_pos]
+                book_pg = seq_pos + 1
+                pdf_tag = f" (PDF {i+1})" if reverse else ""
+                page = doc[i]
+                try:
+                    direct_txt = page.get_text().strip()
+                    if len(direct_txt) > 80:
+                        slots.append((len(slots), f"--- PAGE {book_pg}{pdf_tag} (DIGITAL) ---\n{direct_txt}"))
+                        continue
+                    if len(page.get_images()) == 0:
+                        continue
+                    pix = page.get_pixmap(dpi=300)
+                    full_img = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+                except Exception as exc:
+                    print(f"  [Warn] Skipping unreadable PDF page {i+1}: {exc}")
+                    continue
+                halves = split_spread_if_landscape(full_img)
+                for j, half in enumerate(halves):
+                    label = f"--- PAGE {book_pg}" + (f".{j+1}" if len(halves) > 1 else "") + f"{pdf_tag} ---"
+                    slot_idx = len(slots)
+                    slots.append((slot_idx, None))
+                    ocr_jobs.append((slot_idx, label, half))
 
-    if ocr_jobs:
-        with ThreadPoolExecutor(max_workers=workers) as pool:
-            results = list(pool.map(lambda job: (job[0], _ocr_task((job[1], job[2]))), ocr_jobs))
-        result_map = dict(results)
-        return "\n\n".join(
-            precomputed if precomputed is not None else result_map[idx]
-            for idx, precomputed, _ in ordered_slots
-        )
-    return "\n\n".join(precomputed for _, precomputed, _ in ordered_slots)
+            if ocr_jobs:
+                results = list(pool.map(lambda job: (job[0], _ocr_task((job[1], job[2]))), ocr_jobs))
+                result_map = dict(results)
+                for slot_idx, precomputed in slots:
+                    output_chunks.append(precomputed if precomputed is not None else result_map[slot_idx])
+            else:
+                for _, precomputed in slots:
+                    output_chunks.append(precomputed)
+            print(f"  [Progress] Pages {start+1}-{end}/{total_pages} done", flush=True)
+
+    return "\n\n".join(output_chunks)
 
 
 def clean_and_tokenize(raw_text: str):
     """Normalize Sidaamu glottal stops and extract alphabetic word tokens."""
+    stripped = re.sub(r"--- PAGE [^\n]+ ---", " ", raw_text)
     norm = (
-        raw_text.replace("’", "'")
+        stripped.replace("’", "'")
         .replace("‘", "'")
         .replace("`", "'")
         .replace("ʼ", "'")
@@ -178,7 +191,7 @@ def extract_complete_sentences(raw_text: str, unknown_words: set) -> list:
         cleaned_lines = []
         for ln in page_block.splitlines():
             s = ln.strip()
-            if not s or re.search(r"\bPage\s*\|\s*\d+", s, re.IGNORECASE):
+            if not s or re.search(r"\bPage\s*\|\s*\d+", s, re.IGNORECASE) or re.match(r"^\d{1,4}$", s):
                 continue
             # Trim common border speckle symbols
             s = re.sub(r"^[|;:~=\-_\s]+|[|;~=\s]+$", "", s)
@@ -234,6 +247,7 @@ def main():
     parser.add_argument("--force", action="store_true", help="Re-process even if extracted .txt already exists")
     parser.add_argument("--sentences-only", action="store_true", help="Re-extract sentences from existing .txt without re-OCRing")
     parser.add_argument("--reaudit", action="store_true", help="Re-run Buqqe dictionary audit and sentence extraction on existing .txt")
+    parser.add_argument("--reverse", action="store_true", help="Process PDF pages in reverse order (last page -> first page)")
     parser.add_argument("--workers", type=int, default=min(6, os.cpu_count() or 4), help="Parallel OCR workers")
     args = parser.parse_args()
 
@@ -272,8 +286,8 @@ def main():
             print(f"Skipping {os.path.basename(pdf)} (already extracted; pass --force to re-run)")
             continue
         else:
-            print(f"Processing {os.path.basename(pdf)} with {args.workers} workers at 300 DPI...")
-            raw_text = extract_pdf(pdf_path, workers=args.workers)
+            print(f"Processing {os.path.basename(pdf)} with {args.workers} workers at 300 DPI (reverse={args.reverse})...")
+            raw_text = extract_pdf(pdf_path, workers=args.workers, reverse=args.reverse)
             with open(txt_out, "w", encoding="utf-8") as f:
                 f.write(raw_text)
 
