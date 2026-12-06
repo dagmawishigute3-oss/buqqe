@@ -35,14 +35,14 @@ def preprocess_page_image(img: Image.Image) -> Image.Image:
     return ImageOps.autocontrast(Image.fromarray(norm), cutoff=(2, 5))
 
 
-def split_spread_if_landscape(img: Image.Image):
+def split_spread_if_landscape(img: Image.Image, no_split: bool = False):
     """Split landscape 2-page book spreads into [left, right] pages."""
     w, h = img.size
-    if w > h * 1.15:
+    if not no_split and w > h * 1.15:
         left = img.crop((int(w * 0.025), int(h * 0.02), int(w * 0.495), int(h * 0.975)))
         right = img.crop((int(w * 0.505), int(h * 0.02), int(w * 0.975), int(h * 0.975)))
         return [left, right]
-    return [img.crop((int(w * 0.03), int(h * 0.025), int(w * 0.94), int(h * 0.96)))]
+    return [img.crop((int(w * 0.01), int(h * 0.01), int(w * 0.99), int(h * 0.99)))]
 
 
 def ocr_image(img: Image.Image) -> str:
@@ -70,6 +70,7 @@ def _ocr_task(args):
 
 
 def extract_pdf(pdf_path: str, workers: int = 4, batch_pages: int = 12, reverse: bool = False,
+                force_ocr: bool = False, no_split: bool = False,
                 x_max: float = None, y_min: float = None, y_min_p1: float = None, y_max: float = None) -> str:
     """Extract text from embedded layer or via batched parallel 300-DPI OCR (low RAM for 300+ page books)."""
     doc = pymupdf.open(pdf_path)
@@ -101,17 +102,17 @@ def extract_pdf(pdf_path: str, workers: int = 4, batch_pages: int = 12, reverse:
                     direct_txt = page.get_text("text", clip=clip_rect).strip() if clip_rect else page.get_text().strip()
                     # Strip any stray Ethiopic/Ge'ez characters if a masthead/divider overlapped
                     direct_txt = re.sub(r"[\u1200-\u137F\u2D80-\u2DDF\uAB00-\uAB2F]+", " ", direct_txt)
-                    if len(direct_txt) > 80 or (clip_rect is not None and len(direct_txt) > 0):
+                    if not force_ocr and (len(direct_txt) > 80 or (clip_rect is not None and len(direct_txt) > 0)):
                         slots.append((len(slots), f"--- PAGE {book_pg}{pdf_tag} (DIGITAL) ---\n{direct_txt}"))
                         continue
-                    if len(page.get_images()) == 0:
+                    if not force_ocr and len(page.get_images()) == 0:
                         continue
                     pix = page.get_pixmap(dpi=300)
                     full_img = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
                 except Exception as exc:
                     print(f"  [Warn] Skipping unreadable PDF page {i+1}: {exc}")
                     continue
-                halves = split_spread_if_landscape(full_img)
+                halves = split_spread_if_landscape(full_img, no_split=no_split)
                 for j, half in enumerate(halves):
                     label = f"--- PAGE {book_pg}" + (f".{j+1}" if len(halves) > 1 else "") + f"{pdf_tag} ---"
                     slot_idx = len(slots)
@@ -132,9 +133,13 @@ def extract_pdf(pdf_path: str, workers: int = 4, batch_pages: int = 12, reverse:
 
 
 def normalize_glottal_stops(text: str) -> str:
-    """Normalize smart apostrophes and word-internal double glottal typos (la”a / daa''attino -> la'a / daa'attino)."""
+    """Normalize smart apostrophes, Unicode ligatures, and word-internal double glottal typos."""
     norm = (
-        text.replace("’", "'")
+        text.replace("\ufb01", "fi")
+        .replace("\ufb02", "fl")
+        .replace("ʽ", "")
+        .replace("ʆ", "")
+        .replace("’", "'")
         .replace("‘", "'")
         .replace("`", "'")
         .replace("ʼ", "'")
@@ -212,6 +217,8 @@ def extract_complete_sentences(raw_text: str, unknown_words: set) -> list:
             s = ln.strip()
             if not s or re.search(r"\bPage\s*\|\s*\d+", s, re.IGNORECASE) or re.match(r"^\d{1,4}$", s):
                 continue
+            if re.search(r"@(?:sideafoo|simoapp|kuukkisa)\b", s, re.IGNORECASE):
+                continue
             # Trim common border speckle symbols
             s = re.sub(r"^[|;:~=\-_\s]+|[|;~=\s]+$", "", s)
             if s:
@@ -228,7 +235,7 @@ def extract_complete_sentences(raw_text: str, unknown_words: set) -> list:
         # Split at sentence-ending punctuation
         candidates = re.split(r"(?<=[.!?])\s+", joined)
         for cand in candidates:
-            cand = cand.strip()
+            cand = re.sub(r"^\d{1,3}[.,)]\s*(?=[A-Z])", "", cand.strip()).strip()
             # Must begin cleanly with an uppercase letter and end with terminal punctuation
             if not cand or not re.match(r"^[A-Z]", cand) or cand[-1] not in ".!?":
                 continue
@@ -267,6 +274,8 @@ def main():
     parser.add_argument("--sentences-only", action="store_true", help="Re-extract sentences from existing .txt without re-OCRing")
     parser.add_argument("--reaudit", action="store_true", help="Re-run Buqqe dictionary audit and sentence extraction on existing .txt")
     parser.add_argument("--reverse", action="store_true", help="Process PDF pages in reverse order (last page -> first page)")
+    parser.add_argument("--force-ocr", action="store_true", help="Force 300-DPI Tesseract OCR even if embedded text exists")
+    parser.add_argument("--no-split", action="store_true", help="Do not split landscape pages into 2 halves")
     parser.add_argument("--x-max", type=float, default=None, help="Clip page text extraction to x <= x_max (pts)")
     parser.add_argument("--y-min", type=float, default=None, help="Clip body pages to y >= y_min (pts)")
     parser.add_argument("--y-min-p1", type=float, default=None, help="Clip page 1 to y >= y_min_p1 (pts)")
@@ -314,6 +323,8 @@ def main():
                 pdf_path,
                 workers=args.workers,
                 reverse=args.reverse,
+                force_ocr=args.force_ocr,
+                no_split=args.no_split,
                 x_max=args.x_max,
                 y_min=args.y_min,
                 y_min_p1=args.y_min_p1,
