@@ -46,3 +46,7 @@ Thumbs.db
 data/books_raw/
 data/books_extracted/
 data/books_quarantine/
+data/sidaamu_gec_train.jsonl
+data/sidaamu_gec_val.jsonl
+models/
+checkpoints/
