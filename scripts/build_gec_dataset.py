@@ -131,7 +131,7 @@ def load_benchmark_exclusion_set() -> set[str]:
         items = json.load(f)
     excluded = set()
     for item in items:
-        for field in ("gold_target", "input_noisy"):
+        for field in ("gold_target", "input_noisy", "input"):
             val = item.get(field, "").strip()
             if val:
                 excluded.add(normalize_key(val))
